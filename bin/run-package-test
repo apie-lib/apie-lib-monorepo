@@ -38,7 +38,14 @@ if ($selectedPackage->getPackage() === 'fixtures') {
     exit(0);
 }
 
-foreach (['8.4','8.5', 'latest'] as $phpVersion) {
+$extraArg = null;
+$coverageDriver = getenv('COVERAGE_DRIVER') ?: 'pcov';
+foreach (['8.4','8.5', '8.6', 'latest'] as $phpVersion) {
+    if ($phpVersion === '8.6' || $phpVersion === 'latest') {
+        $extraArg = '--ignore-platform-reqs';
+    } else {
+        $extraArg = null;
+    }
     if ($arg1 === $phpVersion) {
         $selectedPhpVersion = $phpVersion . ($phpVersion === 'latest' ? '' : '.0-cli');
         break;
@@ -47,9 +54,6 @@ foreach (['8.4','8.5', 'latest'] as $phpVersion) {
         $selectedPhpVersion = $phpVersion . ($phpVersion === 'latest' ? '' : '.0-cli');
         break;
     }
-}
-if ($arg1 === '8.6' || $arg2 === '8.6') {
-    $selectedPhpVersion = 'docker run -it --rm --name my-running-script -v "$PWD":/usr/src/myapp -w /usr/src/myapp wpstaging/php:8.6-dev';
 }
 
 $filename = '.tempdockerfile.' . $selectedPackage->getPackage() . '.' . $phpVersion;
@@ -63,7 +67,17 @@ file_put_contents(
 );
 $containerName = 'apie-' . $phpVersion . '-' . $selectedPackage->getPackage();
 //docker build --file dockerfile.php83 . -t apie-php83
-$process = new Process(['docker', 'build', '--file', $filename, '.', '-t', $containerName]);
+$process = new Process([
+    'docker',
+    'build',
+    '--file',
+    $filename,
+    '.',
+    '--build-arg',
+    'COVERAGE_DRIVER=' . $coverageDriver,
+    '-t',
+    $containerName,
+]);
 $process->setTimeout(null);
 if (0 !== $process->run(function ($type, $buffer): void {
     echo $buffer;
@@ -72,8 +86,28 @@ if (0 !== $process->run(function ($type, $buffer): void {
 };
 
 $dockerPath = '/app/packages/' . $selectedPackage->getPackage();
+$args = [
+    'docker',
+    'run',
+    '--rm',
+    '-e',
+    'COVERAGE_DRIVER=' . $coverageDriver,
+    '--volume',
+    '/tmp/composer:/root/.composer',
+    '-v',
+    __DIR__ . '/../coverage:' . $dockerPath . '/coverage',
+    '-w',
+    $dockerPath,
+    $containerName,
+    'bin/run-tests',
+    'coverage/' . $containerName
+];
+if ($extraArg) {
+    $args[] = $extraArg;
+}
+
 $process = new Process(
-    ['docker', 'run', '--rm',  '--volume', '/tmp/composer:/root/.composer', '-v', __DIR__ . '/../coverage:' . $dockerPath . '/coverage', '-w', $dockerPath, $containerName, 'bin/run-tests', 'coverage/' . $containerName],
+    $args,
     env: ['COMPOSER_ALLOW_SUPERUSER' => 1],
 );
 $process->setTimeout(null);
