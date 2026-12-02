@@ -28,6 +28,7 @@ class LaravelCache implements CacheInterface
         // Laravel's cache can restrict unserialize() to allowed classes (cache.serializable_classes),
         // which turns objects like Symfony\UX\Icons\Icon into __PHP_Incomplete_Class. Store a string instead.
         $generate = fn () => serialize($callback($this->createItem($key), true));
+        /** @var mixed $serialized */
         $serialized = $this->cache->remember($key, now()->addMinutes(60), $generate);
         if (!is_string($serialized)) {
             // entry written by an older version of this class
