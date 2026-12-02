@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ property('title') }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+            rel="stylesheet"
+            href="{{ cdnUrl('apie-graphite-layout', '0.4.0', 'dist/apie-graphite-layout/apie-graphite-layout.css') }}"
+    />
+    <script src="{{ cdnUrl('show-open-file-picker', 'latest', 'polyfill.js') }}"></script>
+    <script
+            type="module"
+            src="{{ cdnUrl('@graphiteds/core', '1.9.20', 'dist/core/core.esm.js') }}"
+    ></script>
+    <script src="{{ cdnUrl('@revolist/revogrid', '3.7.0', 'dist/revo-grid/revo-grid.js') }}"></script>
+    <script type="module" src="{{ cdnUrl('ionicons', '5.5.2', 'dist/ionicons/ionicons.esm.js') }}"></script>
+    <script nomodule src="{{ cdnUrl('ionicons', '5.5.2', 'dist/ionicons/ionicons.js') }}"></script>
+    <script type="module" src="{{ cdnUrl('apie-stacktrace', apieConstant('APIE_STACKTRACE'), 'dist/apie-stacktrace/apie-stacktrace.esm.js') }}" crossorigin></script>
+    <script type="module" src="{{ cdnUrl('apie-graphite-layout', '0.5.0', 'dist/apie-graphite-layout/apie-graphite-layout.esm.js') }}" crossorigin></script>
+    <script>{{ assetContent('main.js') }}</script>
+
+    <style>
+        * {
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 20%, #fde68a 0 35px, transparent 36px),
+                radial-gradient(circle at 90% 15%, #f9a8d4 0 45px, transparent 46px),
+                radial-gradient(circle at 80% 90%, #93c5fd 0 50px, transparent 51px),
+                #fefce8;
+        }
+
+        .wiggle:hover {
+            animation: wiggle 0.35s ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%   { transform: rotate(0deg); }
+            25%  { transform: rotate(-2deg); }
+            50%  { transform: rotate(2deg); }
+            75%  { transform: rotate(-1deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .dots {
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 14px 14px;
+        }
+
+        revo-grid {
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            font-size: 15px;
+        }
+
+        revo-grid .rgHeaderCell {
+            background: linear-gradient(180deg, #f9a8d4, #f472b6);
+            color: #ffffff;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            border-right: 3px solid #ffffff;
+        }
+
+        revo-grid[theme=default] revogr-header {
+            background-color: #f472b6;
+            color: #ffffff;
+        }
+
+        revo-grid[theme=default] revogr-header .header-rgRow {
+            color: #ffffff;
+        }
+
+        revo-grid[theme=default] revogr-header .rgHeaderCell,
+        revo-grid[theme=default] revogr-header .rgHeaderCell.focused-cell {
+            background: linear-gradient(180deg, #f9a8d4, #f472b6);
+        }
+
+        revo-grid[theme=default] revogr-header .rgHeaderCell.focused-cell {
+            background: linear-gradient(180deg, #fde68a, #fbbf24);
+            color: #78350f;
+            text-shadow: none;
+        }
+
+        revo-grid .rgCell {
+            border-right: 2px dashed #e9d5ff;
+            border-bottom: 2px dashed #e9d5ff;
+            color: #1e293b;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        revo-grid .rgRow:nth-child(4n+1) .rgCell { background: #fef9c3; }
+        revo-grid .rgRow:nth-child(4n+2) .rgCell { background: #dbeafe; }
+        revo-grid .rgRow:nth-child(4n+3) .rgCell { background: #dcfce7; }
+        revo-grid .rgRow:nth-child(4n+4) .rgCell { background: #fce7f3; }
+
+        revo-grid .rgCell:hover {
+            background: #fde68a !important;
+        }
+
+        .balloons {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -140px;
+            left: var(--x);
+            width: var(--size);
+            height: calc(var(--size) * 1.2);
+            opacity: 0.35;
+            cursor: pointer;
+            pointer-events: auto;
+            animation: balloon-rise var(--duration) linear var(--delay) infinite;
+        }
+
+        .balloon-body {
+            position: absolute;
+            inset: 0;
+            border-radius: 50% 50% 48% 48%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 35%), var(--color);
+        }
+
+        .balloon.popped {
+            pointer-events: none;
+        }
+
+        .balloon.popped::after {
+            display: none;
+        }
+
+        .balloon.popped .balloon-body {
+            animation: balloon-pop 0.25s ease-out forwards;
+        }
+
+        @keyframes balloon-pop {
+            0%   { transform: scale(1); opacity: 1; }
+            40%  { transform: scale(1.5); opacity: 0.8; box-shadow: 0 0 0 6px var(--color); }
+            100% { transform: scale(2); opacity: 0; box-shadow: 0 0 0 18px transparent; }
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 2px;
+            height: 45px;
+            background: rgba(100, 116, 139, 0.5);
+        }
+
+        @keyframes balloon-rise {
+            0%   { transform: translate(0, 0) rotate(-12deg); }
+            25%  { transform: translate(18px, -30vh) rotate(10deg); }
+            50%  { transform: translate(-14px, -62vh) rotate(-10deg); }
+            75%  { transform: translate(16px, -95vh) rotate(12deg); }
+            100% { transform: translate(0, -135vh) rotate(-12deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .balloon { animation: none; bottom: 10%; }
+        }
+
+        .sidebar-transition {
+            transition: width 0.25s ease, transform 0.25s ease;
+        }
+
+        .right-panel {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .right-panel.hidden-panel {
+            transform: translateX(110%);
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
+<div class="balloons" aria-hidden="true">
+    <span class="balloon" style="--x: 6%; --size: 60px; --duration: 28s; --delay: 0s; --color: #f472b6;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 16%; --size: 44px; --duration: 34s; --delay: -9s; --color: #60a5fa;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 27%; --size: 70px; --duration: 40s; --delay: -20s; --color: #facc15;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 38%; --size: 50px; --duration: 30s; --delay: -5s; --color: #4ade80;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 50%; --size: 64px; --duration: 36s; --delay: -14s; --color: #c084fc;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 61%; --size: 46px; --duration: 32s; --delay: -26s; --color: #fb923c;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 72%; --size: 58px; --duration: 42s; --delay: -2s; --color: #2dd4bf;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 83%; --size: 52px; --duration: 29s; --delay: -17s; --color: #f87171;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 92%; --size: 66px; --duration: 38s; --delay: -11s; --color: #f472b6;"><span class="balloon-body"></span></span>
+    <span class="balloon" style="--x: 44%; --size: 40px; --duration: 44s; --delay: -31s; --color: #60a5fa;"><span class="balloon-body"></span></span>
+</div>
+<div class="flex min-h-screen">
+    <aside class="sidebar-transition fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r-4 border-purple-500 bg-purple-400 shadow-xl">
+        <div class="dots flex items-center justify-center border-b-4 border-purple-500 bg-pink-400 px-4 py-5">
+            <div class="wiggle flex h-14 w-14 items-center overflow-hidden justify-center rounded-full border-4 border-white bg-yellow-300 text-3xl shadow-md">
+                <img src="{{ assetUrl('logo.png') }}" height="48" width="48" border="0">
+            </div>
+            <div class="ml-3">
+                <h1 class="text-2xl font-black text-white drop-shadow">KidCMS</h1>
+                <p class="text-sm font-bold text-purple-900">CMS</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-2 overflow-y-auto p-4">
+            <div class="kids-menu">
+                {{ component('menu') }}
+            </div>
+        </nav>
+    </aside>
+
+    <div class="ml-64 flex h-screen min-w-0 flex-1 flex-col">
+        <header class="sticky top-0 z-30 border-b-4 border-yellow-400 bg-white/95 px-4 py-3 shadow-md backdrop-blur">
+            <div class="kids-topbar flex items-center justify-between gap-3">
+                {{ component('top') }}
+            </div>
+        </header>
+
+        <main class="min-h-0 min-w-0 flex-1 overflow-auto p-6">
+            <section class="mt-6 min-w-0 max-w-full overflow-x-auto rounded-3xl border-4 border-purple-400 bg-white p-5 pb-72 shadow-lg">
+                {# bottom space keeps dropdowns at the end of a form fully visible inside the scroll container #}
+                {{ component('content') }}
+            </section>
+        </main>
+    </div>
+
+    <aside id="rightPanel" class="right-panel fixed right-0 top-0 z-50 flex h-screen w-full max-w-md flex-col border-l-4 border-blue-500 bg-white shadow-2xl hidden-panel">
+        <div class="flex items-center justify-between border-b-4 border-blue-400 bg-blue-300 p-5">
+            <div>
+                <h2 class="text-2xl font-black text-blue-950">🛠️ Toolbox</h2>
+                <p class="text-sm font-bold text-blue-800">Handy things live here!</p>
+            </div>
+            <button onclick="closeRightPanel()" class="wiggle flex h-10 w-10 items-center justify-center rounded-full border-3 border-blue-600 bg-white text-xl font-black text-blue-700">×</button>
+        </div>
+
+        <div id="rightPanelContent" class="flex-1 overflow-y-auto p-5"></div>
+
+        <div class="border-t-4 border-blue-400 bg-blue-100 p-4 text-center">
+            <p class="font-black text-blue-800">💡 Tip: This panel can contain any CMS form.</p>
+        </div>
+    </aside>
+</div>
+
+<script>
+    const popAudio = {ctx: null};
+    function playPopSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) {
+                return;
+            }
+            popAudio.ctx = popAudio.ctx || new AudioCtx();
+            const ctx = popAudio.ctx;
+            const length = Math.floor(ctx.sampleRate * 0.12);
+            const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3);
+            }
+            const source = ctx.createBufferSource();
+            source.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = "highpass";
+            filter.frequency.value = 800;
+            const gain = ctx.createGain();
+            gain.gain.value = 0.4;
+            source.connect(filter).connect(gain).connect(ctx.destination);
+            source.start();
+        } catch (e) {
+        }
+    }
+
+    document.querySelectorAll(".balloon").forEach(function (balloon) {
+        balloon.addEventListener("click", function () {
+            if (balloon.classList.contains("popped")) {
+                return;
+            }
+            balloon.classList.add("popped");
+            playPopSound();
+            setTimeout(function () {
+                balloon.classList.remove("popped");
+            }, 8000);
+        });
+    });
+
+    function toggleUserMenu() {
+        const menu = document.getElementById("userMenu");
+        menu.classList.toggle("hidden");
+    }
+
+    document.addEventListener("click", function(event) {
+        const menu = document.getElementById("userMenu");
+        if (menu && !event.target.closest("#userMenu") && !event.target.closest("[onclick='toggleUserMenu()']")) {
+            menu.classList.add("hidden");
+        }
+    });
+
+    function openRightPanel() {
+        document.getElementById("rightPanel").classList.remove("hidden-panel");
+    }
+
+    function closeRightPanel() {
+        document.getElementById("rightPanel").classList.add("hidden-panel");
+    }
+
+    function openSmallPage(link, event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.button > 0) {
+            return true;
+        }
+        const url = new URL(link.href, window.location.href);
+        const actionUrl = url.toString();
+        url.searchParams.set("layout", "sidebar");
+        const container = document.getElementById("rightPanelContent");
+        container.textContent = "Loading...";
+        openRightPanel();
+        fetch(url.toString(), {headers: {"X-Requested-With": "XMLHttpRequest"}, credentials: "same-origin"})
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+                return response.text();
+            })
+            .then(function (html) {
+                container.innerHTML = html;
+                container.querySelectorAll("apie-graphite-form").forEach(function (form) {
+                    form.setAttribute("action", actionUrl);
+                });
+                container.querySelectorAll("script").forEach(function (oldScript) {
+                    const script = document.createElement("script");
+                    Array.from(oldScript.attributes).forEach(function (attr) {
+                        script.setAttribute(attr.name, attr.value);
+                    });
+                    script.textContent = oldScript.textContent;
+                    oldScript.replaceWith(script);
+                });
+            })
+            .catch(function () {
+                window.location.href = link.href;
+            });
+        return false;
+    }
+</script>
+</body>
+</html>
