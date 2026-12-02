@@ -30,6 +30,7 @@
     "symfony/http-client": "^7.2|^8.0"
   },
   "require-dev": {
+    "apie/fixtures": "self.version",
     "phpunit/phpunit": "^11.5.2",
     "phpspec/prophecy-phpunit": "^2.5"
   },
