@@ -222,6 +222,16 @@
         },
         {
             "type": "path",
+            "url": "/packages/javascript-cdn",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "apie/javascript-cdn": "1.0.0.x-dev"
+                }
+            }
+        },
+        {
+            "type": "path",
             "url": "/packages/meta-recommended",
             "options": {
                 "symlink": true,

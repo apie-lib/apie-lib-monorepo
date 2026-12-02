@@ -1,29 +1,79 @@
 <div>
   {{ component('resourceActionList') }}
-{% if property('list')|length %}
-<table>
-  <thead>
-    <tr>
-      {% for column in property('columns') %}
-        <th>{{ column }}</th>
-      {% endfor %}
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in property('list') %}
-      <tr>
-        {% for column in property('columns') %}
-          <td>
-            {% set value = row[column]|default(null) %}
-            {% include "valuedisplay.html.twig" with {  value: value } only %}
-          </td>
-        {% endfor %}
-      </tr>
-    {% endfor %}
-  </tbody>
-</table>
-{% else %}
-List is empty
-{% endif %}
+  {% if property('list') | length > 0 %}
+  <div class="w-full max-w-full overflow-hidden rounded-2xl border-4 border-yellow-400">
+  <revo-grid style="height: {{ 48 * (property('list') | length) + 70 > 600 ? 600 : 48 * (property('list') | length) + 70 }}px"></revo-grid>
+  </div>
+  <script>
+  (function(grid) {
+    const importantNameColumns = ['displayName', 'name', 'internalName', 'shortDescription', 'description', 'productDescription', 'id'];
+    function renderCell(createElement, props) {
+      const value = props.model[props.prop];
+      const element = renderValue(createElement, value);
+      element.$attrs$.onClick = () => {
+        if (Object.hasOwnProperty.call(props.model, 'id')) {
+          location.href = location.protocol + '//' + location.host + location.pathname + '/' + props.model.id;
+        }
+      };
+      return element;
+    }
+    function renderValue(createElement, value) {
+      if (value === undefined || value === null) {
+        return createElement('ion-icon', { name: 'remove-outline' });
+      }
+      if (value === true) {
+        return createElement('ion-icon', { name: 'checkmark-outline' });
+      }
+      if (value === false) {
+        return createElement('ion-icon', { name: 'close-outline'});
+      }
+      if (value === 0) {
+        return createElement('div', {}, 0);
+      }
+      if (typeof value === 'number') {
+        if (value !== parseInt(value, 10)) {
+          return createElement('div', { title: value }, value.toFixed(4));
+        }
+      }
+      if (Array.isArray(value)) {
+        let components = [];
+        for (val of value) {
+          components.push(createElement('gr-tag', { size: 'small' }, renderValue(createElement, val)))
+        }
+        return createElement('div', { }, components);
+      }
+      if (typeof value === 'object') {
+        for (column of importantNameColumns) {
+          if (value[column]) {
+            return renderValue(createElement, value[column]);
+          }
+        }
+        return renderValue(createElement, value[Object.keys(value)[0]]);
+      }
+      return createElement('div', {}, value || '');
+    }
+    const columns = {{ property('columns') | safe_json_encode }}
+        .map(function (name) {
+          return {
+            prop: name,
+            name: name,
+            cellTemplate: renderCell,
+            autoSize: true,
+          }
+        });
+    const rows = {{ property('list') | safe_json_encode }};
+    // grid.theme = 'material';
+    grid.columns = columns;
+    grid.source = rows;
+    grid.readonly = true;
+    grid.autoresize = true;
+    grid.autoSizeColumn = {
+      mode: 'autoSizeOnTextOverlap'
+    };
+  })(document.querySelector('revo-grid'))
+  </script>
+  {% else %}
+  <div class="rounded-2xl border-3 border-yellow-400 bg-yellow-200 p-4 font-black text-yellow-900">No records found!</div>
+  {% endif %}
   {{ component('pagination') }}
 </div>

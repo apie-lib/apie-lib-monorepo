@@ -9,7 +9,7 @@
     {% if (property('subcomponents')|length) %}
     <ul>
         {% for componentKey in property('subcomponents') %}
-            <li>{{ ux_icon(property('icon') ? : 'mdi:file', { style: "80px"}) }} {{ component(componentKey) }}</li>
+            <li>{{ ux_icon(property('icon') ? : 'mdi:file', { width: "12", height: "12", style: "width: 12px; height: 12px;" }) }} {{ component(componentKey) }}</li>
         {% endfor %}
     </ul>
     {% endif %}
