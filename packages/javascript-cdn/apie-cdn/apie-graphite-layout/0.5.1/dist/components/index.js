@@ -1,0 +1,1 @@
+import{g as e}from"./p-DCpJHeS5.js";export{a as getAssetPath,r as render,s as setAssetPath,b as setNonce,c as setPlatformOptions}from"./p-DCpJHeS5.js";e();

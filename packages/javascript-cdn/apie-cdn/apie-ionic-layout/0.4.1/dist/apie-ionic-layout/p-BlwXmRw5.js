@@ -1,0 +1,4 @@
+import{c as o}from"./p-CYcxG1V-.js";import{p as s}from"./p-nezZJyxV.js";
+/*!
+ * (C) Ionic http://ionicframework.com - MIT License
+ */const a="ion-content",t=".ion-content-scroll-host",r=`${a}, ${t}`,e=o=>"ION-CONTENT"===o.tagName,n=async s=>e(s)?(await new Promise((a=>o(s,a))),s.getScrollElement()):s,i=o=>o.querySelector(t)||o.querySelector(r),c=o=>o.closest(r),m=(o,s)=>e(o)?o.scrollToTop(s):Promise.resolve(o.scrollTo({top:0,left:0,behavior:"smooth"})),p=(o,s,a,t)=>e(o)?o.scrollByPoint(s,a,t):Promise.resolve(o.scrollBy({top:a,left:s,behavior:t>0?"smooth":"auto"})),f=o=>s(o,a),h=o=>{if(e(o)){const s=o.scrollY;return o.scrollY=!1,s}return o.style.setProperty("overflow","hidden"),!0},l=(o,s)=>{e(o)?o.scrollY=s:o.style.removeProperty("overflow")};export{t as I,a,i as b,p as c,h as d,c as f,n as g,e as i,f as p,l as r,m as s}

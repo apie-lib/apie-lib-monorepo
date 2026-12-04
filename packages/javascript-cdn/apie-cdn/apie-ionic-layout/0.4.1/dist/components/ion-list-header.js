@@ -1,0 +1,1 @@
+import{L as o,d as p}from"./p-DpJUQijO.js";const s=o,r=p;export{s as IonListHeader,r as defineCustomElement}

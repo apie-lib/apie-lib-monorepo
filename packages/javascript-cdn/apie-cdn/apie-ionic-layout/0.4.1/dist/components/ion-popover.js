@@ -1,0 +1,1 @@
+import{P as o,d as s}from"./p-19WVy1bk.js";const p=o,r=s;export{p as IonPopover,r as defineCustomElement}

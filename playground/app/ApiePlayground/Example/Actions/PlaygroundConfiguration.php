@@ -5,6 +5,7 @@ use Apie\Core\Attributes\Internal;
 use Apie\Core\Attributes\PrefillMethod;
 use Apie\HtmlBuilders\Interfaces\ComponentRendererInterface;
 use App\ApiePlayground\Example\Dtos\ApieConfiguration;
+use App\ApiePlayground\Example\Enums\SelectedLayout;
 use Symfony\Component\Yaml\Yaml;
 
 class PlaygroundConfiguration

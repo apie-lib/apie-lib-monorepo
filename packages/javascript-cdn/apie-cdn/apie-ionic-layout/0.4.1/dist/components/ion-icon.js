@@ -1,0 +1,1 @@
+import{I as o,d as p}from"./p-C5VpUjNY.js";const s=o,r=p;export{s as IonIcon,r as defineCustomElement}

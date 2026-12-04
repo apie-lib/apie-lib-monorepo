@@ -1,0 +1,1 @@
+import{S as s,d as o}from"./p-IFqisWFJ.js";const p=s,r=o;export{p as IonSelectPopover,r as defineCustomElement}

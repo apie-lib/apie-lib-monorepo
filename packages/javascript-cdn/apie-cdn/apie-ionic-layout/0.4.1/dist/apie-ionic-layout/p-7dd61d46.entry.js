@@ -1,0 +1,4 @@
+import{r as i,h as s,H as t,d as r}from"./p-DbNvqFqw.js";
+/*!
+ * (C) Ionic http://ionicframework.com - MIT License
+ */const e=class{constructor(s){new.target===e&&i(this,s),this.onClick=()=>((i,s,t,r,e)=>{const n=this.el.closest("ion-nav");if(n)if("forward"===s){if(void 0!==t)return n.push(t,r,{skipIfBusy:!0,animationBuilder:e})}else if("root"===s){if(void 0!==t)return n.setRoot(t,r,{skipIfBusy:!0,animationBuilder:e})}else if("back"===s)return n.pop({skipIfBusy:!0,animationBuilder:e});return Promise.resolve(!1)})(0,this.routerDirection,this.component,this.componentProps,this.routerAnimation),this.component=void 0,this.componentProps=void 0,this.routerDirection="forward",this.routerAnimation=void 0}render(){return s(t,{key:"42c23dcdec5fdb25defebaf6e8a9fa75754ff8eb",onClick:this.onClick})}get el(){return r(this)}};export{e as ion_nav_link}

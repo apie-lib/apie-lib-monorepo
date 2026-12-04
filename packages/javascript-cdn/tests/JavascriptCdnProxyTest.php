@@ -38,6 +38,52 @@ class JavascriptCdnProxyTest extends TestCase
         }
     }
 
+    public function test_it_does_not_call_the_cdn_when_the_version_folder_exists_but_file_is_missing(): void
+    {
+        $directory = sys_get_temp_dir() . '/apie-javascript-cdn-' . uniqid('', true);
+        mkdir($directory . '/apie-stacktrace/0.1.6', 0777, true);
+        $client = new MockHttpClient(static function (): never {
+            self::fail('A local package folder should not trigger a CDN request.');
+        });
+
+        try {
+            $proxy = new JavascriptCdnProxy(new ArrayAdapter(), $client, $directory);
+            $response = $proxy->getResponse(new JavascriptCdnPath('apie-stacktrace@0.1.6/missing.js'));
+
+            self::assertSame(404, $response->getStatusCode());
+        } finally {
+            rmdir($directory . '/apie-stacktrace/0.1.6');
+            rmdir($directory . '/apie-stacktrace');
+            rmdir($directory);
+        }
+    }
+
+    public function test_it_serves_the_highest_local_version_for_latest(): void
+    {
+        $directory = sys_get_temp_dir() . '/apie-javascript-cdn-' . uniqid('', true);
+        foreach (['0.9.0' => 'old', '0.10.0' => 'new'] as $version => $content) {
+            mkdir($directory . '/apie-x/' . $version, 0777, true);
+            file_put_contents($directory . '/apie-x/' . $version . '/a.js', $content);
+        }
+        $client = new MockHttpClient(static function (): never {
+            self::fail('A local package folder should not trigger a CDN request.');
+        });
+
+        try {
+            $proxy = new JavascriptCdnProxy(new ArrayAdapter(), $client, $directory);
+            $response = $proxy->getResponse(new JavascriptCdnPath('apie-x@latest/a.js'));
+
+            self::assertSame('new', (string) $response->getBody());
+        } finally {
+            foreach (['0.9.0', '0.10.0'] as $version) {
+                unlink($directory . '/apie-x/' . $version . '/a.js');
+                rmdir($directory . '/apie-x/' . $version);
+            }
+            rmdir($directory . '/apie-x');
+            rmdir($directory);
+        }
+    }
+
     public function test_it_proxies_valid_scoped_package_paths_to_jsdelivr(): void
     {
         $requestedUrl = null;

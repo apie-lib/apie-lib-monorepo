@@ -3,6 +3,7 @@ namespace Apie\JavascriptCdn;
 
 use Apie\Core\FileStorage\StoredFile;
 use Apie\Core\ValueObjects\Exceptions\InvalidStringForValueObjectException;
+use Apie\Core\ValueObjects\Utils;
 use Apie\JavascriptCdn\ValueObjects\JavascriptCdnPath;
 use Nyholm\Psr7\Response;
 use Psr\Cache\CacheItemPoolInterface;
@@ -43,10 +44,14 @@ class JavascriptCdnProxy
         $fakePackage = $this->readFakePackage($packagePath);
         if ($fakePackage instanceof StoredFile) {
             return new Response(200, [
-                'Content-Type' => $fakePackage->getServerMimeType(),
+                'Content-Type' => $this->guessMimeType($packagePath) ?? $fakePackage->getServerMimeType(),
                 'Cache-Control' => 'no-cache',
                 'X-Content-Type-Options' => 'nosniff',
             ], $fakePackage->getStream());
+        }
+
+        if ($this->resolveFakeVersion($packagePath) !== null) {
+            return new Response(404, ['Content-Type' => 'text/plain', 'X-Content-Type-Options' => 'nosniff'], 'File not found.');
         }
 
         $cacheItem = $this->cache->getItem('apie_javascript_cdn.' . hash('sha256', $packagePath->toNative()));
@@ -106,9 +111,53 @@ class JavascriptCdnProxy
         return $this->createResponse($status, $headers, $body);
     }
 
+    /**
+     * Content sniffing reports javascript as text/x-java, which browsers refuse for module scripts.
+     */
+    private function guessMimeType(JavascriptCdnPath $packagePath): ?string
+    {
+        return match (strtolower(pathinfo($packagePath->getRelativePath(), PATHINFO_EXTENSION))) {
+            'js', 'mjs', 'cjs' => 'application/javascript',
+            'css' => 'text/css',
+            'json', 'map' => 'application/json',
+            default => null,
+        };
+    }
+
+    /**
+     * For 'latest' the local 'latest' folder is used if it exists, otherwise the highest local version folder.
+     */
+    private function resolveFakeVersion(JavascriptCdnPath $packagePath): ?string
+    {
+        $packageDirectory = $this->fakePackagesDirectory . DIRECTORY_SEPARATOR . $packagePath->getPackageName();
+        $version = Utils::toString($packagePath->getVersion());
+        if (is_dir($packageDirectory . DIRECTORY_SEPARATOR . $version)) {
+            return $version;
+        }
+        if (!$packagePath->isLatestVersion() || !is_dir($packageDirectory)) {
+            return null;
+        }
+        $versions = [];
+        foreach (scandir($packageDirectory) ?: [] as $entry) {
+            if ($entry[0] !== '.' && is_dir($packageDirectory . DIRECTORY_SEPARATOR . $entry)) {
+                $versions[] = $entry;
+            }
+        }
+        usort($versions, 'version_compare');
+
+        return $versions === [] ? null : end($versions);
+    }
+
     private function readFakePackage(JavascriptCdnPath $packagePath): ?StoredFile
     {
-        $filePath = realpath($this->fakePackagesDirectory . DIRECTORY_SEPARATOR . $packagePath->getRelativePath());
+        $version = $this->resolveFakeVersion($packagePath);
+        if ($version === null) {
+            return null;
+        }
+        $filePath = realpath(
+            $this->fakePackagesDirectory . DIRECTORY_SEPARATOR . $packagePath->getPackageName()
+            . DIRECTORY_SEPARATOR . $version . DIRECTORY_SEPARATOR . ($packagePath->getPath() ?: 'root.js')
+        );
         if (
             $filePath === false
             || !is_file($filePath)

@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.sample {
+  font-size: 32px;
+  padding: 0.5em;
+  border: 1px dashed #aaa;
+  margin-bottom: 1em;
+  outline: none;
+}
+
+.glyphs {
+  font-size: 24px;
+  margin-bottom: 1em;
+  word-break: break-all;
+}
+
+.sizes div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.error {
+  color: #b00020;
+}

@@ -1,0 +1,1 @@
+import{C as o,d as p}from"./p-BOY5LLQp.js";const s=o,r=p;export{s as IonCol,r as defineCustomElement}

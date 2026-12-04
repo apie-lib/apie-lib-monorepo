@@ -1,0 +1,1 @@
+import{T as o,d as s}from"./p-BwzGV5TZ.js";const p=o,r=s;export{p as GrTextarea,r as defineCustomElement}

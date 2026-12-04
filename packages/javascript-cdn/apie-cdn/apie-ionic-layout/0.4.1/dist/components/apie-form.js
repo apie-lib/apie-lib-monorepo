@@ -1,0 +1,1 @@
+import{A as o,d as p}from"./p-CGypU0dj.js";const s=o,r=p;export{s as ApieForm,r as defineCustomElement}

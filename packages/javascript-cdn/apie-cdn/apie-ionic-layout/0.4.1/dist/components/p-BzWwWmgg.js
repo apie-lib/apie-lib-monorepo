@@ -1,0 +1,4 @@
+import{l as t}from"./p-fZ8R0yuO.js";import{i as o}from"./p-C53feagD.js";import{createGesture as r}from"./p-CH3Eg9_f.js";
+/*!
+ * (C) Ionic http://ionicframework.com - MIT License
+ */const s=(s,e,n,a,c)=>{const i=s.ownerDocument.defaultView;let p=o(s);const f=t=>p?-t.deltaX:t.deltaX;return r({el:s,gestureName:"goback-swipe",gesturePriority:101,threshold:10,canStart:t=>(p=o(s),(t=>{const{startX:o}=t;return p?o>=i.innerWidth-50:o<=50})(t)&&e()),onStart:n,onMove:t=>{const o=f(t);a(o/i.innerWidth)},onEnd:o=>{const r=f(o),s=i.innerWidth,e=r/s,n=(t=>p?-t.velocityX:t.velocityX)(o),a=n>=0&&(n>.2||r>s/2),m=(a?1-e:e)*s;let g=0;if(m>5){const t=m/Math.abs(n);g=Math.min(t,540)}c(a,e<=0?.01:t(0,e,.9999),g)}})};export{s as createSwipeBackGesture}

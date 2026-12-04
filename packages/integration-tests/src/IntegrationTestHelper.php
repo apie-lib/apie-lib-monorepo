@@ -41,9 +41,18 @@ class IntegrationTestHelper
     public function createFullFrameworkConfig(DatalayerImplementation $datalayerImplementation): ApplicationConfig
     {
         return new ApplicationConfig(
-            true,
+            false,
             true,
             $datalayerImplementation
+        );
+    }
+
+    public function createMinimalFrameworkConfig(): ApplicationConfig
+    {
+        return new ApplicationConfig(
+            false,
+            false,
+            DatalayerImplementation::IN_MEMORY
         );
     }
 

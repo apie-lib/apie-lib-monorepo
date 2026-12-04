@@ -1,0 +1,1 @@
+import{T as s,d as o}from"./p-BAsLagbb.js";const a=s,p=o;export{a as GrTag,p as defineCustomElement}

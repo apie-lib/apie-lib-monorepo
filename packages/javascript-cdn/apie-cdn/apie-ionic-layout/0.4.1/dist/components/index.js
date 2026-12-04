@@ -1,0 +1,1 @@
+import{g as t}from"./p-7zd-DfzP.js";export{a as getAssetPath,r as render,s as setAssetPath,b as setNonce,c as setPlatformOptions}from"./p-7zd-DfzP.js";t();

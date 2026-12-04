@@ -1,0 +1,47 @@
+'use strict';
+
+var index = require('./index-C12yz2Jc.js');
+var FormDefinition = require('./FormDefinition-CubW7Byw.js');
+
+const apieFormFieldDefinitionCss = () => `:host{display:none!important}`;
+
+const ApieFormFieldDefinition = class {
+    constructor(hostRef) {
+        if (new.target === ApieFormFieldDefinition)
+            index.registerInstance(this, hostRef);
+        this.types = 'text';
+        this.additionalSettings = {};
+        this.status = 'idle';
+        this.prototyped = false;
+        this.valueWhenMissing = null;
+        this.allowsNull = false;
+        this.emptyStringAllowed = false;
+        this.required = false;
+        this.optional = false;
+    }
+    async getDefinition() {
+        this.status = 'building';
+        const constraints = await FormDefinition.getFormConstraints(this.el);
+        this.status = 'built';
+        return Promise.resolve({
+            fieldType: 'single',
+            name: this.name,
+            label: this.label,
+            optional: this.optional,
+            types: this.types.split(','),
+            valueWhenMissing: this.valueWhenMissing,
+            additionalSettings: this.additionalSettings,
+            allowsNull: this.allowsNull,
+            emptyStringAllowed: this.emptyStringAllowed,
+            required: this.required,
+            constraints,
+        });
+    }
+    render() {
+        return (index.h(index.Host, { key: '1a93b12513b11745cb62c2aa4f79ae8869fde349' }, index.h("slot", { key: '3ab51cc6b52abcdbf1afd29b12eaaa71ace5eef7' })));
+    }
+    get el() { return index.getElement(this); }
+};
+ApieFormFieldDefinition.style = apieFormFieldDefinitionCss();
+
+exports.apie_form_field_definition = ApieFormFieldDefinition;

@@ -1,0 +1,37 @@
+import { VNode } from '../../stencil-public-runtime';
+import { FormDefinition, NestedRecord, Primitive, SubmitField } from '../../utils/FormDefinition';
+import { RenderInfo } from '../../utils/RenderInfo';
+export declare class ApieForm {
+    formDefinition: FormDefinition;
+    action: string;
+    method: string;
+    submitLabel: string;
+    csrfToken: string | null;
+    initialValue: NestedRecord<SubmitField>;
+    value: NestedRecord<SubmitField>;
+    internalState: NestedRecord<Primitive>;
+    validationErrors: NestedRecord<string>;
+    definitionId: string;
+    supportsMultipart: boolean;
+    debugMode: boolean;
+    renderInfo: RenderInfo;
+    polymorphicColumnName?: string;
+    polymorphicFormDefinition?: Record<string, string>;
+    instantiated: boolean;
+    private onInternalStateUpdate;
+    private onFieldUpdate;
+    private getItem;
+    private onAddItemList;
+    private removeFromList;
+    private renderRootField;
+    onDefinitionIdChange(newValue: any): Promise<void>;
+    updateDefinitionIdOnPolymorphicDefinition(): void;
+    renderPolymorphicSelection(): VNode | VNode[];
+    private formName;
+    private renderField;
+    private renderSubmitButton;
+    private getCalculatedAction;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    render(): any;
+}

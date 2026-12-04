@@ -1,0 +1,42 @@
+{
+  "entries": [
+    "components/apie-php-date-input/apie-php-date-input.js",
+    "components/apie-3ds-preview/apie-3ds-preview.js",
+    "components/apie-archive-preview/apie-archive-preview.js",
+    "components/apie-audio-preview/apie-audio-preview.js",
+    "components/apie-code-preview/apie-code-preview.js",
+    "components/apie-combobox-input/apie-combobox-input.js",
+    "components/apie-constraint-check-definition/apie-constraint-check-definition.js",
+    "components/apie-docx-preview/apie-docx-preview.js",
+    "components/apie-file-preview/apie-file-preview.js",
+    "components/apie-font-preview/apie-font-preview.js",
+    "components/apie-form/apie-form.js",
+    "components/apie-form-definition/apie-form-definition.js",
+    "components/apie-form-field-definition/apie-form-field-definition.js",
+    "components/apie-form-group-definition/apie-form-group-definition.js",
+    "components/apie-form-list-definition/apie-form-list-definition.js",
+    "components/apie-form-map/apie-form-map.js",
+    "components/apie-form-map-definition/apie-form-map-definition.js",
+    "components/apie-form-select/apie-form-select.js",
+    "components/apie-form-select-definition/apie-form-select-definition.js",
+    "components/apie-html-preview/apie-html-preview.js",
+    "components/apie-image-preview/apie-image-preview.js",
+    "components/apie-json-preview/apie-json-preview.js",
+    "components/apie-markdown-preview/apie-markdown-preview.js",
+    "components/apie-midi-preview/apie-midi-preview.js",
+    "components/apie-pdf-preview/apie-pdf-preview.js",
+    "components/apie-render-types/apie-render-types.js",
+    "components/apie-single-input/apie-single-input.js",
+    "components/apie-test-input/apie-test-input.js",
+    "components/apie-txt-preview/apie-txt-preview.js",
+    "components/apie-xlsx-preview/apie-xlsx-preview.js"
+  ],
+  "mixins": [],
+  "compiler": {
+    "name": "@stencil/core",
+    "version": "4.45.5",
+    "typescriptVersion": "5.8.3"
+  },
+  "collections": [],
+  "bundles": []
+}

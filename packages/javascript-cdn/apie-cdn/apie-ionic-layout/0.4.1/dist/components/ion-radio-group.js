@@ -1,0 +1,1 @@
+import{R as o,d as s}from"./p-CoQRVq1D.js";const p=o,r=s;export{p as IonRadioGroup,r as defineCustomElement}
