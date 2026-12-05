@@ -90,7 +90,8 @@ export class ApieSingleInput {
       required: this.required,
       touched: this.isTouched,
       onTouched: () => { this.isTouched = true; this.touched.emit(); },
-      internalState: toString(this.internalState),
+      // the default internal state is an object, which must not end up as '[object Object]' in text inputs
+      internalState: typeof this.internalState === 'object' ? '' : toString(this.internalState),
       internalStateChanged: (newValue) => {
         this.internalState = newValue
         this.internalStateChanged.emit(this.internalState);

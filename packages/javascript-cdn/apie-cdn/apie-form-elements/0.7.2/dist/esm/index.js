@@ -302,7 +302,7 @@ class FallbackRenderInfo extends RenderInfo {
                     });
                 }
                 const nullIsOption = hasInputOptionValue(state, null);
-                const disabled = state.disabled || (!nullIsOption && state.value === null);
+                const disabled = state.disabled || (state.allowsNull && !nullIsOption && state.value === null);
                 return state.currentFieldWrapper([
                     h("select", { disabled: disabled, onBlur: () => state.onTouched(), onChange: (ev) => state.valueChanged(ev.target.value) }, !hasInputOptionValue(state, state.value) && h("option", { key: toString(state.value), value: toString(state.value), selected: true }, state.value), state.additionalSettings.options.map((opt) => h("option", { key: toString(opt.value), value: toString(opt.value), selected: state.value === opt.value }, opt.name))),
                 ], state, {

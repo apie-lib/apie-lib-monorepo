@@ -1,8 +1,8 @@
 'use strict';
 
 var index = require('./index-C12yz2Jc.js');
-var IonicFormRender = require('./IonicFormRender-C1e7eBhi.js');
-var FallbackRenderInfo = require('./FallbackRenderInfo-Bwa98J--.js');
+var IonicFormRender = require('./IonicFormRender-BPJOx5-Z.js');
+var FallbackRenderInfo = require('./FallbackRenderInfo-9dOxK-IV.js');
 var haptic = require('./haptic-DCn793nz.js');
 var index$1 = require('./index-Calgykmz.js');
 var helpers = require('./helpers-BUnIPfEr.js');

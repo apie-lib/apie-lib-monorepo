@@ -72,7 +72,9 @@ class RestApiServiceProvider extends ServiceProvider
                     $app->make(\Apie\Core\ContextBuilders\ContextBuilderFactory::class),
                     $app->make(\Apie\Common\ApieFacade::class),
                     $app->make(\Apie\Common\StreamFactory\StreamFactoryInterface::class),
-                    $app->make(\Apie\Common\Events\ResponseDispatcher::class)
+                    $app->make(\Apie\Common\Events\ResponseDispatcher::class),
+                    $app->make(\Apie\Core\BoundedContext\BoundedContextHashmap::class),
+                    $this->parseArgument('%apie.rest_api.base_url%', \Apie\RestApi\Controllers\RestApiController::class, 5)
                 );
             }
         );

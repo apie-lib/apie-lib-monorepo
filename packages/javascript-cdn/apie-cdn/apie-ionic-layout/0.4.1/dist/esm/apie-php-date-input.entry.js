@@ -1,6 +1,6 @@
 import { r as registerInstance, e as createEvent, h, H as Host } from './index-DbNvqFqw.js';
 import { g as getDefaultExportFromCjs } from './_commonjsHelpers-E-ZsRS8r.js';
-import { F as FallbackRenderInfo } from './FallbackRenderInfo-Dj2ilIsi.js';
+import { F as FallbackRenderInfo } from './FallbackRenderInfo-DvgmzKS5.js';
 import './FormDefinition-y6-YhZJS.js';
 
 /**

@@ -1,9 +1,9 @@
 'use strict';
 
 var index = require('./index-C12yz2Jc.js');
-var IonicFormRender = require('./IonicFormRender-C1e7eBhi.js');
+var IonicFormRender = require('./IonicFormRender-BPJOx5-Z.js');
 var FormDefinition = require('./FormDefinition-CubW7Byw.js');
-require('./FallbackRenderInfo-Bwa98J--.js');
+require('./FallbackRenderInfo-9dOxK-IV.js');
 
 const apieIonicFormCss = () => `:host{display:block}ion-input{padding:8px;margin:8px}form{max-height:50px;aspect-ratio:0.5}`;
 

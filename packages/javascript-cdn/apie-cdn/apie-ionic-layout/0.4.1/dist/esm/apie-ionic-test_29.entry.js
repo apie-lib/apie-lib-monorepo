@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host, w as writeTask, e as createEvent, a as getIonMode$1, f as readTask, d as getElement, c as config, i as forceUpdate, j as isPlatform, k as getAssetPath } from './index-DbNvqFqw.js';
-import { I as IonicFormRender } from './IonicFormRender-BMhBkJ-m.js';
-import { F as FallbackRenderInfo } from './FallbackRenderInfo-Dj2ilIsi.js';
+import { I as IonicFormRender } from './IonicFormRender-DYynTovP.js';
+import { F as FallbackRenderInfo } from './FallbackRenderInfo-DvgmzKS5.js';
 import { b as hapticSelectionEnd, a as hapticSelectionChanged, h as hapticSelectionStart, d as hapticSelection } from './haptic-C3ucbArX.js';
 import { createGesture } from './index-CF4QYFB3.js';
 import { e as raf, o as hasShadowDom, j as inheritAriaAttributes, m as renderHiddenInput, h as hasLazyBuild, c as componentOnReady, l as debounceEvent, i as inheritAttributes$1, g as getElementRoot, b as addEventListener, r as removeEventListener, f as focusVisibleElement } from './helpers-CYcxG1V-.js';

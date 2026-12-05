@@ -1,7 +1,7 @@
 import { r as registerInstance, h, a as getElement } from './index-BWp6xnIq.js';
-import { G as GraphiteFormRender } from './GraphiteFormRender-D2l4rg7X.js';
+import { G as GraphiteFormRender } from './GraphiteFormRender-DTogcKHf.js';
 import { f as clone } from './FormDefinition-BNQwCL9B.js';
-import './FallbackRenderInfo-CjS2kvp_.js';
+import './FallbackRenderInfo-p21RkcmZ.js';
 
 const apieGraphiteFormCss = () => `:host{display:block}ion-input{padding:8px;margin:8px}form{max-height:50px;aspect-ratio:0.5}`;
 

@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-C12yz2Jc.js');
-var FallbackRenderInfo = require('./FallbackRenderInfo-Bwa98J--.js');
+var FallbackRenderInfo = require('./FallbackRenderInfo-9dOxK-IV.js');
 var FormDefinition = require('./FormDefinition-CubW7Byw.js');
 
 const apieFormMapCss = () => `:host{display:block;width:100%;height:100%;box-sizing:border-box}`;
@@ -398,7 +398,8 @@ const ApieSingleInput = class {
             required: this.required,
             touched: this.isTouched,
             onTouched: () => { this.isTouched = true; this.touched.emit(); },
-            internalState: FormDefinition.toString(this.internalState),
+            // the default internal state is an object, which must not end up as '[object Object]' in text inputs
+            internalState: typeof this.internalState === 'object' ? '' : FormDefinition.toString(this.internalState),
             internalStateChanged: (newValue) => {
                 this.internalState = newValue;
                 this.internalStateChanged.emit(this.internalState);
@@ -406,7 +407,7 @@ const ApieSingleInput = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '5dc6606dfd58ed36edb6f1dc1d9e5b9bc3d3ae6b' }, this.renderInput(), index.h("slot", { key: 'c325f52c80abca85db0242b0a80ecc3b0c10598a' })));
+        return (index.h(index.Host, { key: '1d26bed49eea70f96fa6a25dad2f62c34046a6d0' }, this.renderInput(), index.h("slot", { key: '5b01e866e22b3fd0bb23b493a9336dff26e12066' })));
     }
 };
 ApieSingleInput.style = apieSingleInputCss();

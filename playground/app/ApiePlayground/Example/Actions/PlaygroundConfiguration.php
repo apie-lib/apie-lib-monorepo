@@ -40,6 +40,15 @@ class PlaygroundConfiguration
         }
     }
 
+    #[Internal]
+    public static function fillInConfiguration()
+    {
+        return [
+            'apieConfiguration' => ApieConfiguration::createFromConfig(),
+        ];
+    }
+
+    #[PrefillMethod('fillInConfiguration')]
     public function applyConfiguration(
         ApieConfiguration $apieConfiguration
     ): ApieConfiguration {

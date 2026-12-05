@@ -25,9 +25,9 @@ class JavascriptCdnServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\JavascriptCdn\RouteDefinitions\JavascriptCdnRouteDefinitionProvider::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'apie.common.route_definition',
               ),
             )
@@ -53,7 +53,7 @@ class JavascriptCdnServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\JavascriptCdn\Controllers\JavascriptCdnProxyController::class,
-            array(
+            array (
               0 => 'controller.service_arguments',
             )
         );

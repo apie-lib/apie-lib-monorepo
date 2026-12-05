@@ -27,7 +27,8 @@ class RestApiControllerTest extends TestCase
             ContextBuilderFactory::create($boundedContextHashmap, DecoderHashmap::create()),
             $this->givenAnApieFacade(RunAction::class, $boundedContextHashmap),
             ChainedStreamFactory::create(),
-            new ResponseDispatcher(new EventDispatcher())
+            new ResponseDispatcher(new EventDispatcher()),
+            $boundedContextHashmap
         );
     }
 
@@ -50,6 +51,7 @@ class RestApiControllerTest extends TestCase
         $request = $this->givenAGetRequest('/SecretCode');
         $actual = $testItem($request);
         $this->assertStringContainsStringIgnoringCase('application/json', $actual->getHeader('Content-Type')[0] ?? '(null)');
+        $this->assertFalse($actual->hasHeader('Location'));
         $body = json_decode((string) $actual->getBody(), true);
         $expectedData = StaticActionExample::secretCode()->toArray();
         $this->assertEquals(

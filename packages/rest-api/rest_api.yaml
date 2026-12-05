@@ -29,6 +29,8 @@ services:
       - '@Apie\Common\ApieFacade'
       - '@Apie\Common\StreamFactory\StreamFactoryInterface'
       - '@Apie\Common\Events\ResponseDispatcher'
+      - '@Apie\Core\BoundedContext\BoundedContextHashmap'
+      - '%apie.rest_api.base_url%'
     tags: ['controller.service_arguments']
 
   Apie\RestApi\Controllers\QueryResourceListController:

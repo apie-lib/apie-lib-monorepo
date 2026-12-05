@@ -1,0 +1,51 @@
+{
+  "entries": [
+    "components/apie-ugly-form/apie-ugly-form.js",
+    "components/apie-ugly-test/apie-ugly-test.js"
+  ],
+  "mixins": [],
+  "compiler": {
+    "name": "@stencil/core",
+    "version": "4.45.6",
+    "typescriptVersion": "5.8.3"
+  },
+  "collections": [
+    {
+      "name": "apie-form-elements",
+      "tags": [
+        "apie-3ds-preview",
+        "apie-archive-preview",
+        "apie-audio-preview",
+        "apie-code-preview",
+        "apie-combobox-input",
+        "apie-constraint-check-definition",
+        "apie-docx-preview",
+        "apie-file-preview",
+        "apie-font-preview",
+        "apie-form",
+        "apie-form-definition",
+        "apie-form-field-definition",
+        "apie-form-group-definition",
+        "apie-form-list-definition",
+        "apie-form-map",
+        "apie-form-map-definition",
+        "apie-form-select",
+        "apie-form-select-definition",
+        "apie-html-preview",
+        "apie-image-preview",
+        "apie-json-preview",
+        "apie-markdown-preview",
+        "apie-midi-preview",
+        "apie-pdf-preview",
+        "apie-php-date-input",
+        "apie-render-types",
+        "apie-single-input",
+        "apie-test-input",
+        "apie-txt-preview",
+        "apie-xlsx-preview",
+        "vga-screen"
+      ]
+    }
+  ],
+  "bundles": []
+}

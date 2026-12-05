@@ -284,7 +284,7 @@ export class FallbackRenderInfo extends RenderInfo
               );
             }
             const nullIsOption = hasInputOptionValue(state, null);
-            const disabled = state.disabled || (!nullIsOption && state.value === null);
+            const disabled = state.disabled || (state.allowsNull && !nullIsOption && state.value === null);
             
             return state.currentFieldWrapper(
               [

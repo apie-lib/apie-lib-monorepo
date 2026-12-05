@@ -353,6 +353,8 @@
             "Apie\\HtmlBuilders\\ValueObjects\\FormName",
             "Apie\\HtmlBuilders\\ErrorHandler\\WrappedErrorTrace",
             "Apie\\HtmlBuilders\\ErrorHandler\\WrappedErrorTraceList",
+            "Apie\\JavascriptCdn\\Enums\\Latest",
+            "Apie\\JavascriptCdn\\ValueObjects\\JavascriptCdnPath",
             "Apie\\DateValueObjects\\Ranges\\DateTimeRange",
             "Apie\\DateValueObjects\\DateWithTimezone",
             "Apie\\DateValueObjects\\HourAndMinutes",

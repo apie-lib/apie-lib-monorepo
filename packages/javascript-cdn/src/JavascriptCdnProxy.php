@@ -50,7 +50,10 @@ class JavascriptCdnProxy
             ], $fakePackage->getStream());
         }
 
-        if ($this->resolveFakeVersion($packagePath) !== null) {
+        if (
+            $this->resolveFakeVersion($packagePath) !== null
+            || is_dir($this->fakePackagesDirectory . DIRECTORY_SEPARATOR . $packagePath->getPackageName())
+        ) {
             return new Response(404, ['Content-Type' => 'text/plain', 'X-Content-Type-Options' => 'nosniff'], 'File not found.');
         }
 

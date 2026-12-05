@@ -1,9 +1,9 @@
 'use strict';
 
 var index = require('./index-Br8lHLzc.js');
-var GraphiteFormRender = require('./GraphiteFormRender-BRrdPSFN.js');
+var GraphiteFormRender = require('./GraphiteFormRender-B4pjfmtJ.js');
 var FormDefinition = require('./FormDefinition-CubW7Byw.js');
-require('./FallbackRenderInfo-fpj20Ro6.js');
+require('./FallbackRenderInfo-BczJ4Diw.js');
 
 const apieGraphiteFormCss = () => `:host{display:block}ion-input{padding:8px;margin:8px}form{max-height:50px;aspect-ratio:0.5}`;
 

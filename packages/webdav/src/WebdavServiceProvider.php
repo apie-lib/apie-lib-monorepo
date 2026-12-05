@@ -33,9 +33,9 @@ class WebdavServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Webdav\RouteDefinitions\WebdavRouteDefinitionProvider::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'apie.common.route_definition',
               ),
             )
@@ -54,9 +54,9 @@ class WebdavServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Webdav\Controller\WebdavController::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'controller.service_arguments',
               ),
             )

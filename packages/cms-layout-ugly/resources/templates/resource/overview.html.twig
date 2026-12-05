@@ -11,7 +11,7 @@
   </thead>
   <tbody>
     {% for row in property('list') %}
-      <tr>
+      <tr{% if row.id is defined and row.id is not null and row.id is not iterable %} class="clickable" data-href="{{ row.id|url_encode }}" tabindex="0"{% endif %}>
         {% for column in property('columns') %}
           <td>
             {% set value = row[column]|default(null) %}
@@ -22,6 +22,21 @@
     {% endfor %}
   </tbody>
 </table>
+<script>
+  (function () {
+    function go(row) {
+      location.href = location.protocol + '//' + location.host + location.pathname.replace(/\/$/, '') + '/' + row.dataset.href;
+    }
+    document.querySelectorAll('tr.clickable').forEach(function (row) {
+      row.addEventListener('click', function (e) {
+        if (!e.target.closest('a, button, input, select, textarea')) { go(row); }
+      });
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target === row) { go(row); }
+      });
+    });
+  })();
+</script>
 {% else %}
 List is empty
 {% endif %}

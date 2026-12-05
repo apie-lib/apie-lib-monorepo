@@ -27,12 +27,12 @@ By default, fake packages are read from the package's `apie-cdn/` directory. To 
 ```text
 fake-packages/
 └── apie-stacktrace/
-    └── 0.1.6/
+    └── 0.1.7/
         └── dist/
             └── apie-stacktrace/
                 └── apie-stacktrace.esm.js
 ```
 
-The file above is returned for `/npm/apie-stacktrace@0.1.6/dist/apie-stacktrace/apie-stacktrace.esm.js`; requests without a matching local file are proxied to jsDelivr.
+The file above is returned for `/npm/apie-stacktrace@0.1.6/dist/apie-stacktrace/apie-stacktrace.esm.js`; if a package directory exists under `apie-cdn/`, only the local files are used and a missing version or file returns a 404 instead of falling back to jsDelivr. Packages without a local directory are proxied to jsDelivr.
 
 This package is PHP-only and does not change the CDN URLs currently emitted by `apie/html-builders` or the layout packages.

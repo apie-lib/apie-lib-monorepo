@@ -26,12 +26,12 @@ class JavascriptCdnProxyTest extends TestCase
     public function it_serves_content_from_the_cdn_proxy(TestApplicationInterface $testApplication)
     {
         $testApplication->bootApplication();
-        $response = $testApplication->httpRequestGet('/npm/apie-stacktrace@0.1.6');
+        $response = $testApplication->httpRequestGet('/npm/apie-stacktrace@0.1.7');
         $this->assertEquals(200, $response->getStatusCode(), 'Body is ' . $response->getBody());
-        $this->assertEquals('application/javascript', $response->getHeaderLine('Content-Type'));
+        $this->assertStringStartsWith('application/javascript', $response->getHeaderLine('Content-Type'));
         $this->assertEquals('nosniff', $response->getHeaderLine('X-Content-Type-Options'));
         $this->assertEquals(
-            file_get_contents(__DIR__ . '/../../../javascript-cdn/apie-cdn/apie-stacktrace/0.1.6/root.js'),
+            file_get_contents(__DIR__ . '/../../../javascript-cdn/apie-cdn/apie-stacktrace/0.1.7/root.js'),
             (string) $response->getBody()
         );
         $testApplication->cleanApplication();
