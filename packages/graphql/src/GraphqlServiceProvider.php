@@ -25,9 +25,9 @@ class GraphqlServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Graphql\RouteDefinitions\GraphqlRouteDefinitionProvider::class,
-            array (
-              0 => 
-              array (
+            array(
+              0 =>
+              array(
                 'name' => 'apie.common.route_definition',
               ),
             )
@@ -55,7 +55,7 @@ class GraphqlServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Graphql\Controllers\DownloadFileController::class,
-            array (
+            array(
               0 => 'controller.service_arguments',
             )
         );
@@ -73,7 +73,7 @@ class GraphqlServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Graphql\Controllers\GraphqlController::class,
-            array (
+            array(
               0 => 'controller.service_arguments',
             )
         );
@@ -90,7 +90,7 @@ class GraphqlServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Graphql\Controllers\GraphqlPlaygroundController::class,
-            array (
+            array(
               0 => 'controller.service_arguments',
             )
         );

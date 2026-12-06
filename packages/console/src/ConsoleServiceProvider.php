@@ -56,9 +56,9 @@ class ConsoleServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Console\ContextBuilders\ConsoleLoginContextBuilder::class,
-            array (
-              0 => 
-              array (
+            array(
+              0 =>
+              array(
                 'name' => 'apie.core.context_builder',
                 'priority' => -20,
               ),
@@ -77,9 +77,9 @@ class ConsoleServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Console\ApieInputHelper::class,
-            array (
-              0 => 
-              array (
+            array(
+              0 =>
+              array(
                 'name' => 'console.helper',
               ),
             )

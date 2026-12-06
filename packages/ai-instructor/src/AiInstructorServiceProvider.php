@@ -27,7 +27,7 @@ class AiInstructorServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\AiInstructor\AiInstructor::class,
-            array (
+            array(
               0 => 'apie.context',
             )
         );
@@ -46,7 +46,7 @@ class AiInstructorServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\AiInstructor\AiClient::class,
-            array (
+            array(
               0 => 'apie.context',
             )
         );
@@ -62,9 +62,9 @@ class AiInstructorServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\AiInstructor\AiPlaygroundCommand::class,
-            array (
-              0 => 
-              array (
+            array(
+              0 =>
+              array(
                 'name' => 'console.command',
               ),
             )

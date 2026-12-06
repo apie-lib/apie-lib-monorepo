@@ -12,6 +12,9 @@ use Apie\IntegrationTests\Apie\TypeDemo\Resources\UploadedFile;
 use Apie\IntegrationTests\Apie\TypeDemo\Resources\User;
 use Apie\IntegrationTests\IntegrationTestHelper;
 
+/**
+ * @codeCoverageIgnore
+ */
 class GraphqlTestHelper extends IntegrationTestHelper
 {
     public function createEmptyCall(): GraphqlProvider
