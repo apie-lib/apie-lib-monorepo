@@ -354,6 +354,24 @@ export class ApieForm {
     return <div></div>
   }
 
+  // The fields are rendered outside the <form>, so the browser does not do implicit submission on Enter.
+  private submitOnEnter(ev: KeyboardEvent) {
+    const target = ev.composedPath()[0] as HTMLElement;
+    if (ev.key !== 'Enter' || ev.defaultPrevented || ev.isComposing || target?.tagName !== 'INPUT') {
+      return;
+    }
+    if (['submit', 'button', 'file', 'checkbox', 'radio'].includes((target as HTMLInputElement).type)) {
+      return;
+    }
+    const form = (ev.currentTarget as HTMLElement).querySelector('form');
+    const submitButton = form?.querySelector('[type=submit]') as HTMLInputElement | null;
+    if (!form || submitButton?.disabled) {
+      return;
+    }
+    ev.preventDefault();
+    form.requestSubmit();
+  }
+
   private renderSubmitButton() {
     return this.renderInfo.renderSubmitButton({
       label: this.submitLabel,
@@ -413,7 +431,7 @@ export class ApieForm {
     );
 
     return (
-      <Host>
+      <Host onKeyDown={(ev: KeyboardEvent) => this.submitOnEnter(ev)}>
         { this.debugMode && <pre>{ JSON.stringify(
           this.value,
           (_key: string, value: any) => {

@@ -85968,7 +85968,7 @@ var pdfWorker = /*#__PURE__*/Object.freeze({
   WorkerMessageHandler: __webpack_exports__WorkerMessageHandler
 });
 
-const apiePdfPreviewCss = () => `.sc-apie-pdf-preview-h{display:block}`;
+const apiePdfPreviewCss = () => `.sc-apie-pdf-preview-h{display:block}canvas.sc-apie-pdf-preview{display:block;max-width:100%;height:auto}`;
 
 // pdfjs falls back to this in-page "fake worker" when it is set on globalThis
 globalThis.pdfjsWorker = pdfWorker;

@@ -1,11 +1,11 @@
 'use strict';
 
 var index = require('./index-Br8lHLzc.js');
-var GraphiteFormRender = require('./GraphiteFormRender-B4pjfmtJ.js');
+var GraphiteFormRender = require('./GraphiteFormRender-CJWU3EM3.js');
 var FormDefinition = require('./FormDefinition-CubW7Byw.js');
 require('./FallbackRenderInfo-BczJ4Diw.js');
 
-const apieGraphiteFormCss = () => `:host{display:block}ion-input{padding:8px;margin:8px}form{max-height:50px;aspect-ratio:0.5}`;
+const apieGraphiteFormCss = () => `:host{display:block}ion-input{padding:8px;margin:8px}form{width:100%}`;
 
 const ApieGraphiteForm = class {
     constructor(hostRef) {

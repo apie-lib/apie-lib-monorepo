@@ -29,8 +29,7 @@
     "components/apie-single-input/apie-single-input.js",
     "components/apie-test-input/apie-test-input.js",
     "components/apie-txt-preview/apie-txt-preview.js",
-    "components/apie-xlsx-preview/apie-xlsx-preview.js",
-    "components/vga-screen/vga-screen.js"
+    "components/apie-xlsx-preview/apie-xlsx-preview.js"
   ],
   "mixins": [],
   "compiler": {

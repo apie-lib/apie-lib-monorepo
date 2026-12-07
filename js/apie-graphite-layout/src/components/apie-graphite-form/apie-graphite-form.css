@@ -7,6 +7,5 @@ ion-input {
 }
 
 form {
-  max-height: 50px;
-  aspect-ratio: 0.5;
+  width: 100%;
 }

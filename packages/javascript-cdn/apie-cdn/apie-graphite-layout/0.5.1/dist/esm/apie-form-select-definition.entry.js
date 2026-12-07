@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host, a as getElement } from './index-BWp6xnIq.js';
-import { t as toString, f as clone, g as getFormConstraints } from './FormDefinition-BNQwCL9B.js';
+import { t as toString, h as clone, g as getFormConstraints } from './FormDefinition-Blj75P7h.js';
 
 const apieFormSelectDefinitionCss = () => `:host{display:block}`;
 

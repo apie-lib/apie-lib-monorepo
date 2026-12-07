@@ -13,16 +13,18 @@ function renderFieldRow(content: VNode|VNode[], state: InputState, fieldWrapOpti
     const canEnterEmptyString = fieldWrapOptions.canEnterEmptyString !== false;
     const showServersideErrors = fieldWrapOptions.canShowServersideValidationErrors !== false;
     const showClientsideErrors = fieldWrapOptions.canShowClientsideValidationErrors !== false;
-    
+    // Centers the icons on the control. The padding compensates for the label above the control, so they line up with the input itself.
+    const sideColumnStyle = { display: 'flex', alignItems: 'center', justifyContent: 'center', alignSelf: 'center', paddingTop: '34px', flex: '0 0 auto', width: '10%', minWidth: '3rem', boxSizing: 'border-box' as const };
+
     return <div style={{display: 'flex', flexDirection: 'column'}}>
-        <div style={{ width: "100%", display:"flex", alignItems: 'center' }}>
-            <div style={{ width: "10%" }}>
+        <div style={{ width: "100%", display:"flex", alignItems: 'stretch' }}>
+            <div style={sideColumnStyle}>
             { state.allowsNull && (!canEnterEmptyString || state.emptyStringAllowed) && <gr-checkbox style={{'--gr-toggle-size': '2rem'}} disabled={state.disabled} checked={state.value !== null} onClick={(ev) => { state.onTouched(); if (!(ev.target as any).checked) { state.valueChanged(null); } else { state.valueChanged(''); }}} /> }
             </div>
-            <div style={{ width: "80%" }}>
+            <div style={{ flex: "1 1 auto", minWidth: '0' }}>
                 {content}
             </div>
-            <div style={{ width: "10%" }}>
+            <div style={sideColumnStyle}>
                 {(state.validationResult.valid && undefined === state.serverValidationError[''])  ? <div style={{color: 'green', fontSize: 'xx-large'}}>✅</div> : <div style={{color: 'green', filter: "grayscale(100%)", fontSize: 'xx-large'}}>✅</div>}
             </div>
         </div>
@@ -62,13 +64,14 @@ function renderGraphiteInput(
             label={state.label}
             disabled={state.disabled}
             invalid={!state.validationResult.valid || messages}
-            invalidText={messages}
+            // without the row wrapper nothing else shows the server errors
+            invalidText={wrapRow ? undefined : messages}
             {...attributes}
             onGr-change={(ev: any) => state.valueChanged(ev.target?.value)}
         >
             {subNodes}
         </gr-input>;
-    return wrapRow ? state.currentFieldWrapper(input, state, { canEnterEmptyString, canShowServersideValidationErrors: false }) : input;
+    return wrapRow ? state.currentFieldWrapper(input, state, { canEnterEmptyString }) : input;
 }
 export class GraphiteFormRender extends RenderInfo
 {
@@ -266,7 +269,13 @@ export class GraphiteFormRender extends RenderInfo
     }
 
     public renderSubmitButton(state: SubmitButtonState): VNode|VNode[] {
-        return <gr-button type="submit" disabled={state.disabled}>{state.label}</gr-button>
+        return <div style={{ display: 'flex', width: '100%', margin: '1.5rem 0' }}>
+            <div style={{ flex: '0 0 auto', width: '10%', minWidth: '3rem' }}></div>
+            <div style={{ flex: '1 1 auto', minWidth: '0', display: 'flex', justifyContent: 'flex-end' }}>
+                <gr-button type="submit" variant="primary" disabled={state.disabled}>{state.label}</gr-button>
+            </div>
+            <div style={{ flex: '0 0 auto', width: '10%', minWidth: '3rem' }}></div>
+        </div>
     }
 
     public renderFormGroup(state: FormGroupState, subElements: VNode[], key: number | string | null = null): VNode|VNode[] {

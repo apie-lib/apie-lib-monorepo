@@ -253,6 +253,23 @@ export class ApieForm {
         console.log(state);
         return h("div", null);
     }
+    // The fields are rendered outside the <form>, so the browser does not do implicit submission on Enter.
+    submitOnEnter(ev) {
+        const target = ev.composedPath()[0];
+        if (ev.key !== 'Enter' || ev.defaultPrevented || ev.isComposing || (target === null || target === void 0 ? void 0 : target.tagName) !== 'INPUT') {
+            return;
+        }
+        if (['submit', 'button', 'file', 'checkbox', 'radio'].includes(target.type)) {
+            return;
+        }
+        const form = ev.currentTarget.querySelector('form');
+        const submitButton = form === null || form === void 0 ? void 0 : form.querySelector('[type=submit]');
+        if (!form || (submitButton === null || submitButton === void 0 ? void 0 : submitButton.disabled)) {
+            return;
+        }
+        ev.preventDefault();
+        form.requestSubmit();
+    }
     renderSubmitButton() {
         return this.renderInfo.renderSubmitButton({
             label: this.submitLabel,
@@ -303,7 +320,7 @@ export class ApieForm {
             }
         });
         fields.push(this.renderInfo.renderUnmappedErrors(unmappedValidationErrors, state.validationErrors));
-        return (h(Host, null, this.debugMode && h("pre", null, JSON.stringify(this.value, (_key, value) => {
+        return (h(Host, { onKeyDown: (ev) => this.submitOnEnter(ev) }, this.debugMode && h("pre", null, JSON.stringify(this.value, (_key, value) => {
             if (value instanceof File) {
                 return { name: value.name, type: value.type, lastModified: value.lastModified, size: value.size };
             }

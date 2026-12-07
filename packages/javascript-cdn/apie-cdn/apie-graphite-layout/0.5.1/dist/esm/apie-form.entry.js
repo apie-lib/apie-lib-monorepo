@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host } from './index-BWp6xnIq.js';
-import { a as toArray, h as createFormFieldState, t as toString, v as validate, i as handlesValidationForField, j as toChildState, f as clone, k as changeForm } from './FormDefinition-BNQwCL9B.js';
-import { F as FallbackRenderInfo, t as toSingleError } from './FallbackRenderInfo-p21RkcmZ.js';
+import { a as toArray, j as createFormFieldState, t as toString, v as validate, k as handlesValidationForField, l as toChildState, h as clone, m as changeForm } from './FormDefinition-Blj75P7h.js';
+import { F as FallbackRenderInfo, t as toSingleError } from './FallbackRenderInfo-BIBUxgOu.js';
 
 const apieFormCss = () => `:host{display:block;width:100%;height:100%;box-sizing:border-box}`;
 
@@ -256,6 +256,23 @@ const ApieForm = class {
         console.log(state);
         return h("div", null);
     }
+    // The fields are rendered outside the <form>, so the browser does not do implicit submission on Enter.
+    submitOnEnter(ev) {
+        const target = ev.composedPath()[0];
+        if (ev.key !== 'Enter' || ev.defaultPrevented || ev.isComposing || (target === null || target === void 0 ? void 0 : target.tagName) !== 'INPUT') {
+            return;
+        }
+        if (['submit', 'button', 'file', 'checkbox', 'radio'].includes(target.type)) {
+            return;
+        }
+        const form = ev.currentTarget.querySelector('form');
+        const submitButton = form === null || form === void 0 ? void 0 : form.querySelector('[type=submit]');
+        if (!form || (submitButton === null || submitButton === void 0 ? void 0 : submitButton.disabled)) {
+            return;
+        }
+        ev.preventDefault();
+        form.requestSubmit();
+    }
     renderSubmitButton() {
         return this.renderInfo.renderSubmitButton({
             label: this.submitLabel,
@@ -306,7 +323,7 @@ const ApieForm = class {
             }
         });
         fields.push(this.renderInfo.renderUnmappedErrors(unmappedValidationErrors, state.validationErrors));
-        return (h(Host, null, this.debugMode && h("pre", null, JSON.stringify(this.value, (_key, value) => {
+        return (h(Host, { onKeyDown: (ev) => this.submitOnEnter(ev) }, this.debugMode && h("pre", null, JSON.stringify(this.value, (_key, value) => {
             if (value instanceof File) {
                 return { name: value.name, type: value.type, lastModified: value.lastModified, size: value.size };
             }

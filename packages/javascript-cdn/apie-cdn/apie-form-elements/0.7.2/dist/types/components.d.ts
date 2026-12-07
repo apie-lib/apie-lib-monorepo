@@ -566,29 +566,6 @@ export namespace Components {
          */
         "file": File|null;
     }
-    interface VgaScreen {
-        /**
-          * Re-render the light DOM content into the screen automatically when it changes.
-          * @default true
-         */
-        "autoRender": boolean;
-        "clear": (colorIndex?: number) => Promise<void>;
-        "fillRect": (x: number, y: number, w: number, h: number, colorIndex: number) => Promise<void>;
-        /**
-          * Renders the light DOM children (inline styled HTML) in a 320x200 box and quantizes it to the palette.
-         */
-        "renderContent": () => Promise<void>;
-        /**
-          * Replaces the whole framebuffer (64000 palette indexes).
-         */
-        "setFramebuffer": (data: ArrayLike<number>) => Promise<void>;
-        /**
-          * Replaces the palette (768 values, 0-255 each)
-         */
-        "setPalette": (rgb: ArrayLike<number>) => Promise<void>;
-        "setPaletteColor": (index: number, r: number, g: number, b: number) => Promise<void>;
-        "setPixel": (x: number, y: number, colorIndex: number) => Promise<void>;
-    }
 }
 export interface ApieComboboxInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -869,12 +846,6 @@ declare global {
         prototype: HTMLApieXlsxPreviewElement;
         new (): HTMLApieXlsxPreviewElement;
     };
-    interface HTMLVgaScreenElement extends Components.VgaScreen, HTMLStencilElement {
-    }
-    var HTMLVgaScreenElement: {
-        prototype: HTMLVgaScreenElement;
-        new (): HTMLVgaScreenElement;
-    };
     interface HTMLElementTagNameMap {
         "apie-3ds-preview": HTMLApie3dsPreviewElement;
         "apie-archive-preview": HTMLApieArchivePreviewElement;
@@ -906,7 +877,6 @@ declare global {
         "apie-test-input": HTMLApieTestInputElement;
         "apie-txt-preview": HTMLApieTxtPreviewElement;
         "apie-xlsx-preview": HTMLApieXlsxPreviewElement;
-        "vga-screen": HTMLVgaScreenElement;
     }
 }
 declare namespace LocalJSX {
@@ -1464,13 +1434,6 @@ declare namespace LocalJSX {
          */
         "file"?: File|null;
     }
-    interface VgaScreen {
-        /**
-          * Re-render the light DOM content into the screen automatically when it changes.
-          * @default true
-         */
-        "autoRender"?: boolean;
-    }
 
     interface Apie3dsPreviewAttributes {
         "errorText": string;
@@ -1604,9 +1567,6 @@ declare namespace LocalJSX {
         "required": boolean;
         "optional": boolean;
     }
-    interface VgaScreenAttributes {
-        "autoRender": boolean;
-    }
 
     interface IntrinsicElements {
         "apie-3ds-preview": Omit<Apie3dsPreview, keyof Apie3dsPreviewAttributes> & { [K in keyof Apie3dsPreview & keyof Apie3dsPreviewAttributes]?: Apie3dsPreview[K] } & { [K in keyof Apie3dsPreview & keyof Apie3dsPreviewAttributes as `attr:${K}`]?: Apie3dsPreviewAttributes[K] } & { [K in keyof Apie3dsPreview & keyof Apie3dsPreviewAttributes as `prop:${K}`]?: Apie3dsPreview[K] };
@@ -1639,7 +1599,6 @@ declare namespace LocalJSX {
         "apie-test-input": ApieTestInput;
         "apie-txt-preview": ApieTxtPreview;
         "apie-xlsx-preview": ApieXlsxPreview;
-        "vga-screen": Omit<VgaScreen, keyof VgaScreenAttributes> & { [K in keyof VgaScreen & keyof VgaScreenAttributes]?: VgaScreen[K] } & { [K in keyof VgaScreen & keyof VgaScreenAttributes as `attr:${K}`]?: VgaScreenAttributes[K] } & { [K in keyof VgaScreen & keyof VgaScreenAttributes as `prop:${K}`]?: VgaScreen[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -1676,7 +1635,6 @@ declare module "@stencil/core" {
             "apie-test-input": LocalJSX.IntrinsicElements["apie-test-input"] & JSXBase.HTMLAttributes<HTMLApieTestInputElement>;
             "apie-txt-preview": LocalJSX.IntrinsicElements["apie-txt-preview"] & JSXBase.HTMLAttributes<HTMLApieTxtPreviewElement>;
             "apie-xlsx-preview": LocalJSX.IntrinsicElements["apie-xlsx-preview"] & JSXBase.HTMLAttributes<HTMLApieXlsxPreviewElement>;
-            "vga-screen": LocalJSX.IntrinsicElements["vga-screen"] & JSXBase.HTMLAttributes<HTMLVgaScreenElement>;
         }
     }
 }

@@ -29,6 +29,7 @@ export declare class ApieForm {
     renderPolymorphicSelection(): VNode | VNode[];
     private formName;
     private renderField;
+    private submitOnEnter;
     private renderSubmitButton;
     private getCalculatedAction;
     connectedCallback(): void;
