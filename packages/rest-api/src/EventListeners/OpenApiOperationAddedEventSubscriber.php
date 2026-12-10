@@ -61,6 +61,27 @@ class OpenApiOperationAddedEventSubscriber implements EventSubscriberInterface
             return;
         }
 
+        if ($event->routeDefinition->getAction() === GetListAction::class) {
+            $parameters = $event->operation->parameters ?? [];
+            $parameters[] = new Parameter([
+                'name' => 'If-None-Match',
+                'in' => 'header',
+                'required' => false,
+                'explode' => false,
+                'schema' => new Schema([
+                    'type' => 'array',
+                    'items' => new Schema([
+                        'type' => 'string',
+                    ]),
+                ]),
+            ]);
+            $event->operation->parameters = $parameters;
+            $responses[304] = new Response([
+                'description' => 'Not Modified'
+            ]);
+            $event->operation->responses = $responses;
+        }
+
         if ($event->routeDefinition->getAction() === ModifyObjectAction::class) {
             $parameters = $event->operation->parameters ?? [];
             $parameters[] = new Parameter([

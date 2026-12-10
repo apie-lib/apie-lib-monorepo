@@ -57,6 +57,33 @@ class AddEntityCacheHeadersEventSubscriberTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
+    public function it_adds_the_datalayer_etag_for_a_resource_list(): void
+    {
+        $dataLayer = $this->createMock(TestEtagDatalayer::class);
+        $dataLayer->expects($this->once())
+            ->method('getEtag')
+            ->with(
+                $this->callback(static fn (\ReflectionClass $class): bool => $class->name === UserWithAutoincrementKey::class),
+                $this->callback(static fn (BoundedContextId $id): bool => $id->toNative() === 'default')
+            )
+            ->willReturn('3');
+        $context = new ApieContext([
+            ContextConstants::REST_API => true,
+            ContextConstants::APIE_ACTION => \Apie\Common\Actions\GetListAction::class,
+            ContextConstants::RESOURCE_NAME => UserWithAutoincrementKey::class,
+            ContextConstants::BOUNDED_CONTEXT_ID => 'default',
+            ContextConstants::RAW_CONTENTS => ['b' => ['d' => 3, 'c' => 2], 'a' => 1],
+            ApieDatalayer::class => $dataLayer,
+        ]);
+        $event = new ApieResponseCreated(new Response(), $context);
+
+        (new AddEntityCacheHeadersEventSubscriber())->onApieResponseCreated($event);
+
+        $this->assertSame(['"list-v3-s' . md5('{"a":1,"b":{"c":2,"d":3}}') . '"'], $event->response->getHeader('ETag'));
+        $this->assertSame(['no-cache'], $event->response->getHeader('Cache-Control'));
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_preserves_an_etag_already_set_on_the_response(): void
     {
         $dataLayer = $this->createMock(ApieDatalayer::class);
@@ -271,4 +298,8 @@ class AddEntityCacheHeadersEventSubscriberTest extends TestCase
             \Psr\Http\Message\ServerRequestInterface::class => $request,
         ]);
     }
+}
+
+interface TestEtagDatalayer extends ApieDatalayer, \Apie\Core\Datalayers\ApieDatalayerWithEtag
+{
 }

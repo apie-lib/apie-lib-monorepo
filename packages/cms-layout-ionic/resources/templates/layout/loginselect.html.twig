@@ -4,7 +4,7 @@
     {% if (property('authenticated')) %}
     {{ component('profile') }}
     {% else %}
-        <ion-avatar></ion-avatar> Unauthenticated
+        <ion-avatar></ion-avatar> {{ translate('apie.cms.common.login_status.unauthenticated') }}
     {% endif %}
     {% if hasDropdown %}
     <ion-icon
@@ -67,7 +67,7 @@
                             slot="start"
                             name="log-out-outline">
                         </ion-icon>
-                        Logout
+                        {{ translate('apie.cms.common.logout') }}
                     </ion-item>
                 {% endif %}
             </ion-list>

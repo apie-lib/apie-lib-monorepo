@@ -3127,6 +3127,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -3496,6 +3508,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -3632,6 +3647,18 @@
                     {
                         "name": "relations",
                         "in": "query",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
                         "explode": false,
                         "schema": {
                             "type": "array",
@@ -3796,6 +3823,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -3941,6 +3971,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -4059,6 +4101,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -4204,6 +4249,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -4318,6 +4375,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -4463,6 +4523,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -4591,6 +4663,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -4765,6 +4840,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -4868,6 +4955,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -5449,6 +5539,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -5570,6 +5672,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -6062,6 +6167,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -6206,6 +6323,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -6801,6 +6921,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -6932,6 +7064,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -7428,6 +7563,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -7552,6 +7699,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -8185,6 +8335,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -8310,6 +8472,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -8970,6 +9135,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -9107,6 +9284,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -10834,6 +11014,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -11022,6 +11214,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -11049,6 +11244,18 @@
                     {
                         "name": "relations",
                         "in": "query",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
                         "explode": false,
                         "schema": {
                             "type": "array",
@@ -11220,6 +11427,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -19900,12 +20110,12 @@
             "AnimalIdentifier-get": {
                 "type": "string",
                 "format": "animalidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "AnimalIdentifier-post": {
                 "type": "string",
                 "format": "animalidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "AuditLog-get": {
                 "type": "object",
@@ -20118,6 +20328,13 @@
                     }
                 }
             },
+            "BrowserTitle-post": {
+                "type": "string",
+                "format": "browsertitle",
+                "description": "Title of the browser tab/window. The resource (if any) is part of the prefix.",
+                "example": "apie.bounded.test.resource.user.browser.title.overview.authenticated",
+                "pattern": "^apie\\.(bounded\\.([a-z][a-z0-9]*)\\.)?(resource\\.([a-z0-9]+(_[a-z0-9]+)*)\\.)?browser\\.title\\.(dashboard|overview|detail|create|modify|remove|action\\.[a-zA-Z0-9]+|action|action_result|error)(\\.(singular|plural))?(\\.(authenticated|unauthenticated))?$"
+            },
             "CharacterSet-nullable-get": {
                 "type": "string",
                 "format": "characterset",
@@ -20198,6 +20415,13 @@
                     "DateTime",
                     "DateTimeZone"
                 ]
+            },
+            "CmsCommonText-post": {
+                "type": "string",
+                "format": "cmscommontext",
+                "description": "Common general text in apie CMS",
+                "example": "apie.bounded.test.cms.common.right_sidebar_title",
+                "pattern": "^apie\\.(bounded\\.([a-z][a-z0-9]*)\\.)?(resource\\.([a-z0-9]+(_[a-z0-9]+)*)\\.)?cms\\.common\\.(hint|title|left_sidebar_title|login|logout|login_status|right_sidebar_title)(\\.(singular|plural))?(\\.(authenticated|unauthenticated))?$"
             },
             "CompanyName-get": {
                 "type": "string",
@@ -20510,17 +20734,17 @@
             "ExternalFileIdentifier-get": {
                 "type": "string",
                 "format": "externalfileidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "ExternalFileIdentifier-post": {
                 "type": "string",
                 "format": "externalfileidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "ExternalFileIdentifier-post-multipart-form-data": {
                 "type": "string",
                 "format": "externalfileidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "File-get": {
                 "type": "object",
@@ -21616,12 +21840,12 @@
             "IanaObjectIdentifier-get": {
                 "type": "string",
                 "format": "ianaobjectidentifier",
-                "pattern": "^[0-9A-Za-z]{22}$"
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
             },
             "IanaObjectIdentifier-post": {
                 "type": "string",
                 "format": "ianaobjectidentifier",
-                "pattern": "^[0-9A-Za-z]{22}$"
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
             },
             "IdFriendlyEntityReference-get": {
                 "type": "string",
@@ -22079,12 +22303,12 @@
             "ObjectWithRelationIdentifier-get": {
                 "type": "string",
                 "format": "objectwithrelationidentifier",
-                "pattern": "^[0-9A-Za-z]{22}$"
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
             },
             "ObjectWithRelationIdentifier-post": {
                 "type": "string",
                 "format": "objectwithrelationidentifier",
-                "pattern": "^[0-9A-Za-z]{22}$"
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
             },
             "Order-get": {
                 "type": "object",
@@ -22165,7 +22389,7 @@
             "OrderLineIdentifier-get": {
                 "type": "string",
                 "format": "orderlineidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "OrderLineList-get": {
                 "type": "array",
@@ -22429,12 +22653,12 @@
             "PrimitiveOnlyIdentifier-get": {
                 "type": "string",
                 "format": "primitiveonlyidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "PrimitiveOnlyIdentifier-post": {
                 "type": "string",
                 "format": "primitiveonlyidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "ReflectionClass-post": {
                 "type": "string",
@@ -22559,12 +22783,12 @@
             "RestrictedEntityIdentifier-get": {
                 "type": "string",
                 "format": "restrictedentityidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "RestrictedEntityIdentifier-post": {
                 "type": "string",
                 "format": "restrictedentityidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "Seagull-get": {
                 "type": "object",
@@ -22680,13 +22904,13 @@
                 "type": "string",
                 "format": "sequentialbackgroundprocessidentifier",
                 "description": "A reference to a background process.",
-                "pattern": "([A-Z][a-zA-Z0-9]*),([0-9A-Za-z]{22})$"
+                "pattern": "([A-Z][a-zA-Z0-9]*),([1-9A-HJ-NP-Za-km-z]{22})$"
             },
             "SequentialBackgroundProcessIdentifier-post": {
                 "type": "string",
                 "format": "sequentialbackgroundprocessidentifier",
                 "description": "A reference to a background process.",
-                "pattern": "([A-Z][a-zA-Z0-9]*),([0-9A-Za-z]{22})$"
+                "pattern": "([A-Z][a-zA-Z0-9]*),([1-9A-HJ-NP-Za-km-z]{22})$"
             },
             "SerializedPermission-get": {
                 "type": "string",
@@ -22803,12 +23027,12 @@
             "SpecialTypeOnlyIdentifier-get": {
                 "type": "string",
                 "format": "specialtypeonlyidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "SpecialTypeOnlyIdentifier-post": {
                 "type": "string",
                 "format": "specialtypeonlyidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "StrictMimeType-nullable-post": {
                 "type": "string",
@@ -22885,6 +23109,9 @@
                         "$ref": "#/components/schemas/AuditLogEventMessage-post"
                     },
                     {
+                        "$ref": "#/components/schemas/BrowserTitle-post"
+                    },
+                    {
                         "$ref": "#/components/schemas/CreateFormFieldProperty-post"
                     },
                     {
@@ -22919,6 +23146,9 @@
                     },
                     {
                         "$ref": "#/components/schemas/ResourceName-post"
+                    },
+                    {
+                        "$ref": "#/components/schemas/CmsCommonText-post"
                     }
                 ],
                 "description": "A translation string for an Apie translation following a rigid, predictable structure."
@@ -22970,12 +23200,12 @@
             "TranslationAwareIdentifier-get": {
                 "type": "string",
                 "format": "translationawareidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "TranslationAwareIdentifier-post": {
                 "type": "string",
                 "format": "translationawareidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "UnionObject-get": {
                 "type": "object",
@@ -23125,18 +23355,18 @@
             "UnionObjectId-get": {
                 "type": "string",
                 "format": "unionobjectid",
-                "pattern": "^[0-9A-Za-z]{22}$"
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
             },
             "UnionObjectId-nullable-post": {
                 "type": "string",
                 "format": "unionobjectid",
-                "pattern": "^[0-9A-Za-z]{22}$",
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$",
                 "nullable": true
             },
             "UnionObjectId-post": {
                 "type": "string",
                 "format": "unionobjectid",
-                "pattern": "^[0-9A-Za-z]{22}$"
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
             },
             "UploadedFile-get": {
                 "type": "string",
@@ -23185,17 +23415,17 @@
             "UploadedFileIdentifier-get": {
                 "type": "string",
                 "format": "uploadedfileidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "UploadedFileIdentifier-post": {
                 "type": "string",
                 "format": "uploadedfileidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "UploadedFileIdentifier-post-multipart-form-data": {
                 "type": "string",
                 "format": "uploadedfileidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "Uri-get": {
                 "type": "string",

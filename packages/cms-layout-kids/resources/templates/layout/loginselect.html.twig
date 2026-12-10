@@ -16,7 +16,7 @@
             <div class="hidden text-left sm:block">
                 <div class="flex items-center gap-1 text-xs text-green-700">
                     <span class="h-2 w-2 rounded-full bg-green-500"></span>
-                    Not logged in
+                    {{ translate('apie.cms.common.login_status.unauthenticated') }}
                 </div>
             </div>
 
@@ -54,7 +54,7 @@
                             class="flex w-full items-center gap-3 rounded-xl
                                        px-3 py-3 text-left font-black text-red-600
                                        hover:bg-red-100">
-                        🚪 Logout
+                        🚪 {{ translate('apie.cms.common.logout') }}
                     </button>
                 {% endif %}
             </div>

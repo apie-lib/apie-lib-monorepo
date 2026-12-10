@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ property('title') }}</title>
+    <title>{{ property('titleFormat')|format(translate(property('title'))) }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
             rel="stylesheet"
@@ -207,7 +207,7 @@
             </div>
             <div class="ml-3">
                 <h1 class="text-2xl font-black text-white drop-shadow">KidCMS</h1>
-                <p class="text-sm font-bold text-purple-900">CMS</p>
+                <p class="text-sm font-bold text-purple-900">{{ translate('apie.cms.common.title') }}</p>
             </div>
         </div>
 
@@ -245,7 +245,7 @@
         <div id="rightPanelContent" class="flex-1 overflow-y-auto p-5"></div>
 
         <div class="border-t-4 border-blue-400 bg-blue-100 p-4 text-center">
-            <p class="font-black text-blue-800">💡 Tip: This panel can contain any CMS form.</p>
+            <p class="font-black text-blue-800">{{ translate('apie.cms.common.hint') }}</p>
         </div>
     </aside>
 </div>

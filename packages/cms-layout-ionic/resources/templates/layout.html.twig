@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ property('title') }}</title>
+    <title>{{ property('titleFormat')|format(translate(property('title'))) }}</title>
 
     <script type="module"
             src="{{ cdnUrl('@ionic/core', 'latest', 'dist/ionic/ionic.esm.js') }}"></script>
@@ -74,7 +74,7 @@
                   <ion-toolbar color="secondary">
 
                       <ion-title>
-                          Quick Action
+                          {{ translate('apie.cms.common.right_sidebar_title') }}
                       </ion-title>
 
                   </ion-toolbar>

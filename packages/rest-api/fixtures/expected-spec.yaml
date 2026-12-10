@@ -92,6 +92,15 @@ paths:
             type: array
             items:
               type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: OK
@@ -128,6 +137,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/UserWithAddress-get'
+        '304':
+          description: 'Not Modified'
   /UserWithAutoincrementKey:
     post:
       tags:
@@ -217,6 +228,15 @@ paths:
             type: array
             items:
               type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: OK
@@ -253,6 +273,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/UserWithAutoincrementKey-get'
+        '304':
+          description: 'Not Modified'
   /Order:
     post:
       tags:
@@ -342,6 +364,15 @@ paths:
             type: array
             items:
               type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: OK
@@ -378,6 +409,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Order-get'
+        '304':
+          description: 'Not Modified'
   '/Order/{id}':
     put:
       tags:
@@ -1393,11 +1426,11 @@ components:
     OrderIdentifier-get:
       type: string
       format: orderidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     OrderIdentifier-post:
       type: string
       format: orderidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     OrderLine-get:
       type: object
       required:
@@ -1421,11 +1454,11 @@ components:
     OrderLineIdentifier-get:
       type: string
       format: orderlineidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     OrderLineIdentifier-post:
       type: string
       format: orderlineidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     OrderLineList-get:
       type: array
       items:
@@ -1521,16 +1554,16 @@ components:
     UserWithAddressIdentifier-get:
       type: string
       format: userwithaddressidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     UserWithAddressIdentifier-nullable-post:
       type: string
       format: userwithaddressidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
       nullable: true
     UserWithAddressIdentifier-post:
       type: string
       format: userwithaddressidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     UserWithAutoincrementKey-get:
       type: object
       required:

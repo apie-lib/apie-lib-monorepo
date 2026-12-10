@@ -2095,6 +2095,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -2375,6 +2384,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/IanaObject-get'
+        '304':
+          description: 'Not Modified'
   /ObjectWithRelation:
     post:
       tags:
@@ -2463,6 +2474,15 @@ paths:
         -
           name: relations
           in: query
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
           explode: false
           schema:
             type: array
@@ -2585,6 +2605,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/ObjectWithRelation-get'
+        '304':
+          description: 'Not Modified'
   /Order:
     post:
       tags:
@@ -2679,6 +2701,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -2766,6 +2797,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Order-get'
+        '304':
+          description: 'Not Modified'
   /TranslationAware:
     post:
       tags:
@@ -2860,6 +2893,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -2945,6 +2987,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/TranslationAware-get'
+        '304':
+          description: 'Not Modified'
   /UnionObject:
     post:
       tags:
@@ -3033,6 +3077,15 @@ paths:
         -
           name: relations
           in: query
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
           explode: false
           schema:
             type: array
@@ -3134,6 +3187,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/UnionObject-get'
+        '304':
+          description: 'Not Modified'
   /Animal:
     post:
       tags:
@@ -3250,6 +3305,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -3328,6 +3392,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Animal-get'
+        '304':
+          description: 'Not Modified'
   '/Animal/{id}':
     put:
       tags:
@@ -3714,6 +3780,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -3804,6 +3879,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/ExternalFile-get'
+        '304':
+          description: 'Not Modified'
   '/ExternalFile/{id}':
     put:
       tags:
@@ -4126,6 +4203,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -4235,6 +4321,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/PrimitiveOnly-get'
+        '304':
+          description: 'Not Modified'
   '/PrimitiveOnly/{id}':
     put:
       tags:
@@ -4624,6 +4712,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -4722,6 +4819,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/RestrictedEntity-get'
+        '304':
+          description: 'Not Modified'
   '/RestrictedEntity/{id}':
     put:
       tags:
@@ -5046,6 +5145,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -5139,6 +5247,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/SpecialTypeOnly-get'
+        '304':
+          description: 'Not Modified'
   '/SpecialTypeOnly/{id}':
     put:
       tags:
@@ -5555,6 +5665,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -5647,6 +5766,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/File-get'
+        '304':
+          description: 'Not Modified'
   '/UploadedFile/{id}':
     put:
       tags:
@@ -6081,6 +6202,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -6185,6 +6315,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/User-get'
+        '304':
+          description: 'Not Modified'
   '/User/{id}':
     put:
       tags:
@@ -7328,6 +7460,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -7471,6 +7612,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/SequentialBackgroundProcess-get'
+        '304':
+          description: 'Not Modified'
   /AuditLog:
     get:
       tags:
@@ -7490,6 +7633,15 @@ paths:
         -
           name: relations
           in: query
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
           explode: false
           schema:
             type: array
@@ -7617,6 +7769,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/AuditLog-get'
+        '304':
+          description: 'Not Modified'
   /Authentication/acceptLocale:
     post:
       tags:
@@ -14087,11 +14241,11 @@ components:
     AnimalIdentifier-get:
       type: string
       format: animalidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     AnimalIdentifier-post:
       type: string
       format: animalidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     AuditLog-get:
       type: object
       required:
@@ -14242,6 +14396,12 @@ components:
             - bird
           type: string
           nullable: false
+    BrowserTitle-post:
+      type: string
+      format: browsertitle
+      description: 'Title of the browser tab/window. The resource (if any) is part of the prefix.'
+      example: apie.bounded.test.resource.user.browser.title.overview.authenticated
+      pattern: '^apie\.(bounded\.([a-z][a-z0-9]*)\.)?(resource\.([a-z0-9]+(_[a-z0-9]+)*)\.)?browser\.title\.(dashboard|overview|detail|create|modify|remove|action\.[a-zA-Z0-9]+|action|action_result|error)(\.(singular|plural))?(\.(authenticated|unauthenticated))?$'
     CharacterSet-nullable-get:
       type: string
       format: characterset
@@ -14317,6 +14477,12 @@ components:
         - DateTimeImmutable
         - DateTime
         - DateTimeZone
+    CmsCommonText-post:
+      type: string
+      format: cmscommontext
+      description: 'Common general text in apie CMS'
+      example: apie.bounded.test.cms.common.right_sidebar_title
+      pattern: '^apie\.(bounded\.([a-z][a-z0-9]*)\.)?(resource\.([a-z0-9]+(_[a-z0-9]+)*)\.)?cms\.common\.(hint|title|left_sidebar_title|login|logout|login_status|right_sidebar_title)(\.(singular|plural))?(\.(authenticated|unauthenticated))?$'
     CompanyName-get:
       type: string
       format: companyname
@@ -14542,15 +14708,15 @@ components:
     ExternalFileIdentifier-get:
       type: string
       format: externalfileidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     ExternalFileIdentifier-post:
       type: string
       format: externalfileidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     ExternalFileIdentifier-post-multipart-form-data:
       type: string
       format: externalfileidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     File-get:
       type: object
       required:
@@ -15484,11 +15650,11 @@ components:
     IanaObjectIdentifier-get:
       type: string
       format: ianaobjectidentifier
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
     IanaObjectIdentifier-post:
       type: string
       format: ianaobjectidentifier
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
     IdFriendlyEntityReference-get:
       type: string
       format: idfriendlyentityreference
@@ -15819,11 +15985,11 @@ components:
     ObjectWithRelationIdentifier-get:
       type: string
       format: objectwithrelationidentifier
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
     ObjectWithRelationIdentifier-post:
       type: string
       format: objectwithrelationidentifier
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
     Order-get:
       type: object
       required:
@@ -15880,7 +16046,7 @@ components:
     OrderLineIdentifier-get:
       type: string
       format: orderlineidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     OrderLineList-get:
       type: array
       items:
@@ -16067,11 +16233,11 @@ components:
     PrimitiveOnlyIdentifier-get:
       type: string
       format: primitiveonlyidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     PrimitiveOnlyIdentifier-post:
       type: string
       format: primitiveonlyidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     ReflectionClass-post:
       type: string
       example: App\Domain\Example
@@ -16169,11 +16335,11 @@ components:
     RestrictedEntityIdentifier-get:
       type: string
       format: restrictedentityidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     RestrictedEntityIdentifier-post:
       type: string
       format: restrictedentityidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     Seagull-get:
       type: object
       required:
@@ -16255,12 +16421,12 @@ components:
       type: string
       format: sequentialbackgroundprocessidentifier
       description: 'A reference to a background process.'
-      pattern: '([A-Z][a-zA-Z0-9]*),([0-9A-Za-z]{22})$'
+      pattern: '([A-Z][a-zA-Z0-9]*),([1-9A-HJ-NP-Za-km-z]{22})$'
     SequentialBackgroundProcessIdentifier-post:
       type: string
       format: sequentialbackgroundprocessidentifier
       description: 'A reference to a background process.'
-      pattern: '([A-Z][a-zA-Z0-9]*),([0-9A-Za-z]{22})$'
+      pattern: '([A-Z][a-zA-Z0-9]*),([1-9A-HJ-NP-Za-km-z]{22})$'
     SerializedPermission-get:
       type: string
       format: serializedpermission
@@ -16342,11 +16508,11 @@ components:
     SpecialTypeOnlyIdentifier-get:
       type: string
       format: specialtypeonlyidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     SpecialTypeOnlyIdentifier-post:
       type: string
       format: specialtypeonlyidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     StrictMimeType-nullable-post:
       type: string
       format: strictmimetype
@@ -16404,6 +16570,8 @@ components:
         -
           $ref: '#/components/schemas/AuditLogEventMessage-post'
         -
+          $ref: '#/components/schemas/BrowserTitle-post'
+        -
           $ref: '#/components/schemas/CreateFormFieldProperty-post'
         -
           $ref: '#/components/schemas/FormFieldProperty-post'
@@ -16427,6 +16595,8 @@ components:
           $ref: '#/components/schemas/ResourceModifyResourceHeader-post'
         -
           $ref: '#/components/schemas/ResourceName-post'
+        -
+          $ref: '#/components/schemas/CmsCommonText-post'
       description: 'A translation string for an Apie translation following a rigid, predictable structure.'
     TranslationAware-get:
       type: object
@@ -16461,11 +16631,11 @@ components:
     TranslationAwareIdentifier-get:
       type: string
       format: translationawareidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     TranslationAwareIdentifier-post:
       type: string
       format: translationawareidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     UnionObject-get:
       type: object
       required:
@@ -16565,16 +16735,16 @@ components:
     UnionObjectId-get:
       type: string
       format: unionobjectid
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
     UnionObjectId-nullable-post:
       type: string
       format: unionobjectid
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
       nullable: true
     UnionObjectId-post:
       type: string
       format: unionobjectid
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
     UploadedFile-get:
       type: string
       format: path
@@ -16608,15 +16778,15 @@ components:
     UploadedFileIdentifier-get:
       type: string
       format: uploadedfileidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     UploadedFileIdentifier-post:
       type: string
       format: uploadedfileidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     UploadedFileIdentifier-post-multipart-form-data:
       type: string
       format: uploadedfileidentifier
-      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
+      pattern: '^[a-f0-9]{8}\-[a-f0-9]{4}\-4[a-f0-9]{3}\-[a-f0-9]{4}\-[a-f0-9]{12}$'
     Uri-get:
       type: string
       format: uri

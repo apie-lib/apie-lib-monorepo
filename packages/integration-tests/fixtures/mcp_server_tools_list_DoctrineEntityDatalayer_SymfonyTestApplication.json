@@ -2114,6 +2114,12 @@
                                     },
                                     {
                                         "type": "string",
+                                        "description": "Title of the browser tab\/window. The resource (if any) is part of the prefix.",
+                                        "pattern": "^apie\\.(bounded\\.([a-z][a-z0-9]*)\\.)?(resource\\.([a-z0-9]+(_[a-z0-9]+)*)\\.)?browser\\.title\\.(dashboard|overview|detail|create|modify|remove|action\\.[a-zA-Z0-9]+|action|action_result|error)(\\.(singular|plural))?(\\.(authenticated|unauthenticated))?$",
+                                        "example": "apie.bounded.test.resource.user.browser.title.overview.authenticated"
+                                    },
+                                    {
+                                        "type": "string",
                                         "pattern": "^apie\\.(bounded\\.([a-z][a-z0-9]*)\\.)?(resource\\.([a-z0-9]+(_[a-z0-9]+)*)\\.)?create\\.[a-zA-Z0-9]+(\\.[a-zA-Z0-9]+)*(\\.(singular|plural))?(\\.(authenticated|unauthenticated))?$"
                                     },
                                     {
@@ -2179,6 +2185,12 @@
                                         "description": "Name of resource",
                                         "pattern": "^apie\\.(bounded\\.([a-z][a-z0-9]*)\\.)?(resource\\.([a-z0-9]+(_[a-z0-9]+)*)\\.)?name(\\.(singular|plural))?(\\.(authenticated|unauthenticated))?$",
                                         "example": "apie.bounded.test.resource.user.name.singular"
+                                    },
+                                    {
+                                        "type": "string",
+                                        "description": "Common general text in apie CMS",
+                                        "pattern": "^apie\\.(bounded\\.([a-z][a-z0-9]*)\\.)?(resource\\.([a-z0-9]+(_[a-z0-9]+)*)\\.)?cms\\.common\\.(hint|title|left_sidebar_title|login|logout|login_status|right_sidebar_title)(\\.(singular|plural))?(\\.(authenticated|unauthenticated))?$",
+                                        "example": "apie.bounded.test.cms.common.right_sidebar_title"
                                     }
                                 ]
                             }
@@ -2208,7 +2220,7 @@
                             "id": {
                                 "type": "string",
                                 "nullable": true,
-                                "pattern": "^[0-9A-Za-z]{22}$"
+                                "pattern": "^[1-9A-HJ-NP-Za-km-z]{22}$"
                             },
                             "value": {
                                 "type": "object",
@@ -2288,7 +2300,7 @@
                             },
                             "id": {
                                 "type": "string",
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                             },
                             "animalName": {
                                 "type": "string",
@@ -2321,7 +2333,7 @@
                                     },
                                     "id": {
                                         "type": "string",
-                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                     },
                                     "animalName": {
                                         "type": "string",
@@ -2362,7 +2374,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2394,7 +2406,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2427,7 +2439,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2464,7 +2476,7 @@
                                     },
                                     "id": {
                                         "type": "string",
-                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                     },
                                     "animalName": {
                                         "type": "string",
@@ -2500,7 +2512,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2532,7 +2544,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2564,7 +2576,7 @@
                                     },
                                     "id": {
                                         "type": "string",
-                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                     },
                                     "animalName": {
                                         "type": "string",
@@ -2600,7 +2612,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2632,7 +2644,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -2672,7 +2684,7 @@
                         "properties": {
                             "id": {
                                 "type": "string",
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                             },
                             "fileUri": {
                                 "type": "string",
@@ -2702,7 +2714,7 @@
                         "properties": {
                             "id": {
                                 "type": "string",
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                             },
                             "stringField": {
                                 "type": "string",
@@ -2745,7 +2757,7 @@
                         "properties": {
                             "id": {
                                 "type": "string",
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                             },
                             "companyName": {
                                 "type": "string",
@@ -2776,7 +2788,7 @@
                         "properties": {
                             "id": {
                                 "type": "string",
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                             },
                             "bcmathNumber": {
                                 "type": "string",
@@ -2817,7 +2829,7 @@
                         "properties": {
                             "id": {
                                 "type": "string",
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                             },
                             "imageFile": {
                                 "type": "object",
@@ -4558,7 +4570,7 @@
                                     },
                                     "id": {
                                         "type": "string",
-                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                     },
                                     "animalName": {
                                         "type": "string",
@@ -4599,7 +4611,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -4631,7 +4643,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -4664,7 +4676,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -4701,7 +4713,7 @@
                                     },
                                     "id": {
                                         "type": "string",
-                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                     },
                                     "animalName": {
                                         "type": "string",
@@ -4737,7 +4749,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -4769,7 +4781,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -4801,7 +4813,7 @@
                                     },
                                     "id": {
                                         "type": "string",
-                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                     },
                                     "animalName": {
                                         "type": "string",
@@ -4837,7 +4849,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",
@@ -4869,7 +4881,7 @@
                                             },
                                             "id": {
                                                 "type": "string",
-                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                             },
                                             "animalName": {
                                                 "type": "string",

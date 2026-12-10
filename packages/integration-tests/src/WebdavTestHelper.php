@@ -27,15 +27,15 @@ class WebdavTestHelper extends IntegrationTestHelper
     {
         return [
             new Ostrich(
-                AnimalIdentifier::fromNative('00000000-0000-0000-0000-000000000000'),
+                AnimalIdentifier::fromNative('00000000-0000-4000-0000-000000000000'),
                 FirstName::fromNative('Emu')
             ),
             new Ostrich(
-                AnimalIdentifier::fromNative('00000000-0000-0000-0000-000000000001'),
+                AnimalIdentifier::fromNative('00000000-0000-4000-0000-000000000001'),
                 FirstName::fromNative('Emu')
             ),
             new PrimitiveOnly(
-                PrimitiveOnlyIdentifier::fromNative('00000000-0000-0000-0000-000000000002')
+                PrimitiveOnlyIdentifier::fromNative('00000000-0000-4000-0000-000000000002')
             )
         ];
     }
@@ -81,7 +81,7 @@ class WebdavTestHelper extends IntegrationTestHelper
             new BoundedContextId('types'),
             6,
             entities: $this->createEntityList(),
-            pathSuffix: '/resources/Animal/0/00000000-0000-0000-0000-000000000000.json'
+            pathSuffix: '/resources/Animal/0/00000000-0000-4000-0000-000000000000.json'
         );
     }
 

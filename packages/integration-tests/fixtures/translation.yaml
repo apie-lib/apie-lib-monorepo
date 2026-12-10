@@ -84,6 +84,17 @@ apie:
                             authenticated: Home
                             '': Home
                             unauthenticated: Home
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Audit log'
+                            modify: 'Modify Audit log'
+                            create: 'Create Audit log'
+                            detail: 'Audit log details'
+                            overview: 'Audit log overview'
+                            dashboard: Dashboard
                 sequential_background_process:
                     name:
                         plural:
@@ -170,6 +181,17 @@ apie:
                         custom:
                             ':id':
                                 cancel: { header: { authenticated: 'sequential_background_process Cancel', '': 'sequential_background_process Cancel', unauthenticated: 'sequential_background_process Cancel' }, label: { authenticated: Cancel, '': Cancel, unauthenticated: Cancel } }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Sequential background process'
+                            modify: 'Modify Sequential background process'
+                            create: 'Create Sequential background process'
+                            detail: 'Sequential background process details'
+                            overview: 'Sequential background process overview'
+                            dashboard: Dashboard
                 user:
                     name:
                         plural:
@@ -263,6 +285,17 @@ apie:
                             ':id':
                                 header: { authenticated: 'Edit user', '': 'Edit user', unauthenticated: 'Edit user' }
                                 label: { authenticated: 'Edit user', '': 'Edit user', unauthenticated: 'Edit user' }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove User'
+                            modify: 'Modify User'
+                            create: 'Create User'
+                            detail: 'User details'
+                            overview: 'User overview'
+                            dashboard: Dashboard
                 uploaded_file:
                     name:
                         plural:
@@ -350,6 +383,17 @@ apie:
                             ':id':
                                 header: { authenticated: 'Edit uploaded file', '': 'Edit uploaded file', unauthenticated: 'Edit uploaded file' }
                                 label: { authenticated: 'Edit uploaded file', '': 'Edit uploaded file', unauthenticated: 'Edit uploaded file' }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Uploaded file'
+                            modify: 'Modify Uploaded file'
+                            create: 'Create Uploaded file'
+                            detail: 'Uploaded file details'
+                            overview: 'Uploaded file overview'
+                            dashboard: Dashboard
                 union_object:
                     name:
                         plural:
@@ -446,6 +490,17 @@ apie:
                                 authenticated: 'Add union object'
                                 '': 'Add union object'
                                 unauthenticated: 'Add union object'
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Union object'
+                            modify: 'Modify Union object'
+                            create: 'Create Union object'
+                            detail: 'Union object details'
+                            overview: 'Union object overview'
+                            dashboard: Dashboard
                 translation_aware:
                     name:
                         plural:
@@ -542,6 +597,17 @@ apie:
                                 authenticated: 'Add translation aware'
                                 '': 'Add translation aware'
                                 unauthenticated: 'Add translation aware'
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Translation aware'
+                            modify: 'Modify Translation aware'
+                            create: 'Create Translation aware'
+                            detail: 'Translation aware details'
+                            overview: 'Translation aware overview'
+                            dashboard: Dashboard
                 special_type_only:
                     name:
                         plural:
@@ -629,6 +695,17 @@ apie:
                             ':id':
                                 header: { authenticated: 'Edit special type only', '': 'Edit special type only', unauthenticated: 'Edit special type only' }
                                 label: { authenticated: 'Edit special type only', '': 'Edit special type only', unauthenticated: 'Edit special type only' }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Special type only'
+                            modify: 'Modify Special type only'
+                            create: 'Create Special type only'
+                            detail: 'Special type only details'
+                            overview: 'Special type only overview'
+                            dashboard: Dashboard
                 restricted_entity:
                     name:
                         plural:
@@ -716,6 +793,17 @@ apie:
                             ':id':
                                 header: { authenticated: 'Edit restricted entity', '': 'Edit restricted entity', unauthenticated: 'Edit restricted entity' }
                                 label: { authenticated: 'Edit restricted entity', '': 'Edit restricted entity', unauthenticated: 'Edit restricted entity' }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Restricted entity'
+                            modify: 'Modify Restricted entity'
+                            create: 'Create Restricted entity'
+                            detail: 'Restricted entity details'
+                            overview: 'Restricted entity overview'
+                            dashboard: Dashboard
                 primitive_only:
                     name:
                         plural:
@@ -803,6 +891,17 @@ apie:
                             ':id':
                                 header: { authenticated: 'Edit primitive only', '': 'Edit primitive only', unauthenticated: 'Edit primitive only' }
                                 label: { authenticated: 'Edit primitive only', '': 'Edit primitive only', unauthenticated: 'Edit primitive only' }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Primitive only'
+                            modify: 'Modify Primitive only'
+                            create: 'Create Primitive only'
+                            detail: 'Primitive only details'
+                            overview: 'Primitive only overview'
+                            dashboard: Dashboard
                 order:
                     name:
                         plural:
@@ -898,6 +997,17 @@ apie:
                                 authenticated: 'Add order'
                                 '': 'Add order'
                                 unauthenticated: 'Add order'
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Order'
+                            modify: 'Modify Order'
+                            create: 'Create Order'
+                            detail: 'Order details'
+                            overview: 'Order overview'
+                            dashboard: Dashboard
                 object_with_relation:
                     name:
                         plural:
@@ -994,6 +1104,17 @@ apie:
                                 authenticated: 'Add object with relation'
                                 '': 'Add object with relation'
                                 unauthenticated: 'Add object with relation'
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Object with relation'
+                            modify: 'Modify Object with relation'
+                            create: 'Create Object with relation'
+                            detail: 'Object with relation details'
+                            overview: 'Object with relation overview'
+                            dashboard: Dashboard
                 iana_object:
                     name:
                         plural:
@@ -1090,6 +1211,17 @@ apie:
                                 authenticated: 'Add iana object'
                                 '': 'Add iana object'
                                 unauthenticated: 'Add iana object'
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Iana object'
+                            modify: 'Modify Iana object'
+                            create: 'Create Iana object'
+                            detail: 'Iana object details'
+                            overview: 'Iana object overview'
+                            dashboard: Dashboard
                 external_file:
                     name:
                         plural:
@@ -1176,6 +1308,17 @@ apie:
                         custom:
                             ':id':
                                 refresh_file: { header: { authenticated: 'external_file Refresh_file', '': 'external_file Refresh_file', unauthenticated: 'external_file Refresh_file' }, label: { authenticated: 'Refresh file', '': 'Refresh file', unauthenticated: 'Refresh file' } }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove External file'
+                            modify: 'Modify External file'
+                            create: 'Create External file'
+                            detail: 'External file details'
+                            overview: 'External file overview'
+                            dashboard: Dashboard
                 animal:
                     name:
                         plural:
@@ -1263,6 +1406,17 @@ apie:
                             ':id':
                                 header: { authenticated: 'Edit animal', '': 'Edit animal', unauthenticated: 'Edit animal' }
                                 label: { authenticated: 'Edit animal', '': 'Edit animal', unauthenticated: 'Edit animal' }
+                    browser:
+                        title:
+                            error: Error
+                            action_result: 'Action result'
+                            action: Form
+                            remove: 'Remove Animal'
+                            modify: 'Modify Animal'
+                            create: 'Create Animal'
+                            detail: 'Animal details'
+                            overview: 'Animal overview'
+                            dashboard: Dashboard
             menu:
                 types:
                     translation:
@@ -1578,6 +1732,17 @@ apie:
                         '': Add
                         authenticated: Add
                         unauthenticated: Add
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: Remove
+                    modify: Modify
+                    create: Create
+                    detail: details
+                    overview: overview
+                    dashboard: Dashboard
     resource:
         audit_log:
             name:
@@ -1816,6 +1981,17 @@ apie:
                     authenticated: Home
                     '': Home
                     unauthenticated: Home
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Audit log'
+                    modify: 'Modify Audit log'
+                    create: 'Create Audit log'
+                    detail: 'Audit log details'
+                    overview: 'Audit log overview'
+                    dashboard: Dashboard
         sequential_background_process:
             name:
                 plural: 'Sequential background processes'
@@ -2065,6 +2241,17 @@ apie:
                                 authenticated: Cancel
                                 '': Cancel
                                 unauthenticated: Cancel
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Sequential background process'
+                    modify: 'Modify Sequential background process'
+                    create: 'Create Sequential background process'
+                    detail: 'Sequential background process details'
+                    overview: 'Sequential background process overview'
+                    dashboard: Dashboard
         user:
             name:
                 plural: Users
@@ -2351,6 +2538,17 @@ apie:
                             authenticated: 'Edit user'
                             '': 'Edit user'
                             unauthenticated: 'Edit user'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove User'
+                    modify: 'Modify User'
+                    create: 'Create User'
+                    detail: 'User details'
+                    overview: 'User overview'
+                    dashboard: Dashboard
         uploaded_file:
             name:
                 plural: 'Uploaded files'
@@ -2599,6 +2797,17 @@ apie:
                             authenticated: 'Edit uploaded file'
                             '': 'Edit uploaded file'
                             unauthenticated: 'Edit uploaded file'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Uploaded file'
+                    modify: 'Modify Uploaded file'
+                    create: 'Create Uploaded file'
+                    detail: 'Uploaded file details'
+                    overview: 'Uploaded file overview'
+                    dashboard: Dashboard
         union_object:
             name:
                 plural: 'Union objects'
@@ -2856,6 +3065,17 @@ apie:
                         authenticated: 'Add union object'
                         '': 'Add union object'
                         unauthenticated: 'Add union object'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Union object'
+                    modify: 'Modify Union object'
+                    create: 'Create Union object'
+                    detail: 'Union object details'
+                    overview: 'Union object overview'
+                    dashboard: Dashboard
         translation_aware:
             name:
                 plural: 'Translation awares'
@@ -3113,6 +3333,17 @@ apie:
                         authenticated: 'Add translation aware'
                         '': 'Add translation aware'
                         unauthenticated: 'Add translation aware'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Translation aware'
+                    modify: 'Modify Translation aware'
+                    create: 'Create Translation aware'
+                    detail: 'Translation aware details'
+                    overview: 'Translation aware overview'
+                    dashboard: Dashboard
         special_type_only:
             name:
                 plural: 'Special type onlies'
@@ -3361,6 +3592,17 @@ apie:
                             authenticated: 'Edit special type only'
                             '': 'Edit special type only'
                             unauthenticated: 'Edit special type only'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Special type only'
+                    modify: 'Modify Special type only'
+                    create: 'Create Special type only'
+                    detail: 'Special type only details'
+                    overview: 'Special type only overview'
+                    dashboard: Dashboard
         restricted_entity:
             name:
                 plural: 'Restricted entities'
@@ -3609,6 +3851,17 @@ apie:
                             authenticated: 'Edit restricted entity'
                             '': 'Edit restricted entity'
                             unauthenticated: 'Edit restricted entity'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Restricted entity'
+                    modify: 'Modify Restricted entity'
+                    create: 'Create Restricted entity'
+                    detail: 'Restricted entity details'
+                    overview: 'Restricted entity overview'
+                    dashboard: Dashboard
         primitive_only:
             name:
                 plural: 'Primitive onlies'
@@ -3857,6 +4110,17 @@ apie:
                             authenticated: 'Edit primitive only'
                             '': 'Edit primitive only'
                             unauthenticated: 'Edit primitive only'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Primitive only'
+                    modify: 'Modify Primitive only'
+                    create: 'Create Primitive only'
+                    detail: 'Primitive only details'
+                    overview: 'Primitive only overview'
+                    dashboard: Dashboard
         order:
             name:
                 plural: Orders
@@ -4115,6 +4379,17 @@ apie:
                         authenticated: 'Add order'
                         '': 'Add order'
                         unauthenticated: 'Add order'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Order'
+                    modify: 'Modify Order'
+                    create: 'Create Order'
+                    detail: 'Order details'
+                    overview: 'Order overview'
+                    dashboard: Dashboard
         object_with_relation:
             name:
                 plural: 'Object with relations'
@@ -4372,6 +4647,17 @@ apie:
                         authenticated: 'Add object with relation'
                         '': 'Add object with relation'
                         unauthenticated: 'Add object with relation'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Object with relation'
+                    modify: 'Modify Object with relation'
+                    create: 'Create Object with relation'
+                    detail: 'Object with relation details'
+                    overview: 'Object with relation overview'
+                    dashboard: Dashboard
         iana_object:
             name:
                 plural: 'Iana objects'
@@ -4629,6 +4915,17 @@ apie:
                         authenticated: 'Add iana object'
                         '': 'Add iana object'
                         unauthenticated: 'Add iana object'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Iana object'
+                    modify: 'Modify Iana object'
+                    create: 'Create Iana object'
+                    detail: 'Iana object details'
+                    overview: 'Iana object overview'
+                    dashboard: Dashboard
         external_file:
             name:
                 plural: 'External files'
@@ -4878,6 +5175,17 @@ apie:
                                 authenticated: 'Refresh file'
                                 '': 'Refresh file'
                                 unauthenticated: 'Refresh file'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove External file'
+                    modify: 'Modify External file'
+                    create: 'Create External file'
+                    detail: 'External file details'
+                    overview: 'External file overview'
+                    dashboard: Dashboard
         animal:
             name:
                 plural: Animals
@@ -5126,6 +5434,17 @@ apie:
                             authenticated: 'Edit animal'
                             '': 'Edit animal'
                             unauthenticated: 'Edit animal'
+            browser:
+                title:
+                    error: Error
+                    action_result: 'Action result'
+                    action: Form
+                    remove: 'Remove Animal'
+                    modify: 'Modify Animal'
+                    create: 'Create Animal'
+                    detail: 'Animal details'
+                    overview: 'Animal overview'
+                    dashboard: Dashboard
     menu:
         types:
             translation:
@@ -5441,6 +5760,26 @@ apie:
                 '': Add
                 authenticated: Add
                 unauthenticated: Add
+    browser:
+        title:
+            error: Error
+            action_result: 'Action result'
+            action: Form
+            remove: Remove
+            modify: Modify
+            create: Create
+            detail: details
+            overview: overview
+            dashboard: Dashboard
+    cms:
+        common:
+            right_sidebar_title: 'Quick action'
+            login_status: Unauthenticated
+            logout: Logout
+            login: Login
+            left_sidebar_title: Navigation
+            title: CMS
+            hint: '💡 Tip: Your admin can give good tips here.'
     audit_log:
         read_list: Read_list
         read: Read

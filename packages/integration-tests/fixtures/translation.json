@@ -335,6 +335,19 @@
                                 "": "Home",
                                 "unauthenticated": "Home"
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Audit log",
+                                "modify": "Modify Audit log",
+                                "create": "Create Audit log",
+                                "detail": "Audit log details",
+                                "overview": "Audit log overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "sequential_background_process": {
@@ -686,6 +699,19 @@
                                         }
                                     }
                                 }
+                            }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Sequential background process",
+                                "modify": "Modify Sequential background process",
+                                "create": "Create Sequential background process",
+                                "detail": "Sequential background process details",
+                                "overview": "Sequential background process overview",
+                                "dashboard": "Dashboard"
                             }
                         }
                     },
@@ -1089,6 +1115,19 @@
                                     }
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove User",
+                                "modify": "Modify User",
+                                "create": "Create User",
+                                "detail": "User details",
+                                "overview": "User overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "uploaded_file": {
@@ -1438,6 +1477,19 @@
                                         "unauthenticated": "Edit uploaded file"
                                     }
                                 }
+                            }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Uploaded file",
+                                "modify": "Modify Uploaded file",
+                                "create": "Create Uploaded file",
+                                "detail": "Uploaded file details",
+                                "overview": "Uploaded file overview",
+                                "dashboard": "Dashboard"
                             }
                         }
                     },
@@ -1801,6 +1853,19 @@
                                     "unauthenticated": "Add union object"
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Union object",
+                                "modify": "Modify Union object",
+                                "create": "Create Union object",
+                                "detail": "Union object details",
+                                "overview": "Union object overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "translation_aware": {
@@ -2163,6 +2228,19 @@
                                     "unauthenticated": "Add translation aware"
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Translation aware",
+                                "modify": "Modify Translation aware",
+                                "create": "Create Translation aware",
+                                "detail": "Translation aware details",
+                                "overview": "Translation aware overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "special_type_only": {
@@ -2512,6 +2590,19 @@
                                         "unauthenticated": "Edit special type only"
                                     }
                                 }
+                            }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Special type only",
+                                "modify": "Modify Special type only",
+                                "create": "Create Special type only",
+                                "detail": "Special type only details",
+                                "overview": "Special type only overview",
+                                "dashboard": "Dashboard"
                             }
                         }
                     },
@@ -2863,6 +2954,19 @@
                                     }
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Restricted entity",
+                                "modify": "Modify Restricted entity",
+                                "create": "Create Restricted entity",
+                                "detail": "Restricted entity details",
+                                "overview": "Restricted entity overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "primitive_only": {
@@ -3212,6 +3316,19 @@
                                         "unauthenticated": "Edit primitive only"
                                     }
                                 }
+                            }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Primitive only",
+                                "modify": "Modify Primitive only",
+                                "create": "Create Primitive only",
+                                "detail": "Primitive only details",
+                                "overview": "Primitive only overview",
+                                "dashboard": "Dashboard"
                             }
                         }
                     },
@@ -3577,6 +3694,19 @@
                                     "unauthenticated": "Add order"
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Order",
+                                "modify": "Modify Order",
+                                "create": "Create Order",
+                                "detail": "Order details",
+                                "overview": "Order overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "object_with_relation": {
@@ -3938,6 +4068,19 @@
                                     "": "Add object with relation",
                                     "unauthenticated": "Add object with relation"
                                 }
+                            }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Object with relation",
+                                "modify": "Modify Object with relation",
+                                "create": "Create Object with relation",
+                                "detail": "Object with relation details",
+                                "overview": "Object with relation overview",
+                                "dashboard": "Dashboard"
                             }
                         }
                     },
@@ -4301,6 +4444,19 @@
                                     "unauthenticated": "Add iana object"
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Iana object",
+                                "modify": "Modify Iana object",
+                                "create": "Create Iana object",
+                                "detail": "Iana object details",
+                                "overview": "Iana object overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "external_file": {
@@ -4653,6 +4809,19 @@
                                     }
                                 }
                             }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove External file",
+                                "modify": "Modify External file",
+                                "create": "Create External file",
+                                "detail": "External file details",
+                                "overview": "External file overview",
+                                "dashboard": "Dashboard"
+                            }
                         }
                     },
                     "animal": {
@@ -5002,6 +5171,19 @@
                                         "unauthenticated": "Edit animal"
                                     }
                                 }
+                            }
+                        },
+                        "browser": {
+                            "title": {
+                                "error": "Error",
+                                "action_result": "Action result",
+                                "action": "Form",
+                                "remove": "Remove Animal",
+                                "modify": "Modify Animal",
+                                "create": "Create Animal",
+                                "detail": "Animal details",
+                                "overview": "Animal overview",
+                                "dashboard": "Dashboard"
                             }
                         }
                     }
@@ -5443,6 +5625,19 @@
                             "unauthenticated": "Add"
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove",
+                        "modify": "Modify",
+                        "create": "Create",
+                        "detail": "details",
+                        "overview": "overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             }
         },
@@ -5775,6 +5970,19 @@
                         "authenticated": "Home",
                         "": "Home",
                         "unauthenticated": "Home"
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Audit log",
+                        "modify": "Modify Audit log",
+                        "create": "Create Audit log",
+                        "detail": "Audit log details",
+                        "overview": "Audit log overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             },
@@ -6124,6 +6332,19 @@
                                 }
                             }
                         }
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Sequential background process",
+                        "modify": "Modify Sequential background process",
+                        "create": "Create Sequential background process",
+                        "detail": "Sequential background process details",
+                        "overview": "Sequential background process overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             },
@@ -6524,6 +6745,19 @@
                             }
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove User",
+                        "modify": "Modify User",
+                        "create": "Create User",
+                        "detail": "User details",
+                        "overview": "User overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "uploaded_file": {
@@ -6870,6 +7104,19 @@
                                 "unauthenticated": "Edit uploaded file"
                             }
                         }
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Uploaded file",
+                        "modify": "Modify Uploaded file",
+                        "create": "Create Uploaded file",
+                        "detail": "Uploaded file details",
+                        "overview": "Uploaded file overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             },
@@ -7230,6 +7477,19 @@
                             "unauthenticated": "Add union object"
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Union object",
+                        "modify": "Modify Union object",
+                        "create": "Create Union object",
+                        "detail": "Union object details",
+                        "overview": "Union object overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "translation_aware": {
@@ -7589,6 +7849,19 @@
                             "unauthenticated": "Add translation aware"
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Translation aware",
+                        "modify": "Modify Translation aware",
+                        "create": "Create Translation aware",
+                        "detail": "Translation aware details",
+                        "overview": "Translation aware overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "special_type_only": {
@@ -7935,6 +8208,19 @@
                                 "unauthenticated": "Edit special type only"
                             }
                         }
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Special type only",
+                        "modify": "Modify Special type only",
+                        "create": "Create Special type only",
+                        "detail": "Special type only details",
+                        "overview": "Special type only overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             },
@@ -8283,6 +8569,19 @@
                             }
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Restricted entity",
+                        "modify": "Modify Restricted entity",
+                        "create": "Create Restricted entity",
+                        "detail": "Restricted entity details",
+                        "overview": "Restricted entity overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "primitive_only": {
@@ -8629,6 +8928,19 @@
                                 "unauthenticated": "Edit primitive only"
                             }
                         }
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Primitive only",
+                        "modify": "Modify Primitive only",
+                        "create": "Create Primitive only",
+                        "detail": "Primitive only details",
+                        "overview": "Primitive only overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             },
@@ -8991,6 +9303,19 @@
                             "unauthenticated": "Add order"
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Order",
+                        "modify": "Modify Order",
+                        "create": "Create Order",
+                        "detail": "Order details",
+                        "overview": "Order overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "object_with_relation": {
@@ -9349,6 +9674,19 @@
                             "": "Add object with relation",
                             "unauthenticated": "Add object with relation"
                         }
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Object with relation",
+                        "modify": "Modify Object with relation",
+                        "create": "Create Object with relation",
+                        "detail": "Object with relation details",
+                        "overview": "Object with relation overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             },
@@ -9709,6 +10047,19 @@
                             "unauthenticated": "Add iana object"
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Iana object",
+                        "modify": "Modify Iana object",
+                        "create": "Create Iana object",
+                        "detail": "Iana object details",
+                        "overview": "Iana object overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "external_file": {
@@ -10058,6 +10409,19 @@
                             }
                         }
                     }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove External file",
+                        "modify": "Modify External file",
+                        "create": "Create External file",
+                        "detail": "External file details",
+                        "overview": "External file overview",
+                        "dashboard": "Dashboard"
+                    }
                 }
             },
             "animal": {
@@ -10404,6 +10768,19 @@
                                 "unauthenticated": "Edit animal"
                             }
                         }
+                    }
+                },
+                "browser": {
+                    "title": {
+                        "error": "Error",
+                        "action_result": "Action result",
+                        "action": "Form",
+                        "remove": "Remove Animal",
+                        "modify": "Modify Animal",
+                        "create": "Create Animal",
+                        "detail": "Animal details",
+                        "overview": "Animal overview",
+                        "dashboard": "Dashboard"
                     }
                 }
             }
@@ -10844,6 +11221,30 @@
                     "authenticated": "Add",
                     "unauthenticated": "Add"
                 }
+            }
+        },
+        "browser": {
+            "title": {
+                "error": "Error",
+                "action_result": "Action result",
+                "action": "Form",
+                "remove": "Remove",
+                "modify": "Modify",
+                "create": "Create",
+                "detail": "details",
+                "overview": "overview",
+                "dashboard": "Dashboard"
+            }
+        },
+        "cms": {
+            "common": {
+                "right_sidebar_title": "Quick action",
+                "login_status": "Unauthenticated",
+                "logout": "Logout",
+                "login": "Login",
+                "left_sidebar_title": "Navigation",
+                "title": "CMS",
+                "hint": "\ud83d\udca1 Tip: Your admin can give good tips here."
             }
         },
         "audit_log": {

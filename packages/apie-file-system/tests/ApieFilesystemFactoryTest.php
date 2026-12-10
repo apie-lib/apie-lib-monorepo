@@ -35,7 +35,7 @@ class ApieFilesystemFactoryTest extends TestCase
 
     private function toUuid(int $i): string
     {
-        return sprintf('%08d-0000-0000-0000-000000000000', $i);
+        return sprintf('%08d-0000-4000-0000-000000000000', $i);
     }
     #[Test]
     public function it_can_create_a_file_system_from_apie()

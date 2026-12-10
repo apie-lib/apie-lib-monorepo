@@ -1,6 +1,7 @@
 <?php
 namespace Apie\RestApi\EventListeners;
 
+use Apie\Common\Actions\GetListAction;
 use Apie\Common\Actions\RemoveObjectAction;
 use Apie\Common\Events\ApieResourceCreated;
 use Apie\Common\Events\ApieResourceMethodCalled;
@@ -60,6 +61,17 @@ class AddEntityCacheHeadersEventSubscriber implements EventSubscriberInterface
             return;
         }
 
+        if ($action === GetListAction::class) {
+            $this->resource = null;
+            $etag = GetListAction::createEtag($context, $dataLayer);
+            if ($etag !== null) {
+                $event->response = $event->response
+                    ->withHeader('ETag', '"' . $etag . '"')
+                    ->withHeader('Cache-Control', 'no-cache');
+            }
+            return;
+        }
+
         $resource = $context->getContext(ContextConstants::RESOURCE, false);
         if ($resource instanceof EntityInterface) {
             $identifier = $resource->getId();
@@ -90,4 +102,5 @@ class AddEntityCacheHeadersEventSubscriber implements EventSubscriberInterface
             ->withHeader('ETag', '"' . $metadata->etag . '"')
             ->withHeader('Cache-Control', 'no-cache');
     }
+
 }

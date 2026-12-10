@@ -33,6 +33,15 @@ paths:
             items:
               type: string
         -
+          name: If-None-Match
+          in: header
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
           name: items_per_page
           in: query
           schema:
@@ -121,6 +130,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/DummyUser-get'
+        '304':
+          description: 'Not Modified'
     post:
       tags:
         - DummyUser
@@ -205,6 +216,15 @@ paths:
         -
           name: relations
           in: query
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        -
+          name: If-None-Match
+          in: header
+          required: false
           explode: false
           schema:
             type: array
@@ -296,6 +316,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Dataset-get'
+        '304':
+          description: 'Not Modified'
     post:
       tags:
         - Dataset
@@ -1266,11 +1288,11 @@ components:
         hashmap:
           $ref: '#/components/schemas/BoundedContextHashmap-post'
     DatasetIdentifier-get:
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
       type: string
       format: datasetidentifier
     DatasetIdentifier-post:
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
       type: string
       format: datasetidentifier
     DummyUser-get:
@@ -1296,11 +1318,11 @@ components:
         password:
           $ref: '#/components/schemas/NonEmptyString-post'
     DummyUserIdentifier-get:
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
       type: string
       format: dummyuseridentifier
     DummyUserIdentifier-post:
-      pattern: '^[0-9A-Za-z]{22}$'
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
       type: string
       format: dummyuseridentifier
     NonEmptyString-nullable-post:

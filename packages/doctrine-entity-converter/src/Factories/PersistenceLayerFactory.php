@@ -3,6 +3,7 @@ namespace Apie\DoctrineEntityConverter\Factories;
 
 use Apie\Core\BoundedContext\BoundedContextHashmap;
 use Apie\DoctrineEntityConverter\CodeGenerators\AddDoctrineFields;
+use Apie\DoctrineEntityConverter\CodeGenerators\AddEntityVersion;
 use Apie\DoctrineEntityConverter\CodeGenerators\AddSecondLevelCache;
 use Apie\DoctrineEntityConverter\CodeGenerators\LimitFieldLength;
 use Apie\StorageMetadataBuilder\ChainedBootGeneratedCode;
@@ -37,6 +38,7 @@ final class PersistenceLayerFactory
             new ChainedGeneratedCodeContext(
                 new AddAutoIdGenerator(),
                 new FileTableGenerator(),
+                new AddEntityVersion(),
                 new SubObjectCodeGenerator(),
                 new ItemListCodeGenerator(),
                 new DecimalCodeGenerator(),
