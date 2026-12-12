@@ -12,6 +12,16 @@
         },
         {
             "type": "path",
+            "url": "/packages/oauth-server",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "apie/oauth-server": "1.0.0.x-dev"
+                }
+            }
+        },
+        {
+            "type": "path",
             "url": "/packages/storage-metadata-builder",
             "options": {
                 "symlink": true,

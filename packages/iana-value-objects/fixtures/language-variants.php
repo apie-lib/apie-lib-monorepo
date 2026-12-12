@@ -51,6 +51,16 @@ return array(
     'Prefix' => 'sl-rozaj',
     'Comments' => 'For standardized Resian an orthography was published in 1994.',
   ),
+  1995 =>
+  array(
+    'Active' => true,
+    'Type' => 'variant',
+    'Subtag' => '1995',
+    'Description' => 'Uzbek Latin orthography of 1995',
+    'Added' => '2026-11-18',
+    'Prefix' => 'uz',
+    'Comments' => 'Uzbek Latin orthography with the digraphs sh and ch and the',
+  ),
   1996 =>
   array(
     'Active' => true,
@@ -59,6 +69,16 @@ return array(
     'Description' => 'German orthography of 1996',
     'Added' => '2005-10-16',
     'Prefix' => 'de',
+  ),
+  2026 =>
+  array(
+    'Active' => true,
+    'Type' => 'variant',
+    'Subtag' => '2026',
+    'Description' => 'Uzbek Latin orthography of 2026',
+    'Added' => '2026-11-18',
+    'Prefix' => 'uz',
+    'Comments' => 'Uzbek Latin orthography with the letters ö, ğ, ş and ç in',
   ),
   'abl1943' =>
   array(

@@ -17075,13 +17075,13 @@ return array(
   ),
   '2083tcp' =>
   array(
-    'Description' => 'Secure Radius Service',
+    'Description' => 'Secure RADIUS Service',
     'Service Name' => 'radsec',
     'Active' => true,
   ),
   '2083udp' =>
   array(
-    'Description' => 'Secure Radius Service',
+    'Description' => 'Secure RADIUS Service',
     'Service Name' => 'radsec',
     'Active' => true,
   ),
@@ -63408,6 +63408,12 @@ return array(
   array(
     'Description' => 'IRIS over XPCS',
     'Service Name' => 'iris-xpcs',
+    'Active' => true,
+  ),
+  '7151tcp' =>
+  array(
+    'Description' => 'AmbesaSQL Database Server',
+    'Service Name' => 'ambesasql',
     'Active' => true,
   ),
   '715tcp' =>

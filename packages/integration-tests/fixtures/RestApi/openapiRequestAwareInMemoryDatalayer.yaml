@@ -12865,6 +12865,7 @@ components:
         - com-eventbrite-attendee
         - content
         - content-type
+        - creduent
         - crid
         - cstr
         - cttps
@@ -12986,6 +12987,7 @@ components:
         - maps
         - market
         - matrix
+        - maya
         - mdoc
         - mdoc-openid4vp
         - message
@@ -13002,6 +13004,7 @@ components:
         - ms-appinstaller
         - ms-browser-extension
         - ms-calculator
+        - ms-clicktocommunicate
         - ms-drive-to
         - ms-enrollment
         - ms-excel
@@ -13082,6 +13085,7 @@ components:
         - mvn
         - mvrp
         - mvrps
+        - myceta
         - news
         - nfs
         - ni
@@ -13106,6 +13110,7 @@ components:
         - palm
         - paparazzi
         - payto
+        - pbcp
         - pkcs11
         - pkg
         - platform
@@ -13193,6 +13198,7 @@ components:
         - turns
         - tv
         - udp
+        - una
         - unreal
         - upn
         - urn
@@ -13209,6 +13215,7 @@ components:
         - vscode
         - vscode-insiders
         - vsls
+        - vtx
         - w3
         - wasm
         - wasm-js
@@ -13306,6 +13313,7 @@ components:
         - com-eventbrite-attendee
         - content
         - content-type
+        - creduent
         - crid
         - cstr
         - cttps
@@ -13427,6 +13435,7 @@ components:
         - maps
         - market
         - matrix
+        - maya
         - mdoc
         - mdoc-openid4vp
         - message
@@ -13443,6 +13452,7 @@ components:
         - ms-appinstaller
         - ms-browser-extension
         - ms-calculator
+        - ms-clicktocommunicate
         - ms-drive-to
         - ms-enrollment
         - ms-excel
@@ -13523,6 +13533,7 @@ components:
         - mvn
         - mvrp
         - mvrps
+        - myceta
         - news
         - nfs
         - ni
@@ -13547,6 +13558,7 @@ components:
         - palm
         - paparazzi
         - payto
+        - pbcp
         - pkcs11
         - pkg
         - platform
@@ -13634,6 +13646,7 @@ components:
         - turns
         - tv
         - udp
+        - una
         - unreal
         - upn
         - urn
@@ -13650,6 +13663,7 @@ components:
         - vscode
         - vscode-insiders
         - vsls
+        - vtx
         - w3
         - wasm
         - wasm-js
@@ -16376,6 +16390,7 @@ components:
         - com-eventbrite-attendee
         - content
         - content-type
+        - creduent
         - crid
         - cstr
         - cttps
@@ -16502,6 +16517,7 @@ components:
         - maps
         - market
         - matrix
+        - maya
         - mdoc
         - mdoc-openid4vp
         - message
@@ -16519,6 +16535,7 @@ components:
         - ms-appinstaller
         - ms-browser-extension
         - ms-calculator
+        - ms-clicktocommunicate
         - ms-drive-to
         - ms-enrollment
         - ms-excel
@@ -16599,6 +16616,7 @@ components:
         - mvn
         - mvrp
         - mvrps
+        - myceta
         - news
         - nfs
         - ni
@@ -16626,6 +16644,7 @@ components:
         - paparazzi
         - payment
         - payto
+        - pbcp
         - pkcs11
         - pkg
         - platform
@@ -16716,6 +16735,7 @@ components:
         - turns
         - tv
         - udp
+        - una
         - unreal
         - upn
         - upt
@@ -16734,6 +16754,7 @@ components:
         - vscode
         - vscode-insiders
         - vsls
+        - vtx
         - w3
         - wais
         - wasm
@@ -16835,6 +16856,7 @@ components:
         - com-eventbrite-attendee
         - content
         - content-type
+        - creduent
         - crid
         - cstr
         - cttps
@@ -16961,6 +16983,7 @@ components:
         - maps
         - market
         - matrix
+        - maya
         - mdoc
         - mdoc-openid4vp
         - message
@@ -16978,6 +17001,7 @@ components:
         - ms-appinstaller
         - ms-browser-extension
         - ms-calculator
+        - ms-clicktocommunicate
         - ms-drive-to
         - ms-enrollment
         - ms-excel
@@ -17058,6 +17082,7 @@ components:
         - mvn
         - mvrp
         - mvrps
+        - myceta
         - news
         - nfs
         - ni
@@ -17085,6 +17110,7 @@ components:
         - paparazzi
         - payment
         - payto
+        - pbcp
         - pkcs11
         - pkg
         - platform
@@ -17175,6 +17201,7 @@ components:
         - turns
         - tv
         - udp
+        - una
         - unreal
         - upn
         - upt
@@ -17193,6 +17220,7 @@ components:
         - vscode
         - vscode-insiders
         - vsls
+        - vtx
         - w3
         - wais
         - wasm
@@ -17319,6 +17347,17 @@ components:
     BasicAuth:
       type: http
       scheme: basic
+    OAuth2:
+      type: oauth2
+      description: 'Log in with your Apie login methods.'
+      flows:
+        password:
+          tokenUrl: /types/oauth/token
+          scopes: {}
+        authorizationCode:
+          authorizationUrl: /types/oauth/authorize
+          tokenUrl: /types/oauth/token
+          scopes: {}
   parameters:
     AcceptLanguage:
       name: Accept-Language
@@ -17358,6 +17397,8 @@ security:
   -
     BasicAuth: []
   - []
+  -
+    OAuth2: []
 tags:
   -
     name: Animal

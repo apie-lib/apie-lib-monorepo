@@ -2,6 +2,10 @@ apie:
   cms:
    dashboard_template: 'apie/dashboard.html.twig'
   enable_messenger: true
+  enable_oauth_server: true
+  oauth_server:
+    base_url: /oauth
+    add_to_openapi: true
   doctrine:
     # build_once: true
     connection_params:

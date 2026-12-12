@@ -66,7 +66,11 @@ class ApieRouteLoader
                 }
                 $route->defaults += $defaults;
                 $route->name('apie.global.' . $routeDefinition->getOperationId());
-                $route->middleware([StartSession::class, VerifyApieUser::class, ...$cmsMiddleware]);
+                $route->middleware(
+                    ($defaults['_apie_verify_user'] ?? true)
+                        ? [StartSession::class, VerifyApieUser::class, ...$cmsMiddleware]
+                        : [StartSession::class]
+                );
                 if (in_array('properties', $placeholders)) {
                     $route->where('properties', '[a-zA-Z0-9_.@]+(/[@a-zA-Z0-9_.]+)*');
                 }

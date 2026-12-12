@@ -34,7 +34,7 @@ return array(
   104 =>
   array(
     'Value' => '104',
-    'Description' => 'Upload Resumption Supported (TEMPORARY - registered 2024-11-13, extension registered 2025-09-15, expires 2026-11-13)',
+    'Description' => 'Upload Resumption Supported (TEMPORARY - registered 2024-11-13, extension registered 2026-12-08, expires 2027-11-13)',
     'Reference' => '[draft-ietf-httpbis-resumable-upload-05]',
     'Active' => true,
   ),

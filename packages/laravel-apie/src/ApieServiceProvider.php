@@ -50,6 +50,7 @@ use Apie\LaravelApie\Wrappers\Core\BoundedContextSelected;
 use Apie\LaravelApie\Wrappers\Queue\BackgroundProcessPersistListener;
 use Apie\Maker\MakerServiceProvider;
 use Apie\McpServer\McpServerServiceProvider;
+use Apie\OauthServer\OauthServerServiceProvider;
 use Apie\RestApi\RestApiServiceProvider;
 use Apie\SchemaGenerator\SchemaGeneratorServiceProvider;
 use Apie\Serializer\SerializerServiceProvider;
@@ -148,6 +149,11 @@ class ApieServiceProvider extends ServiceProvider
             CommonServiceProvider::class,
             SerializerServiceProvider::class,
             McpServerServiceProvider::class,
+        ],
+        'enable_oauth_server' => [
+            CommonServiceProvider::class,
+            SerializerServiceProvider::class,
+            OauthServerServiceProvider::class,
         ],
         'enable_typescript_client_builder' => [
             TypescriptClientBuilderServiceProvider::class,

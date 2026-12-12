@@ -941,6 +941,13 @@ return array(
     'Reference' => '[RFC 4709]',
     'Active' => true,
   ),
+  'application/dc+sd-jwt' =>
+  array(
+    'Name' => 'dc+sd-jwt',
+    'Template' => 'application/dc+sd-jwt',
+    'Reference' => '[RFC-ietf-oauth-sd-jwt-vc-28]',
+    'Active' => true,
+  ),
   'application/dca-rft' =>
   array(
     'Name' => 'dca-rft',
@@ -2782,6 +2789,13 @@ return array(
     'Reference' => '[Marek_Čermák]',
     'Active' => true,
   ),
+  'application/prs.ktb+zip' =>
+  array(
+    'Name' => 'prs.ktb+zip',
+    'Template' => 'application/prs.ktb+zip',
+    'Reference' => '[Abdulrahman_Waleed]',
+    'Active' => true,
+  ),
   'application/prs.mayfile' =>
   array(
     'Name' => 'prs.mayfile',
@@ -2829,6 +2843,13 @@ return array(
     'Name' => 'prs.xsf+xml',
     'Template' => 'application/prs.xsf+xml',
     'Reference' => '[Maik_Stührenberg]',
+    'Active' => true,
+  ),
+  'application/prs.zbook' =>
+  array(
+    'Name' => 'prs.zbook',
+    'Template' => 'application/prs.zbook',
+    'Reference' => '[Surya_Prakash_V]',
     'Active' => true,
   ),
   'application/pskc+xml' =>
@@ -5281,6 +5302,13 @@ return array(
     'Reference' => '[Kamila_Szewczyk]',
     'Active' => true,
   ),
+  'application/vnd.c3voc.schedule+json' =>
+  array(
+    'Name' => 'vnd.c3voc.schedule+json',
+    'Template' => 'application/vnd.c3voc.schedule+json',
+    'Reference' => '[Andreas_Hubel]',
+    'Active' => true,
+  ),
   'application/vnd.c3voc.schedule+xml' =>
   array(
     'Name' => 'vnd.c3voc.schedule+xml',
@@ -5463,11 +5491,32 @@ return array(
     'Reference' => '[Andrew_Block]',
     'Active' => true,
   ),
+  'application/vnd.codynamicslab.latch' =>
+  array(
+    'Name' => 'vnd.codynamicslab.latch',
+    'Template' => 'application/vnd.codynamicslab.latch',
+    'Reference' => '[Mike_Holford]',
+    'Active' => true,
+  ),
+  'application/vnd.codynamicslab.latchdoc' =>
+  array(
+    'Name' => 'vnd.codynamicslab.latchdoc',
+    'Template' => 'application/vnd.codynamicslab.latchdoc',
+    'Reference' => '[Mike_Holford]',
+    'Active' => true,
+  ),
   'application/vnd.coffeescript' =>
   array(
     'Name' => 'vnd.coffeescript',
     'Template' => 'application/vnd.coffeescript',
     'Reference' => '[Devyn_Collier_Johnson]',
+    'Active' => true,
+  ),
+  'application/vnd.colabox.fppd+json' =>
+  array(
+    'Name' => 'vnd.colabox.fppd+json',
+    'Template' => 'application/vnd.colabox.fppd+json',
+    'Reference' => '[Oleksandr_Prokopchuk]',
     'Active' => true,
   ),
   'application/vnd.collabio.xodocuments.document' =>
@@ -6282,6 +6331,13 @@ return array(
     'Reference' => '[Iman_Schrock]',
     'Active' => true,
   ),
+  'application/vnd.emirian.blueprint' =>
+  array(
+    'Name' => 'vnd.emirian.blueprint',
+    'Template' => 'application/vnd.emirian.blueprint',
+    'Reference' => '[Archiplexus_Architects_LLC]',
+    'Active' => true,
+  ),
   'application/vnd.enliven' =>
   array(
     'Name' => 'vnd.enliven',
@@ -6532,6 +6588,13 @@ return array(
     'Name' => 'vnd.eudora.data',
     'Template' => 'application/vnd.eudora.data',
     'Reference' => '[Pete_Resnick]',
+    'Active' => true,
+  ),
+  'application/vnd.evdelion.utlagg+json' =>
+  array(
+    'Name' => 'vnd.evdelion.utlagg+json',
+    'Template' => 'application/vnd.evdelion.utlagg+json',
+    'Reference' => '[Mattias_Johansson]',
     'Active' => true,
   ),
   'application/vnd.evolv.ecig.profile' =>
@@ -8037,6 +8100,13 @@ return array(
     'Name' => 'vnd.kodak-descriptor',
     'Template' => 'application/vnd.kodak-descriptor',
     'Reference' => '[Michael_J._Donahue]',
+    'Active' => true,
+  ),
+  'application/vnd.krypteon.krpt' =>
+  array(
+    'Name' => 'vnd.krypteon.krpt',
+    'Template' => 'application/vnd.krypteon.krpt',
+    'Reference' => '[Paul_N._Richer]',
     'Active' => true,
   ),
   'application/vnd.las' =>
@@ -10710,7 +10780,7 @@ return array(
   array(
     'Name' => 'vnd.prml+yaml',
     'Template' => 'application/vnd.prml+yaml',
-    'Reference' => '[Cuneyt_Ozturk]',
+    'Reference' => '[Cüneyt_Öztürk]',
     'Active' => true,
   ),
   'application/vnd.project-graph' =>
@@ -12048,6 +12118,13 @@ return array(
     'Name' => 'vnd.windows.devicepairing',
     'Template' => 'application/vnd.windows.devicepairing',
     'Reference' => '[Priya_Dandawate]',
+    'Active' => true,
+  ),
+  'application/vnd.wiredwebservices.wws' =>
+  array(
+    'Name' => 'vnd.wiredwebservices.wws',
+    'Template' => 'application/vnd.wiredwebservices.wws',
+    'Reference' => '[Wired_Web_Services_Pty_Ltd]',
     'Active' => true,
   ),
   'application/vnd.wmap' =>
@@ -14966,6 +15043,13 @@ return array(
   array(
     'Name' => 'vnd.pygrassreal.py3s',
     'Template' => 'model/vnd.pygrassreal.py3s',
+    'Reference' => '[Prachaya_Buapad]',
+    'Active' => true,
+  ),
+  'model/vnd.pygrassreal.py4s' =>
+  array(
+    'Name' => 'vnd.pygrassreal.py4s',
+    'Template' => 'model/vnd.pygrassreal.py4s',
     'Reference' => '[Prachaya_Buapad]',
     'Active' => true,
   ),

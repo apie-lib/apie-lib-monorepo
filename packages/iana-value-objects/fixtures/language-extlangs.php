@@ -319,8 +319,9 @@ return array(
     'Active' => true,
     'Type' => 'extlang',
     'Subtag' => 'asw',
-    'Description' => 'Australian Aborigines Sign Language',
+    'Description' => 'Australian Indigenous Sign Languages',
     'Added' => '2009-07-29',
+    'Deprecated' => '2026-11-28',
     'Preferred-Value' => 'asw',
     'Prefix' => 'sgn',
   ),
@@ -854,6 +855,16 @@ return array(
     'Description' => 'Quebec Sign Language',
     'Added' => '2009-07-29',
     'Preferred-Value' => 'fcs',
+    'Prefix' => 'sgn',
+  ),
+  'fjs' =>
+  array(
+    'Active' => true,
+    'Type' => 'extlang',
+    'Subtag' => 'fjs',
+    'Description' => 'Fiji Sign Language',
+    'Added' => '2026-11-28',
+    'Preferred-Value' => 'fjs',
     'Prefix' => 'sgn',
   ),
   'fse' =>

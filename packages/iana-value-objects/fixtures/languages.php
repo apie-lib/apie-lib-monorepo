@@ -263,7 +263,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'abg',
-    'Description' => 'Abaga',
+    'Description' => 'Wagama',
     'Added' => '2009-07-29',
   ),
   'abh' =>
@@ -3305,8 +3305,9 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'asw',
-    'Description' => 'Australian Aborigines Sign Language',
+    'Description' => 'Australian Indigenous Sign Languages',
     'Added' => '2009-07-29',
+    'Scope' => 'collection',
   ),
   'asx' =>
   array(
@@ -3369,7 +3370,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ate',
-    'Description' => 'Atemble',
+    'Description' => 'Mand',
     'Added' => '2009-07-29',
   ),
   'atg' =>
@@ -13215,7 +13216,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'dge',
-    'Description' => 'Degenan',
+    'Description' => 'Degenang',
     'Added' => '2009-07-29',
   ),
   'dgg' =>
@@ -16533,6 +16534,14 @@ return array(
     'Description' => 'Fijian',
     'Added' => '2005-10-16',
     'Suppress-Script' => 'Latn',
+  ),
+  'fjs' =>
+  array(
+    'Active' => true,
+    'Type' => 'language',
+    'Subtag' => 'fjs',
+    'Description' => 'Fiji Sign Language',
+    'Added' => '2026-11-28',
   ),
   'fkk' =>
   array(
@@ -22959,7 +22968,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'iu',
-    'Description' => 'Inuktitut',
+    'Description' => 'Canadian Inuktut',
     'Added' => '2005-10-16',
     'Scope' => 'macrolanguage',
   ),
@@ -27346,7 +27355,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'koz',
-    'Description' => 'Korak',
+    'Description' => 'Amako',
     'Added' => '2009-07-29',
   ),
   'kpa' =>
@@ -31542,7 +31551,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'lnm',
-    'Description' => 'Langam',
+    'Description' => 'Pondi',
     'Added' => '2009-07-29',
   ),
   'lnn' =>
@@ -33957,7 +33966,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'mgt',
-    'Description' => 'Mongol',
+    'Description' => 'Mwakai',
     'Added' => '2009-07-29',
   ),
   'mgu' =>
@@ -45615,7 +45624,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ppe',
-    'Description' => 'Papi',
+    'Description' => 'Baiyamo',
     'Added' => '2009-07-29',
   ),
   'ppi' =>
@@ -45631,7 +45640,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ppk',
-    'Description' => 'Uma',
+    'Description' => 'Uma (Indonesia)',
     'Added' => '2009-07-29',
   ),
   'ppl' =>
@@ -45639,7 +45648,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ppl',
-    'Description' => 'Pipil',
+    'Description' => 'Central American Nawat',
     'Added' => '2009-07-29',
   ),
   'ppm' =>
@@ -48020,7 +48029,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'roe',
-    'Description' => 'Ronji',
+    'Description' => 'Uma (Papua New Guinea)',
     'Added' => '2009-07-29',
   ),
   'rof' =>
@@ -49377,7 +49386,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'seo',
-    'Description' => 'Suarmin',
+    'Description' => 'Asaba',
     'Added' => '2009-07-29',
   ),
   'sep' =>
@@ -51806,7 +51815,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ssj',
-    'Description' => 'Sausi',
+    'Description' => 'Wia',
     'Added' => '2009-07-29',
   ),
   'ssk' =>
@@ -57785,7 +57794,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ulw',
-    'Description' => 'Ulwa',
+    'Description' => 'Ulwa (Nicaragua)',
     'Added' => '2010-03-11',
   ),
   'uly' =>
@@ -58097,7 +58106,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'urg',
-    'Description' => 'Urigina',
+    'Description' => 'Kobuka',
     'Added' => '2009-07-29',
   ),
   'urh' =>
@@ -61944,6 +61953,14 @@ return array(
     'Description' => 'Indus Valley Language',
     'Added' => '2009-07-29',
   ),
+  'xiw' =>
+  array(
+    'Active' => true,
+    'Type' => 'language',
+    'Subtag' => 'xiw',
+    'Description' => 'Shiwa',
+    'Added' => '2026-11-28',
+  ),
   'xiy' =>
   array(
     'Active' => true,
@@ -64251,7 +64268,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'yev',
-    'Description' => 'Yapunda',
+    'Description' => 'Yeri',
     'Added' => '2009-07-29',
   ),
   'yey' =>
@@ -64291,7 +64308,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'ygm',
-    'Description' => 'Yagomi',
+    'Description' => 'Tanda',
     'Added' => '2009-07-29',
   ),
   'ygp' =>
@@ -64649,7 +64666,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'yla',
-    'Description' => 'Yaul',
+    'Description' => 'Ulwa (Papua New Guinea)',
     'Added' => '2009-07-29',
   ),
   'ylb' =>
@@ -64665,7 +64682,7 @@ return array(
     'Active' => true,
     'Type' => 'language',
     'Subtag' => 'yle',
-    'Description' => 'Yele',
+    'Description' => 'Yeli Dnye',
     'Added' => '2009-07-29',
   ),
   'ylg' =>

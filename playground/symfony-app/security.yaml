@@ -11,6 +11,10 @@ security:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
+        # oauth endpoints handle their own authentication (client credentials, login methods, bearer tokens).
+        oauth:
+            pattern: ^(/[^/]+)?/oauth/
+            security: false
         main:
             lazy: true
             provider: apie

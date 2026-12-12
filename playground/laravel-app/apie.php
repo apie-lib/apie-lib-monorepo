@@ -33,6 +33,11 @@ return ValidateAndSanitizeConfig::process([
             'search_namespace' => 'App\\Apie\\Maker',
         ],
         'remote_mcp_path' => '/mcp',
+        'enable_oauth_server' => true,
+        'oauth_server' => [
+            'base_url' => '/oauth',
+            'add_to_openapi' => true,
+        ],
         'bounded_contexts' => [
             'make' => [
                 'entities_folder' => '/packages/maker/src/BoundedContext/Resources',

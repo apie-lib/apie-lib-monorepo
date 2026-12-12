@@ -24,6 +24,7 @@ use Apie\HtmlBuilders\Components\Forms\Form;
 use Apie\HtmlBuilders\Components\Forms\PolymorphicForm;
 use Apie\HtmlBuilders\Components\Forms\RemoveConfirm;
 use Apie\HtmlBuilders\Components\Layout;
+use Apie\HtmlBuilders\Components\Layout\BlankPage;
 use Apie\HtmlBuilders\Components\Layout\MenuItem;
 use Apie\HtmlBuilders\Components\Resource\Detail;
 use Apie\HtmlBuilders\Components\Resource\FilterColumns;
@@ -176,6 +177,22 @@ class ComponentFactory
             $configuration,
             $contents,
             $menu ? new MenuItem($menu, [], 0, 0, $configuration->getContextUrl('/')) : new RawContents('No menu?'),
+        );
+    }
+
+    /**
+     * Wraps contents in a page without menu and top bar.
+     */
+    public function createBlankPage(
+        BrowserTitle $pageTitle,
+        ?BoundedContextId $boundedContextId,
+        ApieContext $context,
+        ComponentInterface $contents
+    ): ComponentInterface {
+        return new BlankPage(
+            $pageTitle,
+            $this->applicationConfiguration->createConfiguration($context, $this->boundedContextHashmap, $boundedContextId),
+            $contents
         );
     }
 

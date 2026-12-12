@@ -28,6 +28,7 @@
     "apie/console": "self.version",
     "apie/graphql": "self.version",
     "apie/mcp-server": "self.version",
+    "apie/oauth-server": "self.version",
     "apie/regex-value-objects": "self.version",
     "apie/typescript-client-builder": "self.version"
   },

@@ -783,6 +783,18 @@ return array(
     'Notes' => '',
     'Active' => true,
   ),
+  'creduent' =>
+  array(
+    'URI Scheme' => 'creduent',
+    'Template' => 'prov/creduent',
+    'Description' => 'creduent',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1045',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Kashish_Kanojia]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'crid' =>
   array(
     'URI Scheme' => 'crid',
@@ -2295,6 +2307,18 @@ return array(
     'Notes' => '',
     'Active' => true,
   ),
+  'maya' =>
+  array(
+    'URI Scheme' => 'maya',
+    'Template' => 'prov/maya',
+    'Description' => 'maya',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1047',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Aaron_Astley]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'mdoc' =>
   array(
     'URI Scheme' => 'mdoc',
@@ -2494,6 +2518,18 @@ return array(
     'Description' => 'ms-calculator',
     'Status' => 'Provisional',
     'CRI Scheme Number' => '3690',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[urischemeowners_at_microsoft.com]',
+    'Notes' => '',
+    'Active' => true,
+  ),
+  'ms-clicktocommunicate' =>
+  array(
+    'URI Scheme' => 'ms-clicktocommunicate',
+    'Template' => 'prov/ms-clicktocommunicate',
+    'Description' => 'ms-clicktocommunicate',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1042',
     'Well-Known URI Support' => '-',
     'Reference' => '[urischemeowners_at_microsoft.com]',
     'Notes' => '',
@@ -3461,6 +3497,18 @@ return array(
     'Notes' => '',
     'Active' => true,
   ),
+  'myceta' =>
+  array(
+    'URI Scheme' => 'myceta',
+    'Template' => 'prov/myceta',
+    'Description' => 'myceta',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1046',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Darien_Shannon]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'news' =>
   array(
     'URI Scheme' => 'news',
@@ -3782,6 +3830,18 @@ return array(
     'CRI Scheme Number' => '6992',
     'Well-Known URI Support' => '-',
     'Reference' => '[RFC 8905]',
+    'Notes' => '',
+    'Active' => true,
+  ),
+  'pbcp' =>
+  array(
+    'URI Scheme' => 'pbcp',
+    'Template' => 'prov/pbcp',
+    'Description' => 'pbcp',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1043',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Jacob_Haap]',
     'Notes' => '',
     'Active' => true,
   ),
@@ -4866,6 +4926,18 @@ temporal ordering proof protocol augmenting TLS 1.3 with Proof-of-Time records.'
     'Notes' => '',
     'Active' => true,
   ),
+  'una' =>
+  array(
+    'URI Scheme' => 'una',
+    'Template' => 'prov/una',
+    'Description' => 'una',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1044',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Danielle_Lawrence]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'unreal' =>
   array(
     'URI Scheme' => 'unreal',
@@ -5079,6 +5151,18 @@ temporal ordering proof protocol augmenting TLS 1.3 with Proof-of-Time records.'
     'CRI Scheme Number' => '9816',
     'Well-Known URI Support' => '-',
     'Reference' => '[urischemeowners_at_microsoft.com]',
+    'Notes' => '',
+    'Active' => true,
+  ),
+  'vtx' =>
+  array(
+    'URI Scheme' => 'vtx',
+    'Template' => 'prov/vtx',
+    'Description' => 'vtx',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1048',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Marcel_van_Birgelen]; [VTX 1 Wire Specification: core]',
     'Notes' => '',
     'Active' => true,
   ),
