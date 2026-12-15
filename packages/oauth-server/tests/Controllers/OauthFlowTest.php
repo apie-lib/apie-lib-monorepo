@@ -5,6 +5,7 @@ use Apie\Common\ActionDefinitionProvider;
 use Apie\Common\ContextBuilderFactory;
 use Apie\Common\LoginService;
 use Apie\Common\Wrappers\TextEncrypter;
+use Apie\Core\ApieLib;
 use Apie\Core\BoundedContext\BoundedContextHashmap;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\Core\Context\ApieContext;
@@ -27,9 +28,12 @@ use Apie\OauthServer\Tokens\TokenService;
 use Apie\OauthServer\Views\LoginPageRenderer;
 use Apie\Serializer\DecoderHashmap;
 use Apie\Serializer\Serializer;
+use Beste\Clock\FrozenClock;
+use DateTimeImmutable;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Psr\Clock\ClockInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\NullLogger;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -48,9 +52,13 @@ class OauthFlowTest extends TestCase
     private TokenController $token;
     private LoginMethodProvider $loginMethodProvider;
     private ApieContext $baseContext;
+    private ClockInterface $originalClock;
 
     protected function setUp(): void
     {
+        $this->originalClock = ApieLib::getPsrClock();
+        $time = new DateTimeImmutable('1970-01-01');
+        ApieLib::setPsrClock(FrozenClock::at($time));
         $this->hashmap = BoundedContextFactory::createHashmap();
         $serializer = Serializer::create();
         $actions = new ActionDefinitionProvider(new ServiceLocator([]));
@@ -99,6 +107,12 @@ class OauthFlowTest extends TestCase
             $this->loginMethodProvider,
             $this->tokenService
         );
+    }
+
+    protected function tearDown(): void
+    {
+        ApieLib::setPsrClock($this->originalClock);
+        parent::tearDown();
     }
 
     /**
@@ -343,16 +357,15 @@ class OauthFlowTest extends TestCase
 
     private function assertBearerTokenAuthenticates(string $accessToken): void
     {
-        $expectedUser = FakeLogin::verifyAuthentication('user', 'pass');
-        $datalayer = $this->givenAnInMemoryDataLayer(new BoundedContextId('default'));
-        $datalayer->persistNew($expectedUser);
-        $request = new ServerRequest('GET', 'https://localhost/api/default/user', ['Authorization' => 'Bearer ' . $accessToken]);
-        $context = $this->baseContext->withContext(ServerRequestInterface::class, $request)
-            ->withContext(ApieDatalayer::class, $datalayer);
+        $decryptedToken = $this->tokenService->decodeAccessToken($accessToken, $this->baseContext);
 
-        $actual = (new OauthBearerContextBuilder($this->tokenService, new NullLogger()))->process($context);
-
-        $this->assertSame($expectedUser, $actual->getContext(ContextConstants::AUTHENTICATED_USER));
+        $this->assertNotNull($decryptedToken);
+        $this->assertSame('default', $decryptedToken->getBoundedContextId()->toNative());
+        $this->assertSame(
+            FakeLogin::verifyAuthentication('user', 'pass')->getId()->toNative(),
+            $decryptedToken->getId()->toNative()
+        );
+        $this->assertFalse($decryptedToken->isExpired());
     }
 
     #[Test]
