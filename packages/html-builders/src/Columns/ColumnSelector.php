@@ -1,17 +1,20 @@
 <?php
 namespace Apie\HtmlBuilders\Columns;
 
+use Apie\Core\Attributes\ColumnPriority;
 use Apie\Core\Attributes\HideIdOnOverview;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\Entities\PolymorphicEntityInterface;
 use Apie\Core\Other\DiscriminatorMapping;
 use Generator;
 use ReflectionClass;
+use ReflectionMethod;
+use ReflectionProperty;
 
 final class ColumnSelector
 {
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      * @return array<int, string>
      */
     public function getColumns(ReflectionClass $class, ApieContext $context): array
@@ -19,13 +22,15 @@ final class ColumnSelector
         $done = [];
         $columns = $this->getInternalColumns($class, $context, $done);
         if ($class->getAttributes(HideIdOnOverview::class)) {
-            $columns = array_values(array_filter($columns, function ($value) { return $value !== 'id'; }));
+            $columns = array_values(array_filter($columns, function ($value) {
+                return $value !== 'id';
+            }));
         }
         return $columns;
     }
 
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      * @param array<string, bool> $internalDone
      * @return array<int, string>
      */
@@ -36,7 +41,6 @@ final class ColumnSelector
         }
         $internalDone[$class->name] = true;
         $columns = $this->getFromSingleClass($class, $context);
-        usort($columns, [$this, 'sortCallback']);
         if ($class->implementsInterface(PolymorphicEntityInterface::class)) {
             $done = [];
             $discriminatorColumns = $this->getPolymorphicColumns($class, $done);
@@ -52,7 +56,7 @@ final class ColumnSelector
     }
 
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      * @return Generator<int, DiscriminatorMapping>
      */
     private function iterateOverDiscriminatorMappings(ReflectionClass $class): Generator
@@ -67,10 +71,10 @@ final class ColumnSelector
     }
 
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      * @param array<int|string, string> $done
      * @param-out array<int|string, string> $done
-     * @return Generator<int, ReflectionClass<PolymorphicEntityInterface>>
+     * @return Generator<int, ReflectionClass<covariant PolymorphicEntityInterface>>
      */
     private function iterateOverChildClasses(ReflectionClass $class, array& $done): Generator
     {
@@ -89,7 +93,7 @@ final class ColumnSelector
     }
 
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      * @param array<string, bool> $done
      * @return array<int, string>
      */
@@ -111,25 +115,28 @@ final class ColumnSelector
     }
 
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      * @return array<int, string>
      */
     private function getFromSingleClass(ReflectionClass $class, ApieContext $context): array
     {
-        $columns = array_keys($context->getApplicableGetters($class)->toArray());
+        $priorities = [];
+        foreach ($context->getApplicableGetters($class) as $name => $field) {
+            $priorities[$name] = $this->priorityFromAttribute($field) ?? $this->rating((string) $name);
+        }
+        $columns = array_map('strval', array_keys($priorities));
+        usort($columns, function (string $input1, string $input2) use ($priorities): int {
+            return [$priorities[$input1], $input1] <=> [$priorities[$input2], $input2];
+        });
 
         return $columns;
     }
 
-    private function sortCallback(string $input1, string $input2): int
+    private function priorityFromAttribute(ReflectionProperty|ReflectionMethod $field): ?int
     {
-        $rating1 = $this->rating($input1);
-        $rating2 = $this->rating($input2);
+        $attributes = $field->getAttributes(ColumnPriority::class);
 
-        if ($rating1 === $rating2) {
-            return $input1 <=> $input2;
-        }
-        return $rating1 <=> $rating2;
+        return $attributes ? $attributes[0]->newInstance()->priority : null;
     }
 
     private function rating(string $input): int

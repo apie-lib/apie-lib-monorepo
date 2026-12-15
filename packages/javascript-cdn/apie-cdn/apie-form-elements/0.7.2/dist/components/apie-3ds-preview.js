@@ -1,0 +1,1 @@
+import{A as s,d as e}from"./apie-3ds-preview2.js";const o=s,p=e;export{o as Apie3dsPreview,p as defineCustomElement}

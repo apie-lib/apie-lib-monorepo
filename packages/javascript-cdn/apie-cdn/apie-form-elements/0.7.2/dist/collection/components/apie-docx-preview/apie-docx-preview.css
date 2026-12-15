@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+/* docx-preview injects its own wrapper styles later, so these need the extra element selector to win */
+div.docx-wrapper {
+  background: transparent;
+  padding: 0;
+  /* centering would push the left side of a too wide page out of the scrollable area */
+  align-items: flex-start;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+div.docx-wrapper > section.docx {
+  margin: 0 auto 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.12);
+}

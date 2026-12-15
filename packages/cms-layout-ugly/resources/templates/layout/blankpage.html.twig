@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title>{{ property('titleFormat')|format(translate(property('title'))) }}</title>
+        <style>
+            {{ assetContent('main.css') }}
+        </style>
+
+<script type="module" src="{{ cdnUrl('apie-stacktrace', apieConstant('APIE_STACKTRACE'), 'dist/apie-stacktrace/apie-stacktrace.esm.js') }}" crossorigin></script>
+<script type="module" src="{{ cdnUrl('apie-ugly-layout', '0.2.0', 'dist/apie-ugly-layout/apie-ugly-layout.esm.js') }}" crossorigin></script>
+<script>{{ assetContent('main.js') }}</script>
+    </head>
+    <body>
+      {{ component('content') }}
+    </body>
+</html>

@@ -1,0 +1,1 @@
+import{A as o,d as p}from"./p-BUJ-Ueph.js";const s=o,r=p;export{s as ApieDocxPreview,r as defineCustomElement}

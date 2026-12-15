@@ -1,0 +1,1 @@
+import{A as o,d as r}from"./p-BCFk_rj6.js";const s=o,p=r;export{s as ApieXlsxPreview,p as defineCustomElement}

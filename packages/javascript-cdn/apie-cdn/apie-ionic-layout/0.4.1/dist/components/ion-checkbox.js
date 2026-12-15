@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-B_XW3FP1.js";const p=o,r=s;export{p as IonCheckbox,r as defineCustomElement}

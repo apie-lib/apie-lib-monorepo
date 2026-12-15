@@ -32,12 +32,14 @@ class RemoveResourceFormController
             new ReflectionClass($request->getAttribute(ContextConstants::RESOURCE_NAME))
         );
         $component = $this->componentFactory->createFormForResourceRemoval(
-            'Remove ' . $class->getShortName(),
             $class,
             new BoundedContextId($request->getAttribute(ContextConstants::BOUNDED_CONTEXT_ID)),
             $context,
             $this->layoutPicker->pickLayout($request)
         );
-        return $this->responseFactory->createComponentPageRender($component, $context);
+        return $this->responseFactory->createComponentPageRender($component, $context)
+            ->withHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->withHeader('Pragma', 'no-cache');
+        ;
     }
 }

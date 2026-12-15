@@ -1,6 +1,7 @@
 <?php
 namespace Apie\HtmlBuilders\Factories;
 
+use Apie\Cms\MenuStructure\MainMenuBuilder;
 use Apie\Core\Actions\ActionResponse;
 use Apie\Core\Attributes\Context;
 use Apie\Core\BoundedContext\BoundedContextHashmap;
@@ -13,6 +14,7 @@ use Apie\Core\Entities\EntityInterface;
 use Apie\Core\Enums\RequestMethod;
 use Apie\Core\Lists\StringSet;
 use Apie\Core\Session\CsrfTokenProvider;
+use Apie\Core\Translator\ValueObjects\BrowserTitle;
 use Apie\Core\Utils\EntityUtils;
 use Apie\Core\ValueObjects\Utils;
 use Apie\HtmlBuilders\Columns\ColumnSelector;
@@ -22,6 +24,8 @@ use Apie\HtmlBuilders\Components\Forms\Form;
 use Apie\HtmlBuilders\Components\Forms\PolymorphicForm;
 use Apie\HtmlBuilders\Components\Forms\RemoveConfirm;
 use Apie\HtmlBuilders\Components\Layout;
+use Apie\HtmlBuilders\Components\Layout\BlankPage;
+use Apie\HtmlBuilders\Components\Layout\MenuItem;
 use Apie\HtmlBuilders\Components\Resource\Detail;
 use Apie\HtmlBuilders\Components\Resource\FilterColumns;
 use Apie\HtmlBuilders\Components\Resource\Overview;
@@ -47,6 +51,7 @@ class ComponentFactory
         private readonly FormComponentFactory $formComponentFactory,
         private readonly FieldDisplayComponentFactory $fieldDisplayComponentFactory,
         private readonly ResourceActionFactory $resourceActionFactory,
+        private readonly ?MainMenuBuilder $mainMenuFactory = null,
         ?ColumnSelector $columnSelector = null
     ) {
         $this->columnSelector = $columnSelector ?? new ColumnSelector();
@@ -58,7 +63,7 @@ class ComponentFactory
     }
 
     /**
-     * @param ReflectionClass<EntityInterface> $className
+     * @param ReflectionClass<covariant EntityInterface> $className
      */
     public function createResource(
         ActionResponse $actionResponse,
@@ -83,7 +88,7 @@ class ComponentFactory
             $id
         );
         return $this->createWrapLayout(
-            $className->getShortName() . ' details of ' . $id,
+            BrowserTitle::createResourceDetail($boundedContextId, $className, (string) $id),
             $boundedContextId,
             $actionResponse->apieContext,
             new Detail(
@@ -95,7 +100,7 @@ class ComponentFactory
     }
 
     /**
-     * @param ReflectionClass<EntityInterface> $className
+     * @param ReflectionClass<covariant EntityInterface> $className
      */
     public function createResourceOverview(
         ActionResponse $actionResponse,
@@ -122,7 +127,7 @@ class ComponentFactory
             $filterColumns
         );
         return $this->createWrapLayout(
-            $className->getShortName() . ' overview',
+            BrowserTitle::createResourceOverview($boundedContextId, $className),
             $boundedContextId,
             $actionResponse->apieContext,
             new Overview($listData, $columns, $actionList, $pagination)
@@ -130,7 +135,7 @@ class ComponentFactory
     }
 
     /**
-     * @param ReflectionClass<EntityInterface> $className
+     * @param ReflectionClass<covariant EntityInterface> $className
      */
     public function createFilterColumns(ReflectionClass $className, ApieContext $apieContext): ComponentInterface
     {
@@ -152,7 +157,7 @@ class ComponentFactory
     }
 
     public function createWrapLayout(
-        string $pageTitle,
+        BrowserTitle $pageTitle,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         ComponentInterface $contents,
@@ -162,15 +167,37 @@ class ComponentFactory
             return $contents;
         }
         $configuration = $this->applicationConfiguration->createConfiguration($context, $this->boundedContextHashmap, $boundedContextId);
+        $menu = $this->mainMenuFactory?->buildMenu(
+            $context,
+            $boundedContextId,
+        );
+
         return new Layout(
             $pageTitle,
             $configuration,
+            $contents,
+            $menu ? new MenuItem($menu, [], 0, 0, $configuration->getContextUrl('/')) : new RawContents('No menu?'),
+        );
+    }
+
+    /**
+     * Wraps contents in a page without menu and top bar.
+     */
+    public function createBlankPage(
+        BrowserTitle $pageTitle,
+        ?BoundedContextId $boundedContextId,
+        ApieContext $context,
+        ComponentInterface $contents
+    ): ComponentInterface {
+        return new BlankPage(
+            $pageTitle,
+            $this->applicationConfiguration->createConfiguration($context, $this->boundedContextHashmap, $boundedContextId),
             $contents
         );
     }
 
     public function createFormForMethod(
-        string $pageTitle,
+        BrowserTitle $pageTitle,
         ReflectionMethod $method,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
@@ -207,15 +234,15 @@ class ComponentFactory
     }
 
     /**
-     * @param ReflectionClass<EntityInterface> $class
+     * @param ReflectionClass<covariant EntityInterface> $class
      */
     public function createFormForResourceRemoval(
-        string $pageTitle,
         ReflectionClass $class,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
+        $pageTitle = BrowserTitle::createResourceRemove($boundedContextId, $class);
         $filledIn = $context->hasContext(ContextConstants::RAW_CONTENTS)
             ? $context->getContext(ContextConstants::RAW_CONTENTS)
             : null;
@@ -242,15 +269,15 @@ class ComponentFactory
     }
 
     /**
-     * @param ReflectionClass<EntityInterface> $class
+     * @param ReflectionClass<covariant EntityInterface> $class
      */
     public function createFormForResourceCreation(
-        string $pageTitle,
         ReflectionClass $class,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
+        $pageTitle = BrowserTitle::createResourceCreate($boundedContextId, $class);
         $filledIn = $context->hasContext(ContextConstants::RAW_CONTENTS)
             ? $context->getContext(ContextConstants::RAW_CONTENTS)
             : null;
@@ -281,7 +308,8 @@ class ComponentFactory
                     $formBuildContext->isMultipart(),
                     new Csrf($csrfToken),
                     new ComponentHashmap($subForms)
-                )
+                ),
+                $layoutEnum
             );
         }
         $form = $this->formComponentFactory->createFromClass($class, $formBuildContext);
@@ -303,15 +331,15 @@ class ComponentFactory
     }
 
     /**
-     * @param ReflectionClass<EntityInterface> $class
+     * @param ReflectionClass<covariant EntityInterface> $class
      */
     public function createFormForResourceModification(
-        string $pageTitle,
         ReflectionClass $class,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
+        $pageTitle = BrowserTitle::createResourceModify($boundedContextId, $class);
         $filledIn = $context->hasContext(ContextConstants::RAW_CONTENTS)
             ? $context->getContext(ContextConstants::RAW_CONTENTS)
             : null;
@@ -342,7 +370,8 @@ class ComponentFactory
                     $formBuildContext->isMultipart(),
                     new Csrf($csrfToken),
                     new ComponentHashmap($subForms)
-                )
+                ),
+                $layoutEnum
             );
         }
         $form = $this->formComponentFactory->createFromClass($class, $formBuildContext);

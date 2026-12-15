@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+ion-input {
+  padding: 8px;
+  margin: 8px;
+}
+
+form {
+  width: 100%;
+}

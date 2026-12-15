@@ -1,0 +1,1 @@
+import{A as o,d as e}from"./apie-font-preview2.js";const p=o,r=e;export{p as ApieFontPreview,r as defineCustomElement}

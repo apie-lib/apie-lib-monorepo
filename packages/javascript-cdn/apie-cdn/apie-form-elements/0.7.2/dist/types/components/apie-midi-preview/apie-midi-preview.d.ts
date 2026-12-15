@@ -1,0 +1,31 @@
+export declare class ApieMidiPreview {
+    private notes;
+    private context;
+    private output;
+    private timer;
+    private startedAt;
+    private offset;
+    private nextNote;
+    file: File | null;
+    playText: string;
+    pauseText: string;
+    errorText: string;
+    private duration;
+    private position;
+    private playing;
+    private failed;
+    onFileChange(newFile: File | null): Promise<void>;
+    componentWillLoad(): Promise<void>;
+    disconnectedCallback(): void;
+    private currentPosition;
+    private play;
+    private startAt;
+    private tick;
+    private schedule;
+    private silence;
+    private pause;
+    private stop;
+    private seek;
+    private format;
+    render(): any;
+}

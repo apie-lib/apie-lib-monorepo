@@ -3,9 +3,11 @@ namespace Apie\Common\Wrappers;
 
 use Apie\Common\Interfaces\BoundedContextSelection;
 use Apie\Core\BoundedContext\BoundedContextId;
+use Apie\Core\Datalayers\ApieDatalayerWithEtag;
 use Apie\Core\Datalayers\ApieDatalayerWithFilters;
 use Apie\Core\Datalayers\ApieDatalayerWithSupport;
 use Apie\Core\Datalayers\Concerns\FiltersOnAllFields;
+use Apie\Core\Datalayers\DataLayerMetadata;
 use Apie\Core\Datalayers\InMemory\InMemoryDatalayer;
 use Apie\Core\Datalayers\Lists\EntityListInterface;
 use Apie\Core\Datalayers\Search\LazyLoadedListFilterer;
@@ -13,7 +15,7 @@ use Apie\Core\Entities\EntityInterface;
 use Apie\Core\Identifiers\IdentifierInterface;
 use ReflectionClass;
 
-final class RequestAwareInMemoryDatalayer implements ApieDatalayerWithFilters, ApieDatalayerWithSupport
+final class RequestAwareInMemoryDatalayer implements ApieDatalayerWithFilters, ApieDatalayerWithSupport, ApieDatalayerWithEtag
 {
     use FiltersOnAllFields;
 
@@ -40,6 +42,15 @@ final class RequestAwareInMemoryDatalayer implements ApieDatalayerWithFilters, A
         return $boundedContext ? $boundedContext->getId()->toNative() === $boundedContextId->toNative() : false;
     }
 
+    public function getEtag(ReflectionClass $class, BoundedContextId $boundedContextId): ?string
+    {
+        $repository = $this->getRepository($class, $boundedContextId);
+        if ($repository instanceof ApieDatalayerWithEtag) {
+            return $repository->getEtag($class, $boundedContextId);
+        }
+        return null;
+    }
+
     public function all(ReflectionClass $class, ?BoundedContextId $boundedContextId = null): EntityListInterface
     {
         return $this->getRepository($class, $boundedContextId)
@@ -50,6 +61,18 @@ final class RequestAwareInMemoryDatalayer implements ApieDatalayerWithFilters, A
     {
         return $this->getRepository($identifier::getReferenceFor(), $boundedContextId)
             ->find($identifier, $boundedContextId);
+    }
+
+    /**
+     * @template T of EntityInterface
+     * @param IdentifierInterface<T> $identifier
+     */
+    public function getMetadata(
+        IdentifierInterface $identifier,
+        ?BoundedContextId $boundedContextId = null
+    ): DataLayerMetadata {
+        return $this->getRepository($identifier::getReferenceFor(), $boundedContextId)
+            ->getMetadata($identifier, $boundedContextId);
     }
 
     /**
@@ -75,7 +98,7 @@ final class RequestAwareInMemoryDatalayer implements ApieDatalayerWithFilters, A
     }
 
     /**
-     * @param ReflectionClass<object> $class
+     * @param ReflectionClass<covariant object> $class
      */
     private function getRepository(ReflectionClass $class, ?BoundedContextId $boundedContextId = null): InMemoryDatalayer
     {

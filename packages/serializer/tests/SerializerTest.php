@@ -7,7 +7,6 @@ use Apie\Core\Datalayers\ApieDatalayer;
 use Apie\Core\Datalayers\Lists\PaginatedResult;
 use Apie\Core\Datalayers\Search\QuerySearch;
 use Apie\Core\Datalayers\ValueObjects\LazyLoadedListIdentifier;
-use Apie\Core\Exceptions\InvalidTypeException;
 use Apie\Core\Lists\ItemHashmap;
 use Apie\Core\Lists\ItemList;
 use Apie\Core\Permissions\PermissionInterface;
@@ -26,7 +25,6 @@ use Apie\Fixtures\Enums\Gender;
 use Apie\Fixtures\Enums\IntEnum;
 use Apie\Fixtures\Enums\NoValueEnum;
 use Apie\Fixtures\Enums\RestrictedEnum;
-use Apie\Fixtures\FuturePhpVersion;
 use Apie\Fixtures\Identifiers\CollectionItemOwnedIdentifier;
 use Apie\Fixtures\Identifiers\OrderIdentifier;
 use Apie\Fixtures\Identifiers\UserWithAddressIdentifier;
@@ -58,7 +56,7 @@ class SerializerTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\DataProvider('denormalizeProvider')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function it_can_denormalize_objects(object $expected, mixed $input, string $desiredType, ApieContext $apieContext)
+    public function it_can_denormalize_objects(mixed $expected, mixed $input, string $desiredType, ApieContext $apieContext)
     {
         $serializer = $this->givenASerializer();
         $this->assertEquals($expected, $serializer->denormalizeNewObject($input, $desiredType, $apieContext));
@@ -115,12 +113,12 @@ class SerializerTest extends TestCase
                 'zipcode' => '131313',
                 'city' => 'Springfield',
             ]),
-            new UserWithAddressIdentifier('123e4567-e89b-12d3-a456-426614174000')
+            new UserWithAddressIdentifier('123e4567-e89b-42d3-a456-426614174000')
         );
         yield 'entity' => [
             $entity,
             [
-                'id' => '123e4567-e89b-12d3-a456-426614174000',
+                'id' => '123e4567-e89b-42d3-a456-426614174000',
                 'address' => [
                     'street' => 'Evergreen Terrace',
                     'streetNumber' => 742,
@@ -216,35 +214,46 @@ class SerializerTest extends TestCase
             new ApieContext()
         ];
 
-        if (PHP_VERSION_ID >= 80400) {
-            FuturePhpVersion::loadPhp84Classes();
-            yield 'PHP 8.4 object with async visibility' => [
-                new AsyncVisibility('test', 'option'),
-                [
-                    'name' => 'test',
-                    'option' => 'option',
-                ],
-                AsyncVisibility::class,
-                new ApieContext(),
-            ];
-            yield 'PHP 8.4 object with property hooks' => [
-                new PropertyHooks('test'),
-                [
-                    'name' => 'test',
-                ],
-                PropertyHooks::class,
-                new ApieContext(),
-            ];
-            yield 'PHP 8.4 object with property hooks virtual property' => [
-                new PropertyHooks('Override'),
-                [
-                    'name' => 'test',
-                    'virtualSetter' => 'override',
-                ],
-                PropertyHooks::class,
-                new ApieContext(),
-            ];
-        }
+        yield 'Union type' => [
+            42,
+            42,
+            'int|string',
+            new ApieContext()
+        ];
+
+        yield 'Union type (reversed order)' => [
+            42,
+            42,
+            'string|int',
+            new ApieContext()
+        ];
+
+        yield 'PHP 8.4 object with async visibility' => [
+            new AsyncVisibility('test', 'option'),
+            [
+                'name' => 'test',
+                'option' => 'option',
+            ],
+            AsyncVisibility::class,
+            new ApieContext(),
+        ];
+        yield 'PHP 8.4 object with property hooks' => [
+            new PropertyHooks('test'),
+            [
+                'name' => 'test',
+            ],
+            PropertyHooks::class,
+            new ApieContext(),
+        ];
+        yield 'PHP 8.4 object with property hooks virtual property' => [
+            new PropertyHooks('Override'),
+            [
+                'name' => 'test',
+                'virtualSetter' => 'override',
+            ],
+            PropertyHooks::class,
+            new ApieContext(),
+        ];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('normalizeProvider')]
@@ -366,29 +375,26 @@ class SerializerTest extends TestCase
             new ApieContext()
         ];
 
-        if (PHP_VERSION_ID >= 80400) {
-            FuturePhpVersion::loadPhp84Classes();
-            yield 'PHP 8.4 object with async visibility' => [
-                new ItemHashmap([
-                    'name' => 'test',
-                    'option' => 'option',
-                ]),
-                new AsyncVisibility('test', 'option'),
-                new ApieContext(),
-            ];
-            yield 'PHP 8.4 object with property hooks' => [
-                new ItemHashmap(['name' => 'test', 'virtual' => 'This is an example']),
-                new PropertyHooks('test'),
-                new ApieContext(),
-            ];
-        }
+        yield 'PHP 8.4 object with async visibility' => [
+            new ItemHashmap([
+                'name' => 'test',
+                'option' => 'option',
+            ]),
+            new AsyncVisibility('test', 'option'),
+            new ApieContext(),
+        ];
+        yield 'PHP 8.4 object with property hooks' => [
+            new ItemHashmap(['name' => 'test', 'virtual' => 'This is an example']),
+            new PropertyHooks('test'),
+            new ApieContext(),
+        ];
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function empty_enums_always_fail()
     {
         $serializer = $this->givenASerializer();
-        $this->expectException(InvalidTypeException::class);
+        $this->expectException(\LogicException::class);
         $serializer->denormalizeNewObject(null, EmptyEnum::class, new ApieContext());
     }
 

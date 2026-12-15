@@ -1,0 +1,1 @@
+import{A as o,d as s}from"./apie-form-select2.js";const e=o,r=s;export{e as ApieFormSelect,r as defineCustomElement}

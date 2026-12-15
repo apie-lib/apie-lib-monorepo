@@ -1,1 +1,7 @@
 # main css
+tr.clickable {
+  cursor: pointer;
+}
+tr.clickable:hover {
+  background-color: #eee;
+}

@@ -1,0 +1,1 @@
+import{A as o,d as p}from"./p-CopuLmud.js";const s=o,m=p;export{s as ApieSingleInput,m as defineCustomElement}

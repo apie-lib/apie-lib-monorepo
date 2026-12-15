@@ -1,0 +1,72 @@
+services:
+  Apie\OauthServer\Config\OauthClientRegistry:
+    arguments:
+      - '%apie.oauth_server.clients%'
+      - '%apie.oauth_server.swagger_client%'
+      - '%apie.rest_api.base_url%'
+
+  Apie\OauthServer\Tokens\TokenService:
+    arguments:
+      - '%apie.oauth_server.access_token_lifetime%'
+      - '%apie.oauth_server.authorization_code_lifetime%'
+      - '@?Psr\Cache\CacheItemPoolInterface'
+
+  Apie\OauthServer\Login\LoginMethodProvider:
+    arguments:
+      - '@Apie\Core\BoundedContext\BoundedContextHashmap'
+      - '@Apie\Common\ActionDefinitionProvider'
+      - '@Apie\Serializer\Serializer'
+
+  Apie\OauthServer\Views\HtmlBuildersFormRenderer:
+    arguments:
+      - '@?Apie\HtmlBuilders\Factories\FormComponentFactory'
+      - '@?Apie\HtmlBuilders\Interfaces\ComponentRendererInterface'
+      - '@?Apie\HtmlBuilders\Factories\ComponentFactory'
+
+  Apie\OauthServer\Views\LoginPageRenderer:
+    arguments:
+      - '@Apie\OauthServer\Views\HtmlBuildersFormRenderer'
+
+  Apie\OauthServer\Controllers\TokenController:
+    arguments:
+      - '@Apie\Core\ContextBuilders\ContextBuilderFactory'
+      - '@Apie\OauthServer\Config\OauthClientRegistry'
+      - '@Apie\Common\LoginService'
+      - '@Apie\OauthServer\Login\LoginMethodProvider'
+      - '@Apie\OauthServer\Tokens\TokenService'
+    tags: ['controller.service_arguments']
+
+  Apie\OauthServer\Controllers\AuthorizeController:
+    arguments:
+      - '@Apie\Core\ContextBuilders\ContextBuilderFactory'
+      - '@Apie\OauthServer\Config\OauthClientRegistry'
+      - '@Apie\OauthServer\Login\LoginMethodProvider'
+      - '@Apie\OauthServer\Tokens\TokenService'
+      - '@Apie\OauthServer\Views\LoginPageRenderer'
+      - '%apie.oauth_server.base_url%/authorize'
+    tags: ['controller.service_arguments']
+
+  Apie\OauthServer\Controllers\MetadataController:
+    arguments:
+      - '%apie.oauth_server.base_url%'
+    tags: ['controller.service_arguments']
+
+  Apie\OauthServer\RouteDefinitions\OauthServerRouteDefinitionProvider:
+    arguments:
+      - '@Apie\Core\BoundedContext\BoundedContextHashmap'
+      - '%apie.oauth_server.base_url%'
+    tags:
+      - name: apie.common.route_definition
+
+  Apie\OauthServer\ContextBuilders\OauthBearerContextBuilder:
+    arguments:
+      - '@Apie\OauthServer\Tokens\TokenService'
+      - '@Psr\Log\LoggerInterface'
+    tags: ['apie.core.context_builder']
+
+  Apie\OauthServer\OpenApi\AddOauthToOpenApiSubscriber:
+    arguments:
+      - '%apie.oauth_server.base_url%'
+      - '%apie.oauth_server.add_to_openapi%'
+      - '@Apie\OauthServer\Login\LoginMethodProvider'
+    tags: ['kernel.event_subscriber']

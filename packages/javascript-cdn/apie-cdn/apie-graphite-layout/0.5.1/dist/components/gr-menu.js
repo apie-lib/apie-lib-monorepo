@@ -1,0 +1,1 @@
+import{M as o,d as s}from"./p-VnI3fYi6.js";const p=o,r=s;export{p as GrMenu,r as defineCustomElement}
