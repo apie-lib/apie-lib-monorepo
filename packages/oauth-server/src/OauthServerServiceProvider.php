@@ -30,7 +30,17 @@ class OauthServerServiceProvider extends ServiceProvider
                 return new \Apie\OauthServer\Tokens\TokenService(
                     $this->parseArgument('%apie.oauth_server.access_token_lifetime%', \Apie\OauthServer\Tokens\TokenService::class, 0),
                     $this->parseArgument('%apie.oauth_server.authorization_code_lifetime%', \Apie\OauthServer\Tokens\TokenService::class, 1),
-                    $app->bound(\Psr\Cache\CacheItemPoolInterface::class) ? $app->make(\Psr\Cache\CacheItemPoolInterface::class) : null
+                    $app->bound(\Psr\Cache\CacheItemPoolInterface::class) ? $app->make(\Psr\Cache\CacheItemPoolInterface::class) : null,
+                    $this->parseArgument('%apie.oauth_server.refresh_token_lifetime%', \Apie\OauthServer\Tokens\TokenService::class, 3),
+                    $app->make(\Apie\OauthServer\Tokens\SigningKey::class)
+                );
+            }
+        );
+        $this->registerSingleton(
+            \Apie\OauthServer\Tokens\SigningKey::class,
+            function ($app) {
+                return new \Apie\OauthServer\Tokens\SigningKey(
+                    $this->parseArgument('%apie.oauth_server.private_key%', \Apie\OauthServer\Tokens\SigningKey::class, 0)
                 );
             }
         );
@@ -107,7 +117,9 @@ class OauthServerServiceProvider extends ServiceProvider
             \Apie\OauthServer\Controllers\MetadataController::class,
             function ($app) {
                 return new \Apie\OauthServer\Controllers\MetadataController(
-                    $this->parseArgument('%apie.oauth_server.base_url%', \Apie\OauthServer\Controllers\MetadataController::class, 0)
+                    $this->parseArgument('%apie.oauth_server.base_url%', \Apie\OauthServer\Controllers\MetadataController::class, 0),
+                    $app->make(\Apie\OauthServer\Tokens\TokenService::class),
+                    $app->make(\Apie\OauthServer\Login\LoginMethodProvider::class)
                 );
             }
         );
@@ -119,6 +131,39 @@ class OauthServerServiceProvider extends ServiceProvider
             )
         );
         $this->app->tag([\Apie\OauthServer\Controllers\MetadataController::class], 'controller.service_arguments');
+        $this->registerSingleton(
+            \Apie\OauthServer\Controllers\JwksController::class,
+            function ($app) {
+                return new \Apie\OauthServer\Controllers\JwksController(
+                    $app->make(\Apie\OauthServer\Tokens\TokenService::class)
+                );
+            }
+        );
+        \Apie\ServiceProviderGenerator\TagMap::register(
+            $this->app,
+            \Apie\OauthServer\Controllers\JwksController::class,
+            array(
+              0 => 'controller.service_arguments',
+            )
+        );
+        $this->app->tag([\Apie\OauthServer\Controllers\JwksController::class], 'controller.service_arguments');
+        $this->registerSingleton(
+            \Apie\OauthServer\Controllers\UserInfoController::class,
+            function ($app) {
+                return new \Apie\OauthServer\Controllers\UserInfoController(
+                    $app->make(\Apie\Core\ContextBuilders\ContextBuilderFactory::class),
+                    $app->make(\Apie\OauthServer\Tokens\TokenService::class)
+                );
+            }
+        );
+        \Apie\ServiceProviderGenerator\TagMap::register(
+            $this->app,
+            \Apie\OauthServer\Controllers\UserInfoController::class,
+            array(
+              0 => 'controller.service_arguments',
+            )
+        );
+        $this->app->tag([\Apie\OauthServer\Controllers\UserInfoController::class], 'controller.service_arguments');
         $this->registerSingleton(
             \Apie\OauthServer\RouteDefinitions\OauthServerRouteDefinitionProvider::class,
             function ($app) {

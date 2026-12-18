@@ -4,6 +4,7 @@ namespace Apie\Tests\OauthServer\Controllers;
 use Apie\Common\ActionDefinitionProvider;
 use Apie\Common\ContextBuilderFactory;
 use Apie\Common\LoginService;
+use Apie\Common\ValueObjects\DecryptedAuthenticatedUser;
 use Apie\Common\Wrappers\TextEncrypter;
 use Apie\Core\ApieLib;
 use Apie\Core\BoundedContext\BoundedContextHashmap;
@@ -19,11 +20,15 @@ use Apie\Fixtures\TestHelpers\TestWithInMemoryDatalayer;
 use Apie\OauthServer\Config\OauthClientRegistry;
 use Apie\OauthServer\ContextBuilders\OauthBearerContextBuilder;
 use Apie\OauthServer\Controllers\AuthorizeController;
+use Apie\OauthServer\Controllers\JwksController;
 use Apie\OauthServer\Controllers\MetadataController;
 use Apie\OauthServer\Controllers\TokenController;
+use Apie\OauthServer\Controllers\UserInfoController;
 use Apie\OauthServer\Login\LoginMethodProvider;
 use Apie\OauthServer\Pkce\PkceVerifier;
 use Apie\OauthServer\RouteDefinitions\OauthServerRouteDefinitionProvider;
+use Apie\OauthServer\Tokens\IssuedGrant;
+use Apie\OauthServer\Tokens\SigningKey;
 use Apie\OauthServer\Tokens\TokenService;
 use Apie\OauthServer\Views\LoginPageRenderer;
 use Apie\Serializer\DecoderHashmap;
@@ -53,6 +58,7 @@ class OauthFlowTest extends TestCase
     private LoginMethodProvider $loginMethodProvider;
     private ApieContext $baseContext;
     private ClockInterface $originalClock;
+    private \Apie\Core\ContextBuilders\ContextBuilderFactory $contextFactory;
 
     protected function setUp(): void
     {
@@ -66,13 +72,15 @@ class OauthFlowTest extends TestCase
             'my-app' => ['redirect_uris' => [self::REDIRECT], 'name' => 'My app'],
         ]);
         $encrypter = new TextEncrypter('test-key');
+        $datalayer = $this->createStub(ApieDatalayer::class);
+        $datalayer->method('find')->willReturnCallback(fn () => FakeLogin::verifyAuthentication('user', 'pass'));
         $this->tokenService = new TokenService(cache: new ArrayAdapter());
         $this->loginMethodProvider = new LoginMethodProvider($this->hashmap, $actions, $serializer);
         $contextFactory = ContextBuilderFactory::create(
             $this->hashmap,
             DecoderHashmap::create(),
-            new class($encrypter) implements ContextBuilderInterface {
-                public function __construct(private readonly TextEncrypter $encrypter)
+            new class($encrypter, $datalayer) implements ContextBuilderInterface {
+                public function __construct(private readonly TextEncrypter $encrypter, private readonly ApieDatalayer $datalayer)
                 {
                 }
                 public function process(ApieContext $context): ApieContext
@@ -87,10 +95,13 @@ class OauthFlowTest extends TestCase
                     }
                     // 'ftp' is required by the login method of the fixtures, so a bit hacky here
                     return $context->withContext(TextEncrypter::class, $this->encrypter)
+                        ->withContext(ApieDatalayer::class, $this->datalayer)
                         ->withContext('ftp', true);
                 }
-            }
+            },
+            new OauthBearerContextBuilder($this->tokenService, new NullLogger())
         );
+        $this->contextFactory = $contextFactory;
         $this->baseContext = $contextFactory->createGeneralContext([]);
         $this->authorize = new AuthorizeController(
             $contextFactory,
@@ -340,9 +351,9 @@ class OauthFlowTest extends TestCase
         $routes = (new OauthServerRouteDefinitionProvider($this->hashmap, '/oauth'))->getGlobalRoutes();
         $this->assertSame(
             [
-                'oauth_token', 'oauth_authorize', 'oauth_authorize_login',
-                'oauth_token_default', 'oauth_authorize_default', 'oauth_authorize_login_default',
-                'oauth_metadata',
+                'oauth_token', 'oauth_userinfo', 'oauth_userinfo_post', 'oauth_authorize', 'oauth_authorize_login',
+                'oauth_token_default', 'oauth_userinfo_default', 'oauth_userinfo_post_default', 'oauth_authorize_default', 'oauth_authorize_login_default',
+                'oauth_metadata', 'oauth_openid_configuration', 'oauth_jwks',
             ],
             array_keys($routes->toArray())
         );
@@ -353,6 +364,215 @@ class OauthFlowTest extends TestCase
         $metadata = json_decode((string) $response->getBody(), true);
         $this->assertSame('https://localhost/oauth/token', $metadata['token_endpoint']);
         $this->assertSame(['S256'], $metadata['code_challenge_methods_supported']);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function passwordGrant(array $extra = []): array
+    {
+        $response = ($this->token)($this->tokenRequest($extra + ['grant_type' => 'password', 'username' => 'user', 'password' => 'pass']));
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        return json_decode((string) $response->getBody(), true);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function decodeJwt(string $jwt): array
+    {
+        return json_decode((string) base64_decode(strtr(explode('.', $jwt)[1], '-_', '+/')), true);
+    }
+
+    #[Test]
+    public function the_default_scope_is_the_bounded_context_of_the_user_and_there_is_a_refresh_token(): void
+    {
+        $body = $this->passwordGrant();
+        $this->assertSame('context:default', $body['scope']);
+        $this->assertArrayHasKey('refresh_token', $body);
+        $this->assertArrayNotHasKey('id_token', $body);
+        $this->assertSame('context:default', $this->decodeJwt($body['access_token'])['scope']);
+    }
+
+    #[Test]
+    public function a_refresh_token_can_be_used_once_and_gives_new_tokens(): void
+    {
+        $body = $this->passwordGrant(['client_id' => 'my-app', 'scope' => 'openid']);
+        $refresh = fn (string $token, array $extra = []) => ($this->token)($this->tokenRequest(
+            $extra + ['grant_type' => 'refresh_token', 'refresh_token' => $token, 'client_id' => 'my-app']
+        ));
+
+        $response = $refresh($body['refresh_token']);
+        $refreshed = json_decode((string) $response->getBody(), true);
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertSame('openid context:default', $refreshed['scope']);
+        $this->assertArrayHasKey('id_token', $refreshed);
+        $this->assertNotSame($body['refresh_token'], $refreshed['refresh_token']);
+        $this->assertBearerTokenAuthenticates($refreshed['access_token']);
+
+        $this->assertSame(400, $refresh($body['refresh_token'])->getStatusCode(), 'rotated refresh tokens can not be reused');
+
+        $narrowed = json_decode((string) $refresh($refreshed['refresh_token'], ['scope' => 'context:default'])->getBody(), true);
+        $this->assertSame('context:default', $narrowed['scope']);
+        $this->assertArrayNotHasKey('id_token', $narrowed);
+
+        $widened = $refresh($narrowed['refresh_token'], ['scope' => 'openid']);
+        $this->assertSame('invalid_scope', json_decode((string) $widened->getBody(), true)['error']);
+    }
+
+    #[Test]
+    public function a_refresh_token_is_bound_to_its_client(): void
+    {
+        $body = $this->passwordGrant(['client_id' => 'my-app']);
+        $response = ($this->token)($this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $body['refresh_token']]));
+        $this->assertSame('invalid_grant', json_decode((string) $response->getBody(), true)['error']);
+
+        $response = ($this->token)($this->tokenRequest(['grant_type' => 'refresh_token']));
+        $this->assertSame('invalid_request', json_decode((string) $response->getBody(), true)['error']);
+    }
+
+    #[Test]
+    public function refresh_tokens_can_be_disabled(): void
+    {
+        $service = new TokenService(refreshTokenLifetime: 0);
+        $grant = new IssuedGrant(
+            DecryptedAuthenticatedUser::createFromEntity(FakeLogin::verifyAuthentication('user', 'pass'), new BoundedContextId('default'), 0),
+            'my-app',
+            ['context:default'],
+            time()
+        );
+        $this->assertArrayNotHasKey('refresh_token', $service->issueTokens($grant, 'https://localhost', $this->baseContext));
+    }
+
+    #[Test]
+    public function scopes_are_validated_and_limited_to_the_bounded_context_of_the_user(): void
+    {
+        foreach (['unknown', 'context:other', 'context:unknown'] as $scope) {
+            $response = ($this->token)($this->tokenRequest([
+                'grant_type' => 'password', 'username' => 'user', 'password' => 'pass', 'scope' => $scope,
+            ]));
+            $this->assertSame(400, $response->getStatusCode());
+            $this->assertSame('invalid_scope', json_decode((string) $response->getBody(), true)['error'], $scope);
+        }
+        $this->assertSame('openid context:default', $this->passwordGrant(['scope' => 'openid context:default'])['scope']);
+    }
+
+    #[Test]
+    public function a_token_only_works_in_the_bounded_contexts_of_its_scopes(): void
+    {
+        $body = $this->passwordGrant();
+        foreach (['default' => true, 'other' => false] as $boundedContextId => $allowed) {
+            $request = new ServerRequest('GET', 'https://localhost/api', ['Authorization' => 'Bearer ' . $body['access_token']]);
+            $context = $this->baseContext->withContext(ServerRequestInterface::class, $request)
+                ->withContext(ContextConstants::BOUNDED_CONTEXT_ID, $boundedContextId)
+                ->withContext(ApieDatalayer::class, $this->createStub(ApieDatalayer::class));
+            $context = (new OauthBearerContextBuilder($this->tokenService, new NullLogger()))->process($context);
+            $this->assertSame($allowed, $context->hasContext(OauthBearerContextBuilder::SCOPES_CONTEXT_KEY), $boundedContextId);
+        }
+    }
+
+    #[Test]
+    public function openid_connect_returns_an_id_token_with_the_nonce_and_has_a_userinfo_endpoint(): void
+    {
+        $method = array_values($this->loginMethodProvider->provide($this->baseContext))[0];
+        $success = ($this->authorize)($this->formRequest(
+            'https://localhost/oauth/authorize',
+            $this->authorizeParameters() + [
+                'scope' => 'openid',
+                'nonce' => 'n-0S6_WzA2Mj',
+                'login_method' => $method->id,
+                'fields' => ['username' => 'user', 'password' => 'pass'],
+            ]
+        ));
+        parse_str(parse_url($success->getHeaderLine('Location'), PHP_URL_QUERY), $query);
+        $response = ($this->token)($this->tokenRequest([
+            'grant_type' => 'authorization_code',
+            'code' => $query['code'],
+            'redirect_uri' => self::REDIRECT,
+            'client_id' => 'my-app',
+            'code_verifier' => self::VERIFIER,
+        ]));
+        $body = json_decode((string) $response->getBody(), true);
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $claims = $this->decodeJwt($body['id_token']);
+        $this->assertSame('https://localhost', $claims['iss']);
+        $this->assertSame('my-app', $claims['aud']);
+        $this->assertSame('n-0S6_WzA2Mj', $claims['nonce']);
+        $this->assertSame(FakeLogin::verifyAuthentication('user', 'pass')->getId()->toNative(), $claims['sub']);
+        $this->assertSame(
+            SigningKey::base64Url(substr(hash('sha256', $body['access_token'], true), 0, 16)),
+            $claims['at_hash']
+        );
+
+        $userInfo = new UserInfoController($this->contextFactory, $this->tokenService);
+        $response = $userInfo(new ServerRequest('GET', 'https://localhost/oauth/userinfo', ['Authorization' => 'Bearer ' . $body['access_token']]));
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertSame(
+            ['sub' => $claims['sub'], 'apie_bounded_context' => 'default'],
+            json_decode((string) $response->getBody(), true)
+        );
+
+        $withoutOpenId = $this->passwordGrant();
+        $response = $userInfo(new ServerRequest('GET', 'https://localhost/oauth/userinfo', ['Authorization' => 'Bearer ' . $withoutOpenId['access_token']]));
+        $this->assertSame(403, $response->getStatusCode());
+        $response = $userInfo(new ServerRequest('GET', 'https://localhost/oauth/userinfo', ['Authorization' => 'Bearer garbage']));
+        $this->assertSame(401, $response->getStatusCode());
+        $response = $userInfo(new ServerRequest('GET', 'https://localhost/oauth/userinfo'));
+        $this->assertSame(401, $response->getStatusCode());
+    }
+
+    #[Test]
+    public function an_authorize_request_with_an_unknown_scope_redirects_with_an_error(): void
+    {
+        $response = ($this->authorize)(
+            (new ServerRequest('GET', 'https://localhost/oauth/authorize'))
+                ->withQueryParams($this->authorizeParameters() + ['scope' => 'openid context:nope'])
+        );
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertStringContainsString('error=invalid_scope', $response->getHeaderLine('Location'));
+    }
+
+    #[Test]
+    public function id_tokens_are_signed_with_rs256_and_published_on_the_jwks_endpoint_when_a_private_key_is_configured(): void
+    {
+        $pem = '';
+        openssl_pkey_export(openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]), $pem);
+        $service = new TokenService(signingKey: new SigningKey($pem));
+        $grant = new IssuedGrant(
+            DecryptedAuthenticatedUser::createFromEntity(FakeLogin::verifyAuthentication('user', 'pass'), new BoundedContextId('default'), 0),
+            'my-app',
+            ['openid', 'context:default'],
+            time()
+        );
+        $idToken = $service->issueTokens($grant, 'https://localhost', $this->baseContext)['id_token'];
+        [$header, $payload, $signature] = explode('.', $idToken);
+        $this->assertSame('RS256', json_decode((string) base64_decode(strtr($header, '-_', '+/')), true)['alg']);
+
+        $response = (new JwksController($service))(new ServerRequest('GET', 'https://localhost/oauth/jwks'));
+        $jwk = json_decode((string) $response->getBody(), true)['keys'][0];
+        $this->assertSame(json_decode((string) base64_decode(strtr($header, '-_', '+/')), true)['kid'], $jwk['kid']);
+        $details = openssl_pkey_get_details(openssl_pkey_get_private($pem));
+        $this->assertSame($details['rsa']['e'], base64_decode(strtr($jwk['e'], '-_', '+/')));
+        $this->assertSame($details['rsa']['n'], base64_decode(strtr($jwk['n'], '-_', '+/')));
+        $this->assertSame(
+            1,
+            openssl_verify($header . '.' . $payload, base64_decode(strtr($signature, '-_', '+/')), openssl_pkey_get_public($details['key']), OPENSSL_ALGO_SHA256)
+        );
+        $this->assertSame(['keys' => []], json_decode((string) (new JwksController($this->tokenService))(new ServerRequest('GET', '/'))->getBody(), true));
+    }
+
+    #[Test]
+    public function the_metadata_describes_the_openid_connect_endpoints(): void
+    {
+        $metadata = json_decode((string) (new MetadataController('/oauth', $this->tokenService, $this->loginMethodProvider))(
+            new ServerRequest('GET', 'https://localhost/.well-known/openid-configuration')
+        )->getBody(), true);
+        $this->assertContains('refresh_token', $metadata['grant_types_supported']);
+        $this->assertContains('openid', $metadata['scopes_supported']);
+        $this->assertContains('context:default', $metadata['scopes_supported']);
+        $this->assertSame('https://localhost/oauth/userinfo', $metadata['userinfo_endpoint']);
+        $this->assertSame('https://localhost/oauth/jwks', $metadata['jwks_uri']);
+        $this->assertSame(['HS256'], $metadata['id_token_signing_alg_values_supported']);
     }
 
     private function assertBearerTokenAuthenticates(string $accessToken): void

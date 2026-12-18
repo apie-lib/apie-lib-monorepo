@@ -18,6 +18,7 @@ use Apie\OauthServer\Http\RequestInput;
 use Apie\OauthServer\Login\LoginMethod;
 use Apie\OauthServer\Login\LoginMethodProvider;
 use Apie\OauthServer\Pkce\PkceVerifier;
+use Apie\OauthServer\Scopes\OauthScopes;
 use Apie\OauthServer\Tokens\TokenService;
 use Apie\OauthServer\Views\CurrentUser;
 use Apie\OauthServer\Views\LoginPageRenderer;
@@ -42,6 +43,7 @@ class AuthorizeController
         'redirect_uri',
         'state',
         'scope',
+        'nonce',
         'code_challenge',
         'code_challenge_method',
     ];
@@ -86,6 +88,7 @@ class AuthorizeController
                 $request->getAttributes()
             );
         }
+        $context = $context->withContext(ContextConstants::OAUTH, true);
         $boundedContextId = $context->getContext(ContextConstants::BOUNDED_CONTEXT_ID, false);
         $boundedContextId = is_string($boundedContextId) ? new BoundedContextId($boundedContextId) : null;
         $hidden = $this->getHiddenParameters($parameters);
@@ -213,7 +216,7 @@ class AuthorizeController
         $loggedOutContext = $this->contextBuilderFactory->createFromRequest(
             $this->withoutBodyParsing($request)->withCookieParams([]),
             $request->getAttributes()
-        );
+        )->withContext(ContextConstants::OAUTH, true);
 
         return $this->showLoginPage($loggedOutContext, $hidden, $client, $boundedContextId, null, 200, 'You are logged out.')
             ->withAddedHeader('Set-Cookie', AddAuthenticationCookie::COOKIE_NAME . '=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax');
@@ -256,13 +259,20 @@ class AuthorizeController
      */
     private function redirectWithCode(EntityInterface $user, BoundedContextId $boundedContextId, OauthClient $client, array $parameters, ApieContext $context): ResponseInterface
     {
+        try {
+            $scopes = OauthScopes::grant(OauthScopes::parse(RequestInput::string($parameters, 'scope')), $boundedContextId);
+        } catch (OauthException $error) {
+            return $this->redirect($parameters['redirect_uri'], ['error' => $error->error, 'error_description' => $error->getMessage()], RequestInput::string($parameters, 'state'));
+        }
         $code = $this->tokenService->createAuthorizationCode(
             $user,
             $boundedContextId,
             $client->id,
             $parameters['redirect_uri'],
             $parameters['code_challenge'],
-            $context
+            $context,
+            $scopes,
+            RequestInput::string($parameters, 'nonce')
         );
 
         return $this->redirect($parameters['redirect_uri'], ['code' => $code], RequestInput::string($parameters, 'state'));
@@ -325,6 +335,14 @@ class AuthorizeController
         }
         if (RequestInput::string($parameters, 'code_challenge_method') !== PkceVerifier::METHOD_S256) {
             return ['invalid_request', 'The code_challenge_method must be S256'];
+        }
+        try {
+            OauthScopes::validate(
+                OauthScopes::parse(RequestInput::string($parameters, 'scope')),
+                $this->loginMethodProvider->getBoundedContextIds()
+            );
+        } catch (OauthException $error) {
+            return [$error->error, $error->getMessage()];
         }
         return null;
     }

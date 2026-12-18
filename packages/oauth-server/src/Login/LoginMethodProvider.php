@@ -7,6 +7,7 @@ use Apie\Core\BoundedContext\BoundedContext;
 use Apie\Core\BoundedContext\BoundedContextHashmap;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\Core\Context\ApieContext;
+use Apie\Core\ContextConstants;
 use Apie\Core\Entities\EntityInterface;
 use Apie\Serializer\Serializer;
 use ReflectionClass;
@@ -24,6 +25,18 @@ final class LoginMethodProvider
     }
 
     /**
+     * @return array<int, string>
+     */
+    public function getBoundedContextIds(): array
+    {
+        $result = [];
+        foreach ($this->boundedContextHashmap as $boundedContext) {
+            $result[] = $boundedContext->getId()->toNative();
+        }
+        return $result;
+    }
+
+    /**
      * @return array<string, LoginMethod>
      */
     public function provide(ApieContext $context, ?BoundedContextId $onlyBoundedContext = null): array
@@ -35,7 +48,7 @@ final class LoginMethodProvider
             }
             $actions = $this->actionDefinitionProvider->provideActionDefinitions(
                 $boundedContext,
-                $context,
+                $context->withContext(ContextConstants::OAUTH, true),
                 runtimeChecks: true
             );
             foreach ($actions as $actionDefinition) {
@@ -45,7 +58,7 @@ final class LoginMethodProvider
                 }
                 $method = $actionDefinition->getMethod();
                 $id = substr(hash('sha256', $boundedContext->getId()->toNative() . '#' . $method->getDeclaringClass()->getName()), 0, 16);
-                $result[$id] = new LoginMethod($id, $boundedContext->getId(), $method, $this->serializer, $boundedContext);
+                $result[$id] = new LoginMethod($id, $boundedContext->getId(), $actionDefinition, $this->serializer, $boundedContext);
             }
         }
         return $result;
@@ -58,7 +71,7 @@ final class LoginMethodProvider
     {
         $actions = $this->actionDefinitionProvider->provideActionDefinitions(
             $boundedContext,
-            new ApieContext(),
+            (new ApieContext())->withContext(ContextConstants::OAUTH, true),
             runtimeChecks: false
         );
         foreach ($actions as $actionDefinition) {

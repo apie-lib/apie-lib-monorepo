@@ -37,4 +37,9 @@ final class OauthException extends Exception
     {
         return new self('unsupported_grant_type', 'Grant type "' . $grantType . '" is not supported');
     }
+
+    public static function invalidScope(string $description): self
+    {
+        return new self('invalid_scope', $description);
+    }
 }

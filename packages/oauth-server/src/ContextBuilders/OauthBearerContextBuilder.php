@@ -6,6 +6,7 @@ use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextBuilders\ContextBuilderInterface;
 use Apie\Core\ContextConstants;
 use Apie\Core\Datalayers\ApieDatalayer;
+use Apie\OauthServer\Scopes\OauthScopes;
 use Apie\OauthServer\Tokens\TokenService;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
@@ -16,6 +17,9 @@ use Throwable;
  */
 class OauthBearerContextBuilder implements ContextBuilderInterface
 {
+    /** Context key with the granted scopes (array of strings). Only set for requests authenticated with an oauth access token. */
+    public const SCOPES_CONTEXT_KEY = 'oauth_scopes';
+
     public function __construct(
         private readonly TokenService $tokenService,
         private readonly LoggerInterface $logger
@@ -36,9 +40,15 @@ class OauthBearerContextBuilder implements ContextBuilderInterface
         if (!str_starts_with($header, 'Bearer ')) {
             return $context;
         }
-        $user = $this->tokenService->decodeAccessToken(trim(substr($header, 7)), $context);
-        if ($user === null) {
+        $grant = $this->tokenService->readAccessToken(trim(substr($header, 7)), $context);
+        if ($grant === null) {
             $this->logger->debug('Ignoring invalid or expired bearer token');
+            return $context;
+        }
+        $user = $grant->user;
+        $boundedContextId = $context->getContext(ContextConstants::BOUNDED_CONTEXT_ID, false);
+        if (is_string($boundedContextId) && !OauthScopes::allowsBoundedContext($grant->scopes, $boundedContextId)) {
+            $this->logger->debug('Ignoring bearer token without scope for bounded context ' . $boundedContextId);
             return $context;
         }
         try {
@@ -53,6 +63,7 @@ class OauthBearerContextBuilder implements ContextBuilderInterface
 
         return $context
             ->withContext(ContextConstants::AUTHENTICATED_USER, $authenticated)
+            ->withContext(self::SCOPES_CONTEXT_KEY, $grant->scopes)
             ->registerInstance($authenticated);
     }
 }

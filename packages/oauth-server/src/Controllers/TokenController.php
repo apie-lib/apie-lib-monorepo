@@ -2,15 +2,21 @@
 namespace Apie\OauthServer\Controllers;
 
 use Apie\Common\Exceptions\CanNotLoginException;
+use Apie\Common\Interfaces\CheckLoginStatusInterface;
 use Apie\Common\LoginService;
+use Apie\Common\ValueObjects\DecryptedAuthenticatedUser;
+use Apie\Core\ApieLib;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextBuilders\ContextBuilderFactory;
 use Apie\Core\ContextConstants;
+use Apie\Core\Datalayers\ApieDatalayer;
 use Apie\OauthServer\Config\OauthClientRegistry;
 use Apie\OauthServer\Exceptions\OauthException;
 use Apie\OauthServer\Http\RequestInput;
 use Apie\OauthServer\Login\LoginMethodProvider;
+use Apie\OauthServer\Scopes\OauthScopes;
+use Apie\OauthServer\Tokens\IssuedGrant;
 use Apie\OauthServer\Tokens\TokenService;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Message\ResponseInterface;
@@ -18,7 +24,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
 
 /**
- * Token endpoint. Supports the password grant (with LoginService) and the authorization_code grant with PKCE.
+ * Token endpoint. Supports the password grant (with LoginService), the authorization_code grant with PKCE and the refresh_token grant.
  */
 class TokenController
 {
@@ -36,20 +42,23 @@ class TokenController
         try {
             $parameters = RequestInput::body($request);
             try {
-                $context = $this->contextBuilderFactory->createFromRequest($this->withoutBodyParsing($request), $request->getAttributes());
+                $context = $this->contextBuilderFactory->createFromRequest($this->withoutBodyParsing($request), $request->getAttributes())
+                    ->withContext(ContextConstants::OAUTH, true);
             } catch (Throwable $error) {
                 throw new OauthException('invalid_request', 'The request could not be processed', 400, $error);
             }
             [$clientId, $clientSecret] = $this->getClientCredentials($request, $parameters);
             $client = $this->clients->authenticate($clientId, $clientSecret);
             $grantType = RequestInput::string($parameters, 'grant_type');
-            $token = match ($grantType) {
-                'password' => $this->passwordGrant($parameters, $context),
+            $grant = match ($grantType) {
+                'password' => $this->passwordGrant($parameters, $client?->id, $context),
                 'authorization_code' => $this->authorizationCodeGrant($parameters, $client?->id, $context),
+                'refresh_token' => $this->refreshTokenGrant($parameters, $client?->id, $context),
                 null => throw OauthException::invalidRequest('The grant_type parameter is required'),
                 default => throw OauthException::unsupportedGrantType($grantType),
             };
-            return $this->json(200, $token);
+            $uri = $request->getUri();
+            return $this->json(200, $this->tokenService->issueTokens($grant, $uri->getScheme() . '://' . $uri->getAuthority(), $context));
         } catch (OauthException $error) {
             $response = $this->json($error->statusCode, [
                 'error' => $error->error,
@@ -93,9 +102,8 @@ class TokenController
 
     /**
      * @param array<string, mixed> $parameters
-     * @return array{access_token: string, token_type: string, expires_in: int}
      */
-    private function passwordGrant(array $parameters, ApieContext $context): array
+    private function passwordGrant(array $parameters, ?string $clientId, ApieContext $context): IssuedGrant
     {
         $username = RequestInput::string($parameters, 'username');
         $password = RequestInput::string($parameters, 'password');
@@ -121,14 +129,21 @@ class TokenController
             throw new OauthException('server_error', 'The logged in user does not belong to a bounded context', 500);
         }
 
-        return $this->tokenService->createAccessToken($user, $boundedContextId, $context);
+        $requestedScopes = OauthScopes::parse(RequestInput::string($parameters, 'scope'));
+        OauthScopes::validate($requestedScopes, $this->loginMethodProvider->getBoundedContextIds());
+
+        return new IssuedGrant(
+            DecryptedAuthenticatedUser::createFromEntity($user, $boundedContextId, 0),
+            $clientId ?? '',
+            OauthScopes::grant($requestedScopes, $boundedContextId),
+            ApieLib::getPsrClock()->now()->getTimestamp()
+        );
     }
 
     /**
      * @param array<string, mixed> $parameters
-     * @return array{access_token: string, token_type: string, expires_in: int}
      */
-    private function authorizationCodeGrant(array $parameters, ?string $clientId, ApieContext $context): array
+    private function authorizationCodeGrant(array $parameters, ?string $clientId, ApieContext $context): IssuedGrant
     {
         if ($clientId === null) {
             throw OauthException::invalidClient('Unknown client');
@@ -139,9 +154,44 @@ class TokenController
         if ($code === null || $redirectUri === null || $codeVerifier === null) {
             throw OauthException::invalidRequest('The code, redirect_uri and code_verifier parameters are required');
         }
-        $user = $this->tokenService->redeemAuthorizationCode($code, $clientId, $redirectUri, $codeVerifier, $context);
+        return $this->tokenService->redeemAuthorizationCode($code, $clientId, $redirectUri, $codeVerifier, $context);
+    }
 
-        return $this->tokenService->createAccessTokenForAuthenticatedUser($user, $context);
+    /**
+     * @param array<string, mixed> $parameters
+     */
+    private function refreshTokenGrant(array $parameters, ?string $clientId, ApieContext $context): IssuedGrant
+    {
+        $refreshToken = RequestInput::string($parameters, 'refresh_token');
+        if ($refreshToken === null) {
+            throw OauthException::invalidRequest('The refresh_token parameter is required');
+        }
+        $requestedScopes = OauthScopes::parse(RequestInput::string($parameters, 'scope'));
+        OauthScopes::validate($requestedScopes, $this->loginMethodProvider->getBoundedContextIds());
+        $grant = $this->tokenService->redeemRefreshToken($refreshToken, $clientId ?? '', $context);
+        $preferred = $this->getBoundedContextId($context);
+        if ($preferred !== null && $preferred->toNative() !== $grant->user->getBoundedContextId()->toNative()) {
+            throw OauthException::invalidGrant('The refresh token was not issued for this bounded context');
+        }
+        $this->assertUserCanStillLogin($grant->user, $context);
+
+        return $grant->withScopes(OauthScopes::narrow($requestedScopes, $grant->scopes));
+    }
+
+    private function assertUserCanStillLogin(DecryptedAuthenticatedUser $user, ApieContext $context): void
+    {
+        $datalayer = $context->getContext(ApieDatalayer::class, false);
+        if (!$datalayer instanceof ApieDatalayer) {
+            throw new OauthException('server_error', 'No datalayer available to verify the user', 500);
+        }
+        try {
+            $entity = $datalayer->find($user->getId(), $user->getBoundedContextId());
+        } catch (Throwable) {
+            throw OauthException::invalidGrant('The user of the refresh token does not exist anymore');
+        }
+        if ($entity instanceof CheckLoginStatusInterface && $entity->isDisabled()) {
+            throw OauthException::invalidGrant('The user of the refresh token is disabled');
+        }
     }
 
     /**

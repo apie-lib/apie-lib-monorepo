@@ -23939,12 +23939,18 @@
                 "flows": {
                     "password": {
                         "tokenUrl": "/types/oauth/token",
-                        "scopes": {}
+                        "scopes": {
+                            "context:types": "Access to types",
+                            "openid": "OpenID Connect: also returns an id token"
+                        }
                     },
                     "authorizationCode": {
                         "authorizationUrl": "/types/oauth/authorize",
                         "tokenUrl": "/types/oauth/token",
-                        "scopes": {}
+                        "scopes": {
+                            "context:types": "Access to types",
+                            "openid": "OpenID Connect: also returns an id token"
+                        }
                     }
                 }
             }

@@ -15,6 +15,13 @@ security:
         oauth:
             pattern: ^(/[^/]+)?/oauth/
             security: false
+        # requests with an Authorization header (access token of the oauth server) are authenticated statelessly.
+        oauth_bearer:
+            request_matcher: apie.oauth_bearer_request_matcher
+            stateless: true
+            provider: apie
+            custom_authenticators:
+                - Apie\ApieBundle\Security\OauthBearerAuthenticator
         main:
             lazy: true
             provider: apie

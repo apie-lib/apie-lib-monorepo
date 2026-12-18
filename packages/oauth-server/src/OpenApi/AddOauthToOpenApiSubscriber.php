@@ -2,6 +2,7 @@
 namespace Apie\OauthServer\OpenApi;
 
 use Apie\OauthServer\Login\LoginMethodProvider;
+use Apie\OauthServer\Scopes\OauthScopes;
 use Apie\RestApi\Events\OpenApiSchemaGeneratedEvent;
 use cebe\openapi\spec\Components;
 use cebe\openapi\spec\SecurityScheme;
@@ -39,15 +40,19 @@ class AddOauthToOpenApiSubscriber implements EventSubscriberInterface
         if ($this->loginMethodProvider?->hasLoginMethods($event->boundedContext) ?? true) {
             $base = '/' . $event->boundedContext->getId()->toNative() . $base;
         }
+        $scopes = [
+            OauthScopes::forBoundedContext($event->boundedContext->getId()) => 'Access to ' . $event->boundedContext->getId()->toNative(),
+            OauthScopes::OPENID => 'OpenID Connect: also returns an id token',
+        ];
         $flows = [
             'authorizationCode' => [
                 'authorizationUrl' => $base . '/authorize',
                 'tokenUrl' => $base . '/token',
-                'scopes' => new \stdClass(),
+                'scopes' => $scopes,
             ],
             'password' => [
                 'tokenUrl' => $base . '/token',
-                'scopes' => new \stdClass(),
+                'scopes' => $scopes,
             ],
         ];
         $openApi = $event->openApi;

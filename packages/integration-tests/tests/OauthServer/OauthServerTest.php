@@ -4,6 +4,7 @@ namespace Apie\Tests\IntegrationTests\OauthServer;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\IntegrationTests\Apie\TypeDemo\Identifiers\UserIdentifier;
 use Apie\IntegrationTests\Apie\TypeDemo\Resources\User;
+use Apie\IntegrationTests\Applications\Symfony\SymfonyTestApplication;
 use Apie\IntegrationTests\IntegrationTestHelper;
 use Apie\IntegrationTests\Interfaces\TestApplicationInterface;
 use Apie\IntegrationTests\Requests\RawHttpCall;
@@ -184,6 +185,51 @@ class OauthServerTest extends TestCase
             ]));
             $this->assertSame(400, $page->getStatusCode());
             $this->assertFalse($page->hasHeader('Location'));
+        });
+    }
+
+    public static function symfony_security_knows_the_user_of_an_access_token_provider(): Generator
+    {
+        yield from self::createDataProviderFrom(new ReflectionMethod(__CLASS__, 'symfony_security_knows_the_user_of_an_access_token'), new IntegrationTestHelper());
+    }
+
+    #[DataProvider('symfony_security_knows_the_user_of_an_access_token_provider')]
+    #[RunInSeparateProcess]
+    #[Test]
+    public function symfony_security_knows_the_user_of_an_access_token(TestApplicationInterface $testApplication): void
+    {
+        $testApplication->ItRunsApplications(function (TestApplicationInterface $testApplication) {
+            if (!$testApplication instanceof SymfonyTestApplication) {
+                $this->markTestSkipped('Only Symfony has a security token storage');
+            }
+            if ($this->isFaker($testApplication)) {
+                $this->markTestSkipped('The faker datalayer has no real users');
+            }
+            if (!$testApplication->getServiceContainer()->has('apie_test.security_token_storage')) {
+                $this->markTestSkipped('Security bundle is not enabled');
+            }
+            $this->createActiveUser($testApplication);
+            $token = $this->tokenRequest($testApplication, '/types', [
+                'grant_type' => 'password',
+                'username' => 'test@example.nl',
+                'password' => 'Test@test2',
+            ]);
+            $this->assertSame(200, $token->getStatusCode(), (string) $token->getBody());
+            $accessToken = json_decode((string) $token->getBody(), true)['access_token'];
+
+            $testApplication->logout();
+            $this->assertCurrentUserIs($testApplication, $accessToken);
+            $securityToken = $testApplication->getServiceContainer()->get('apie_test.security_token_storage')->getToken();
+            $this->assertNotNull($securityToken, 'Symfony security does not know the user');
+            $this->assertStringContainsString('test@example.nl', $securityToken->getUserIdentifier());
+
+            $testApplication->httpRequest(new RawHttpCall(
+                'POST',
+                'http://localhost/api/types/me',
+                ['accept' => 'application/json', 'content-type' => 'application/json', 'authorization' => 'Bearer invalid'],
+                rawBody: '[]'
+            ));
+            $this->assertNull($testApplication->getServiceContainer()->get('apie_test.security_token_storage')->getToken());
         });
     }
 

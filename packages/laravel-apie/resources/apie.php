@@ -45,6 +45,11 @@ return ValidateAndSanitizeConfig::process([
         'base_url' => '/oauth',
         'access_token_lifetime' => 3600,
         'authorization_code_lifetime' => 60,
+        // lifetime in seconds of refresh tokens, 0 disables refresh tokens
+        'refresh_token_lifetime' => 2592000,
+        // RSA private key (PEM contents or path to a PEM file) to sign OpenID Connect id tokens with RS256 and publish the public key
+        // on the jwks endpoint. Without it id tokens are signed with HS256.
+        'private_key' => env('APIE_OAUTH_PRIVATE_KEY'),
         // adds the OAuth2 login to the OpenAPI spec of the rest api
         'add_to_openapi' => true,
         // registers a client with id 'swagger' for the swagger ui of the rest api (only used if add_to_openapi is true)

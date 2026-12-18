@@ -1,6 +1,7 @@
 <?php
 namespace Apie\OauthServer\Login;
 
+use Apie\Common\ActionDefinitions\RunGlobalMethodDefinition;
 use Apie\Core\Attributes\Context;
 use Apie\Core\BoundedContext\BoundedContext;
 use Apie\Core\BoundedContext\BoundedContextId;
@@ -8,7 +9,7 @@ use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextConstants;
 use Apie\Core\Entities\EntityInterface;
 use Apie\Core\Lists\ItemHashmap;
-use Apie\Core\ValueObjects\CompositeValueObject;
+use Apie\Core\Utils\ValueObjectUtils;
 use Apie\Serializer\Serializer;
 use BackedEnum;
 use ReflectionClass;
@@ -26,25 +27,30 @@ final class LoginMethod
     public function __construct(
         public readonly string $id,
         public readonly BoundedContextId $boundedContextId,
-        private readonly ReflectionMethod $method,
+        private readonly RunGlobalMethodDefinition $actionDefinition,
         private readonly Serializer $serializer,
         private readonly ?BoundedContext $boundedContext = null
     ) {
     }
 
+    public function getActionDefinition(): RunGlobalMethodDefinition
+    {
+        return $this->actionDefinition;
+    }
+
     public function getMethod(): ReflectionMethod
     {
-        return $this->method;
+        return $this->actionDefinition->getMethod();
     }
 
     public function getLabel(): string
     {
-        return $this->humanize($this->method->getDeclaringClass()->getShortName());
+        return $this->humanize($this->getMethod()->getDeclaringClass()->getShortName());
     }
 
     public function getDescription(): string
     {
-        return $this->boundedContextId->toNative() . ': ' . $this->method->getDeclaringClass()->getName();
+        return $this->boundedContextId->toNative() . ': ' . $this->getMethod()->getDeclaringClass()->getName();
     }
 
     /**
@@ -53,7 +59,7 @@ final class LoginMethod
     public function getFields(): array
     {
         $fields = [];
-        foreach ($this->method->getParameters() as $parameter) {
+        foreach ($this->getMethod()->getParameters() as $parameter) {
             if ($this->isProvidedByContext($parameter)) {
                 continue;
             }
@@ -98,7 +104,7 @@ final class LoginMethod
     public function getInputParameters(): array
     {
         return array_values(array_filter(
-            $this->method->getParameters(),
+            $this->getMethod()->getParameters(),
             fn (ReflectionParameter $parameter) => !$this->isProvidedByContext($parameter)
         ));
     }
@@ -108,6 +114,7 @@ final class LoginMethod
      */
     private function call(array $data, ApieContext $context): ?EntityInterface
     {
+        $context = $context->withContext(ContextConstants::OAUTH, true);
         // login methods can ask for the bounded context, which is not in the context on the general oauth url.
         if ($this->boundedContext !== null && !$context->hasContext(BoundedContext::class)) {
             $context = $context->withContext(BoundedContext::class, $this->boundedContext);
@@ -117,13 +124,13 @@ final class LoginMethod
         }
         // like the RunAction of apie: non static login methods are called on the service from the context.
         $object = null;
-        if (!$this->method->isStatic()) {
-            $object = $context->getContext($this->method->getDeclaringClass()->getName(), false);
+        if (!$this->getMethod()->isStatic()) {
+            $object = $context->getContext($this->getMethod()->getDeclaringClass()->getName(), false);
             if (!is_object($object)) {
                 return null;
             }
         }
-        $response = $this->serializer->denormalizeOnMethodCall(new ItemHashmap($data), $object, $this->method, $context);
+        $response = $this->serializer->denormalizeOnMethodCall(new ItemHashmap($data), $object, $this->getMethod(), $context);
 
         return $response instanceof EntityInterface ? $response : null;
     }
@@ -148,7 +155,7 @@ final class LoginMethod
         $typeName = $type instanceof ReflectionNamedType ? $type->getName() : '';
         $optional = $optional || $parameter->isOptional() || ($type?->allowsNull() ?? false);
         $label = $labelPrefix . $this->humanize($parameter->getName());
-        if ($typeName !== '' && $depth < 3 && $this->isCompositeValueObject($typeName)) {
+        if ($typeName !== '' && $depth < 3 && ValueObjectUtils::isCompositeValueObject($typeName)) {
             $fields = [];
             $constructor = (new ReflectionClass($typeName))->getConstructor();
             foreach ($constructor?->getParameters() ?? [] as $child) {
@@ -176,21 +183,6 @@ final class LoginMethod
         }
 
         return [new LoginField(implode('.', $path), $label, $inputType, $required, $options, $path)];
-    }
-
-    private function isCompositeValueObject(string $typeName): bool
-    {
-        if (!class_exists($typeName)) {
-            return false;
-        }
-        $class = new ReflectionClass($typeName);
-        do {
-            if (in_array(CompositeValueObject::class, array_keys($class->getTraits()), true)) {
-                return true;
-            }
-        } while ($class = $class->getParentClass());
-
-        return false;
     }
 
     private function humanize(string $name): string

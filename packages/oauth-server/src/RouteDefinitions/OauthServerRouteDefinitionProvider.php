@@ -9,8 +9,10 @@ use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextConstants;
 use Apie\Core\Enums\RequestMethod;
 use Apie\OauthServer\Controllers\AuthorizeController;
+use Apie\OauthServer\Controllers\JwksController;
 use Apie\OauthServer\Controllers\MetadataController;
 use Apie\OauthServer\Controllers\TokenController;
+use Apie\OauthServer\Controllers\UserInfoController;
 
 final class OauthServerRouteDefinitionProvider implements GlobalRouteDefinitionProviderInterface
 {
@@ -30,6 +32,8 @@ final class OauthServerRouteDefinitionProvider implements GlobalRouteDefinitionP
             $routes = [...$routes, ...$this->createRoutes('/' . $id, $base, '_' . $id, $id)];
         }
         $routes[] = new OauthRouteDefinition('oauth_metadata', RequestMethod::GET, '/.well-known/oauth-authorization-server', MetadataController::class);
+        $routes[] = new OauthRouteDefinition('oauth_openid_configuration', RequestMethod::GET, '/.well-known/openid-configuration', MetadataController::class);
+        $routes[] = new OauthRouteDefinition('oauth_jwks', RequestMethod::GET, $base . '/jwks', JwksController::class);
         $result = [];
         foreach ($routes as $route) {
             $result[$route->getOperationId()] = $route;
@@ -50,6 +54,8 @@ final class OauthServerRouteDefinitionProvider implements GlobalRouteDefinitionP
         $attributes = $boundedContextId === null ? [] : [ContextConstants::BOUNDED_CONTEXT_ID => $boundedContextId];
         return [
             new OauthRouteDefinition('oauth_token' . $suffix, RequestMethod::POST, $prefix . $base . '/token', TokenController::class, $attributes),
+            new OauthRouteDefinition('oauth_userinfo' . $suffix, RequestMethod::GET, $prefix . $base . '/userinfo', UserInfoController::class, $attributes),
+            new OauthRouteDefinition('oauth_userinfo_post' . $suffix, RequestMethod::POST, $prefix . $base . '/userinfo', UserInfoController::class, $attributes),
             new OauthRouteDefinition('oauth_authorize' . $suffix, RequestMethod::GET, $prefix . $base . '/authorize', AuthorizeController::class, $attributes),
             new OauthRouteDefinition('oauth_authorize_login' . $suffix, RequestMethod::POST, $prefix . $base . '/authorize', AuthorizeController::class, $attributes),
         ];
