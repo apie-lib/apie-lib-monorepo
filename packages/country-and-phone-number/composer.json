@@ -38,7 +38,7 @@
   "require": {
     "php": ">=8.4",
     "apie/core": "self.version",
-    "giggsey/libphonenumber-for-php": "^8.13.37",
+    "giggsey/libphonenumber-for-php": "^9.0.46",
     "prinsfrank/standards": "^3.0.0"
   },
   "require-dev": {
