@@ -1,0 +1,1 @@
+import{r as o,a as r,h as s,H as t}from"./p-DbNvqFqw.js";const i=class{constructor(r){new.target===i&&o(this,r)}render(){const o=r(this);return s(t,{key:"24ff047b7c45f963f0dad072c65d38a230c2bc97",role:"group",class:{[o]:!0,[`item-group-${o}`]:!0,item:!0}})}};i.style={ios:"ion-item-group{display:block}",md:"ion-item-group{display:block}"};export{i as ion_item_group}

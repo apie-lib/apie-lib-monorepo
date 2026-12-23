@@ -1,0 +1,1 @@
+import{S as s,d as o}from"./p-pIsajzw6.js";const p=s,a=o;export{p as IonSelect,a as defineCustomElement}

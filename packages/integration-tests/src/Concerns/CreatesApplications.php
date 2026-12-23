@@ -19,8 +19,8 @@ trait CreatesApplications
 
     public function createTestLaravelApplication(ApplicationConfig $applicationConfig, BoundedContextConfig $boundedContextConfig): ?TestApplicationInterface
     {
-        // you can not disable templating in Laravel
-        if (!$applicationConfig->doesIncludeTemplating()) {
+        // Laravel always has templating, so the minimal config (no templating, no security) is Symfony only
+        if (!$applicationConfig->doesIncludeTemplating() && !$applicationConfig->doesIncludeSecurity()) {
             return null;
         }
         return new LaravelTestApplication($applicationConfig, $boundedContextConfig);

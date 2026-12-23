@@ -1,0 +1,1 @@
+import{S as o,d as p}from"./p-xnFpheQ8.js";const s=o,r=p;export{s as IonSelectOption,r as defineCustomElement}

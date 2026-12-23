@@ -70,12 +70,14 @@ class ModifyResourceFormController
         }
         $layout = $this->layoutPicker->pickLayout($request);
         $component = $this->componentFactory->createFormForResourceModification(
-            'Modify ' . $class->getShortName(),
             $class,
             new BoundedContextId($request->getAttribute(ContextConstants::BOUNDED_CONTEXT_ID)),
             $context,
             $layout
         );
-        return $this->responseFactory->createComponentPageRender($component, $context);
+        return $this->responseFactory->createComponentPageRender($component, $context)
+            ->withHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->withHeader('Pragma', 'no-cache');
+        ;
     }
 }

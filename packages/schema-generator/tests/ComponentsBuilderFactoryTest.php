@@ -13,7 +13,6 @@ use Apie\Fixtures\Enums\ColorEnum;
 use Apie\Fixtures\Enums\EmptyEnum;
 use Apie\Fixtures\Enums\IntEnum;
 use Apie\Fixtures\Enums\NoValueEnum;
-use Apie\Fixtures\FuturePhpVersion;
 use Apie\Fixtures\Php84\AsyncVisibility;
 use Apie\Fixtures\Php84\PropertyHooks;
 use Apie\SchemaGenerator\ComponentsBuilderFactory;
@@ -195,6 +194,16 @@ class ComponentsBuilderFactoryTest extends TestCase
                     new Reference(['$ref' => '#/components/schemas/Elephant-post']),
                     new Reference(['$ref' => '#/components/schemas/Fish-post']),
                 ],
+                'properties' => [
+                    'animalType' => new Schema(['type' => 'string', 'nullable' => false, 'enum' => ['cow', 'elephant', 'fish']]),
+                    'id' => new Reference(['$ref' => '#/components/schemas/AnimalIdentifier-nullable-post']),
+                    'hasMilk' => new Schema(['type' => 'boolean', 'nullable' => false]),
+                    'starving' => new Schema(['type' => 'boolean', 'nullable' => false]),
+                    'poisonous' => new Schema(['type' => 'boolean', 'nullable' => false])
+                ],
+                'required' => [
+                    'animalType'
+                ],
                 'discriminator' => new Discriminator([
                     'propertyName' => 'animalType',
                     'mapping' => [
@@ -222,37 +231,34 @@ class ComponentsBuilderFactoryTest extends TestCase
             Cow::class,
         ];
 
-        if (PHP_VERSION_ID >= 80400) {
-            FuturePhpVersion::loadPhp84Classes();
-            yield 'Object with property hooks' => [
-                new Schema([
-                    'type' => 'object',
-                    'properties' => [
-                        'name' => new Schema(['type' => 'string', 'nullable' => false]),
-                        'virtualSetter' => new Schema(['type' => 'string', 'nullable' => false]),
-                    ],
-                    'required' => [
-                        'name',
-                    ],
-                ]),
-                'PropertyHooks-post',
-                PropertyHooks::class
-            ];
-            yield 'Object with async properties' => [
-                new Schema([
-                    'type' => 'object',
-                    'properties' => [
-                        'name' => new Schema(['type' => 'string', 'nullable' => false]),
-                        'option' => new Schema(['type' => 'string', 'nullable' => false]),
-                    ],
-                    'required' => [
-                        'name',
-                        'option'
-                    ],
-                ]),
-                'AsyncVisibility-post',
-                AsyncVisibility::class
-            ];
-        }
+        yield 'Object with property hooks' => [
+            new Schema([
+                'type' => 'object',
+                'properties' => [
+                    'name' => new Schema(['type' => 'string', 'nullable' => false]),
+                    'virtualSetter' => new Schema(['type' => 'string', 'nullable' => false]),
+                ],
+                'required' => [
+                    'name',
+                ],
+            ]),
+            'PropertyHooks-post',
+            PropertyHooks::class
+        ];
+        yield 'Object with async properties' => [
+            new Schema([
+                'type' => 'object',
+                'properties' => [
+                    'name' => new Schema(['type' => 'string', 'nullable' => false]),
+                    'option' => new Schema(['type' => 'string', 'nullable' => false]),
+                ],
+                'required' => [
+                    'name',
+                    'option'
+                ],
+            ]),
+            'AsyncVisibility-post',
+            AsyncVisibility::class
+        ];
     }
 }

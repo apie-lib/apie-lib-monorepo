@@ -1,0 +1,1 @@
+import{a as o,d as s}from"./p-tGP_voWX.js";const t=o,a=s;export{t as IonSpinner,a as defineCustomElement}

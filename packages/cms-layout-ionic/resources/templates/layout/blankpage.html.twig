@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ property('titleFormat')|format(translate(property('title'))) }}</title>
+
+    <script type="module"
+            src="{{ cdnUrl('@ionic/core', 'latest', 'dist/ionic/ionic.esm.js') }}"></script>
+
+    <script nomodule
+            src="{{ cdnUrl('@ionic/core', 'latest', 'dist/ionic/ionic.js') }}"></script>
+
+    <link rel="stylesheet"
+          href="{{ cdnUrl('@ionic/core', 'latest', 'css/ionic.bundle.css') }}">
+    <script src="{{ cdnUrl('show-open-file-picker', 'latest', 'polyfill.js') }}"></script>
+    <script type="module" src="{{ cdnUrl('apie-stacktrace', apieConstant('APIE_STACKTRACE'), 'dist/apie-stacktrace/apie-stacktrace.esm.js') }}" crossorigin></script>
+    <script type="module" src="{{ cdnUrl('apie-ionic-layout', '0.4.1', 'dist/apie-ionic-layout/apie-ionic-layout.esm.js') }}" crossorigin></script>
+
+    <style>{{ assetContent('main.css') }}</style>
+    <script>{{ assetContent('main.js') }}</script>
+
+</head>
+<body>
+    <ion-app>
+        <ion-content>
+            <div style="min-height:100%;display:flex;align-items:flex-start;padding:1rem;background:var(--ion-color-light, #f4f5f8)">
+                <ion-card style="width:100%;margin:0">
+                    <ion-card-content>
+                        {{ component('content') }}
+                    </ion-card-content>
+                </ion-card>
+            </div>
+        </ion-content>
+    </ion-app>
+</body>
+</html>

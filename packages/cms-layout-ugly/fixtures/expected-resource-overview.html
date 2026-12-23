@@ -12,7 +12,7 @@
           </tr>
   </thead>
   <tbody>
-          <tr>
+          <tr class="clickable" data-href="12" tabindex="0">
                   <td>
                           12
           </td>
@@ -22,5 +22,20 @@
               </tr>
       </tbody>
 </table>
+<script>
+  (function () {
+    function go(row) {
+      location.href = location.protocol + '//' + location.host + location.pathname.replace(/\/$/, '') + '/' + row.dataset.href;
+    }
+    document.querySelectorAll('tr.clickable').forEach(function (row) {
+      row.addEventListener('click', function (e) {
+        if (!e.target.closest('a, button, input, select, textarea')) { go(row); }
+      });
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target === row) { go(row); }
+      });
+    });
+  })();
+</script>
   
 </div>

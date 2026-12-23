@@ -1,0 +1,1 @@
+import{A as o,d as s}from"./apie-json-preview2.js";const e=o,p=s;export{e as ApieJsonPreview,p as defineCustomElement}

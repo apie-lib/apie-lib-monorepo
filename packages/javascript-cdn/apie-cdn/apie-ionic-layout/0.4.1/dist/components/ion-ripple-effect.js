@@ -1,0 +1,1 @@
+import{R as o,d as s}from"./p-mlAe-TbS.js";const m=o,p=s;export{m as IonRippleEffect,p as defineCustomElement}

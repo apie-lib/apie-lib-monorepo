@@ -1,0 +1,1 @@
+import{A as o,d as s}from"./p-CPcSBcWC.js";const c=o,p=s;export{c as IonActionSheet,p as defineCustomElement}

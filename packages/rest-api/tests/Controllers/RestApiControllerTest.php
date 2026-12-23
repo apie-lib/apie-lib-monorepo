@@ -4,13 +4,13 @@ namespace Apie\Tests\RestApi\Controllers;
 use Apie\Common\Actions\RunAction;
 use Apie\Common\ContextBuilderFactory;
 use Apie\Common\Events\ResponseDispatcher;
+use Apie\Common\StreamFactory\ChainedStreamFactory;
 use Apie\Common\Tests\Concerns\ProvidesApieFacade;
 use Apie\Core\ContextConstants;
 use Apie\Fixtures\Actions\StaticActionExample;
 use Apie\Fixtures\BoundedContextFactory;
 use Apie\RestApi\Controllers\RestApiController;
 use Apie\Serializer\DecoderHashmap;
-use Apie\Serializer\EncoderHashmap;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ServerRequestInterface;
@@ -26,8 +26,9 @@ class RestApiControllerTest extends TestCase
         return new RestApiController(
             ContextBuilderFactory::create($boundedContextHashmap, DecoderHashmap::create()),
             $this->givenAnApieFacade(RunAction::class, $boundedContextHashmap),
-            EncoderHashmap::create(),
-            new ResponseDispatcher(new EventDispatcher())
+            ChainedStreamFactory::create(),
+            new ResponseDispatcher(new EventDispatcher()),
+            $boundedContextHashmap
         );
     }
 
@@ -50,6 +51,7 @@ class RestApiControllerTest extends TestCase
         $request = $this->givenAGetRequest('/SecretCode');
         $actual = $testItem($request);
         $this->assertStringContainsStringIgnoringCase('application/json', $actual->getHeader('Content-Type')[0] ?? '(null)');
+        $this->assertFalse($actual->hasHeader('Location'));
         $body = json_decode((string) $actual->getBody(), true);
         $expectedData = StaticActionExample::secretCode()->toArray();
         $this->assertEquals(

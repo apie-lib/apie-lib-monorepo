@@ -1,0 +1,14 @@
+services:
+  Apie\JavascriptCdn\RouteDefinitions\JavascriptCdnRouteDefinitionProvider:
+    tags:
+      - name: apie.common.route_definition
+
+  Apie\JavascriptCdn\JavascriptCdnProxy:
+    arguments:
+      - '@Psr\Cache\CacheItemPoolInterface'
+      - '@?http_client'
+
+  Apie\JavascriptCdn\Controllers\JavascriptCdnProxyController:
+    arguments:
+      - '@Apie\JavascriptCdn\JavascriptCdnProxy'
+    tags: ['controller.service_arguments']

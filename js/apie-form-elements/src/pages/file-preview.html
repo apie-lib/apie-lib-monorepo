@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+    <title>apie-file-preview</title>
+
+    <script type="module" src="/build/apie-form-elements.esm.js"></script>
+    <script nomodule src="/build/apie-form-elements.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="/build/apie-form-elements.css" />
+  </head>
+  <body>
+    <h1>apie-file-preview</h1>
+    <h2>Uploadable</h2>
+    <apie-file-preview uploadable></apie-file-preview>
+    <h2>Read-only (sample file)</h2>
+    <apie-file-preview id="sample"></apie-file-preview>
+    <h2>Loaded from a link</h2>
+    <apie-file-preview link="/pages/dummy.json"></apie-file-preview>
+    <script>
+      document.querySelector('#sample').file = new File(['Hello world'], 'hello.txt', { type: 'text/plain' });
+    </script>
+  </body>
+</html>

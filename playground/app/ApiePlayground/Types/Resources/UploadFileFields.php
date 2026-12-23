@@ -3,6 +3,8 @@
 namespace App\ApiePlayground\Types\Resources;
 
 use Apie\Core\Attributes\AllowMultipart;
+use Apie\Core\Attributes\Auditable;
+use Apie\Core\Attributes\Context;
 use Apie\Core\Attributes\FakeCount;
 use Apie\Core\Attributes\FakeMethod;
 use Apie\Core\FileStorage\ImageFile;
@@ -15,6 +17,7 @@ use Psr\Http\Message\UploadedFileInterface;
 #[AllowMultipart]
 #[FakeCount(1)]
 #[FakeMethod('createRandom')]
+#[Auditable()]
 class UploadFileFields implements \Apie\Core\Entities\EntityInterface
 {
     private UploadFileFieldsIdentifier $id;
@@ -37,7 +40,7 @@ class UploadFileFields implements \Apie\Core\Entities\EntityInterface
         return $this->id;
     }
 
-    public static function createRandom(Generator $faker)
+    public static function createRandom(#[Context()] Generator $faker)
     {
         $res = new self();
         $file = $faker->fakeClass(StoredFile::class);

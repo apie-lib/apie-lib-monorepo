@@ -1,0 +1,52 @@
+{
+  "name": "apie-ugly-layout",
+  "version": "0.2.0",
+  "description": "Apie ugly layout design system",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "collection:main": "dist/collection/index.js",
+  "unpkg": "dist/apie-ugly-layout/apie-ugly-layout.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/apie-ugly-layout/apie-ugly-layout.esm.js",
+      "require": "./dist/apie-ugly-layout/apie-ugly-layout.cjs.js"
+    },
+    "./my-component": {
+      "import": "./dist/components/my-component.js",
+      "types": "./dist/components/my-component.d.ts"
+    },
+    "./loader": {
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs",
+      "types": "./loader/index.d.ts"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apie-lib/apie-ugly-layout.git"
+  },
+  "files": [
+    "dist/",
+    "loader/"
+  ],
+  "scripts": {
+    "build": "stencil build --docs",
+    "start": "stencil build --dev --watch --serve",
+    "production": "stencil build",
+    "test": "stencil test --spec --e2e",
+    "test.watch": "stencil test --spec --e2e --watchAll",
+    "generate": "stencil generate"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.22.1",
+    "@types/jest": "^29.5.6",
+    "@types/node": "^16.18.11",
+    "apie-form-elements": "file:../apie-form-elements",
+    "jest": "^29.7.0",
+    "jest-cli": "^29.7.0",
+    "puppeteer": "^23.4.0"
+  },
+  "license": "GPL-3.0-only"
+}

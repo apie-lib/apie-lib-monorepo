@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Syncs every package in js/ to packages/javascript-cdn/apie-cdn as a fake npm package.
+# Usage: bin/sync-javascript-cdn [--build] [package-name...]
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BUILD=0
+NAMES=()
+for ARG in "$@"; do
+    if [[ "$ARG" == "--build" ]]; then BUILD=1; else NAMES+=("$ARG"); fi
+done
+if [[ ${#NAMES[@]} -eq 0 ]]; then
+    for DIR in "$ROOT"/js/*/; do NAMES+=("$(basename "$DIR")"); done
+fi
+
+STATUS=0
+for NAME in "${NAMES[@]}"; do
+    SOURCE="$ROOT/js/$NAME"
+    TARGET_BASE="$ROOT/packages/javascript-cdn/apie-cdn/$NAME"
+
+    if [[ ! -f "$SOURCE/package.json" ]]; then
+        echo "Skipping $NAME: no package.json" >&2
+        STATUS=1
+        continue
+    fi
+    if [[ $BUILD -eq 1 ]]; then
+        # puppeteer's postinstall downloads Chrome, which a production build does not need
+        (cd "$SOURCE" && PUPPETEER_SKIP_DOWNLOAD=1 npm install && npm run production)
+    fi
+    if [[ ! -d "$SOURCE/dist" ]]; then
+        echo "Skipping $NAME: missing $SOURCE/dist. Run with --build." >&2
+        STATUS=1
+        continue
+    fi
+
+    VERSION="$(node -p "require('$SOURCE/package.json').version")"
+    ENTRY="$(node -p "const p=require('$SOURCE/package.json'); p.unpkg || p.module || p.main || ''")"
+
+    # Stale versions are kept (they are immutable); only the current version is replaced.
+    # The proxy serves "latest" from the highest version folder.
+    for TARGET in "$TARGET_BASE/$VERSION"; do
+        rm -rf "$TARGET"
+        mkdir -p "$TARGET"
+        rsync -a --exclude 'node_modules' "$SOURCE/dist" "$TARGET/"
+        [[ -d "$SOURCE/loader" ]] && rsync -a "$SOURCE/loader" "$TARGET/"
+        for FILE in package.json readme.md LICENSE; do
+            [[ -f "$SOURCE/$FILE" ]] && cp "$SOURCE/$FILE" "$TARGET/"
+        done
+        # a bare package request is served as root.js
+        if [[ -n "$ENTRY" && -f "$SOURCE/$ENTRY" ]]; then
+            cp "$SOURCE/$ENTRY" "$TARGET/root.js"
+        fi
+    done
+
+    echo "Synced $NAME $VERSION to $TARGET_BASE"
+done
+exit $STATUS

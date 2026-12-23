@@ -1,0 +1,1 @@
+import{L as s,d as o}from"./p-CSWsBz5b.js";const p=s,r=o;export{p as IonLabel,r as defineCustomElement}

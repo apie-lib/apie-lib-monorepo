@@ -1,0 +1,1 @@
+import{I as o,d as s}from"./p-HJRhOH7C.js";const p=o,r=s;export{p as IonInput,r as defineCustomElement}

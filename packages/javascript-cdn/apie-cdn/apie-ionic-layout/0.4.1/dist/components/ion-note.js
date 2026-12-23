@@ -1,0 +1,1 @@
+import{N as o,d as s}from"./p-_cXZEQNE.js";const p=o,r=s;export{p as IonNote,r as defineCustomElement}

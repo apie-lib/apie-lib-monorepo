@@ -1,0 +1,1 @@
+import{A as e,d as r}from"./apie-render-types2.js";const s=e,o=r;export{s as ApieRenderTypes,o as defineCustomElement}

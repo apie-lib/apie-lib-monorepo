@@ -72,8 +72,10 @@ final class DoctrineEntityList implements EntityListInterface
     {
         $query = $this->createNativeQuery($search, noPagination: false);
         $list = [];
+        
         foreach ($query->toIterable() as $rowResult) {
             DoctrineUtils::loadAllProxies($rowResult);
+
             $list[] = $this->domainToStorageConverter->createDomainObject($rowResult);
         }
         return new PaginatedResult(
@@ -100,8 +102,8 @@ final class DoctrineEntityList implements EntityListInterface
                 '/order\s+by\s+.+$/i',
                 '',
                 str_replace(
-                    ['SELECT DISTINCT entity.*', 'GROUP BY entity.id'],
-                    ['SELECT COUNT(entity.id) AS entityCount', ''],
+                    ['SELECT DISTINCT entity.*', 'SELECT  entity.*', 'GROUP BY entity.id'],
+                    ['SELECT COUNT(entity.id) AS entityCount', 'SELECT COUNT(entity.id) AS entityCount', ''],
                     $entityQuery->getWithoutPagination()
                 ),
             ),
@@ -124,8 +126,8 @@ final class DoctrineEntityList implements EntityListInterface
                 '/order\s+by\s+.+$/i',
                 '',
                 str_replace(
-                    ['SELECT DISTINCT entity.*', 'GROUP BY entity.id'],
-                    ['SELECT COUNT(entity.id) AS entityCount', ''],
+                    ['SELECT DISTINCT entity.*', 'SELECT  entity.*', 'GROUP BY entity.id'],
+                    ['SELECT COUNT(entity.id) AS entityCount', 'SELECT COUNT(entity.id) AS entityCount', ''],
                     $entityQuery->getWithoutPagination()
                 ),
             ),

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    "components/apie-class-display/apie-class-display.js",
+    "components/apie-exception-display/apie-exception-display.js",
+    "components/apie-filter-overview/apie-filter-overview.js",
+    "components/apie-render-code/apie-render-code.js",
+    "components/apie-stack-display/apie-stack-display.js",
+    "components/apie-stacktrace/apie-stacktrace.js"
+  ],
+  "compiler": {
+    "name": "@stencil/core",
+    "version": "4.9.0",
+    "typescriptVersion": "5.2.2"
+  },
+  "collections": [],
+  "bundles": []
+}

@@ -1,12 +1,19 @@
 <html>
     <head>
-        <title>Apie CMS - Title</title>
+        <title>Apie CMS - Dashboard</title>
         <style>
             # main css
+tr.clickable {
+  cursor: pointer;
+}
+tr.clickable:hover {
+  background-color: #eee;
+}
+
         </style>
        
-<script type="module" src="https://cdn.jsdelivr.net/npm/apie-stacktrace@0.1.6/dist/apie-stacktrace/apie-stacktrace.esm.js" crossorigin></script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/apie-ugly-layout@0.2.0/dist/apie-ugly-layout/apie-ugly-layout.esm.js" crossorigin></script>
+<script type="module" src="/npm/apie-stacktrace@0.1.7/dist/apie-stacktrace/apie-stacktrace.esm.js" crossorigin></script>
+<script type="module" src="/npm/apie-ugly-layout@0.2.0/dist/apie-ugly-layout/apie-ugly-layout.esm.js" crossorigin></script>
 <script></script>
     </head>
     <body>
@@ -17,13 +24,26 @@ apie.cms.bounded_context (default)
 
 
 
-        <a href="/default/resource/UserWithAddress" style="align-items: center; color: var(--gr-color-dark); display: flex; font-weight: var(--gr-font-weight-normal); margin-left: 0.5rem; padding: 0.5rem;">
-    UserWithAddress
-  </a>
-  <a href="/default/resource/Order" style="align-items: center; color: var(--gr-color-dark); display: flex; font-weight: var(--gr-font-weight-normal); margin-left: 0.5rem; padding: 0.5rem;">
-    Order
-  </a>
-
+      <div>
+        Home
+            <ul>
+                    <li> <div>
+            <a href="/test" >
+        Test
+            </a>
+        </div></li>
+                    <li> <div>
+            <a href="/test2" >
+        Test2
+            </a>
+        </div></li>
+                    <li> <div>
+            <a href="/test3" >
+        Test3
+            </a>
+        </div></li>
+            </ul>
+    </div>
       <marquee>Hello world</marquee>
     </body>
 </html>

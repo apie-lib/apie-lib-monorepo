@@ -1,0 +1,1 @@
+import{A as e,d as i}from"./apie-file-preview2.js";const o=e,p=i;export{o as ApieFilePreview,p as defineCustomElement}

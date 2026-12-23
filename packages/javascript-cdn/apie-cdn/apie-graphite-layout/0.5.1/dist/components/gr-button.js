@@ -1,0 +1,1 @@
+import{B as o,d as s}from"./p-DmY7B3bG.js";const m=o,p=s;export{m as GrButton,p as defineCustomElement}

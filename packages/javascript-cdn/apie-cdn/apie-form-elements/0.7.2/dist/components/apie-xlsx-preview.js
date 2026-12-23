@@ -1,0 +1,1 @@
+import{A as s,d as e}from"./apie-xlsx-preview2.js";const o=s,p=e;export{o as ApieXlsxPreview,p as defineCustomElement}

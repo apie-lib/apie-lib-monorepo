@@ -1,0 +1,1 @@
+import{A as o,d as s}from"./p-lzx8yZ9Z.js";const p=o,r=s;export{p as ApieDocxPreview,r as defineCustomElement}
