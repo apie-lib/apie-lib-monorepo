@@ -158,15 +158,6 @@ parameters:
             count: 1
 
         -
-            message: '#If condition is always true#'
-            path: packages/country-and-phone-number/src/
-
-        -
-            message: '#Unreachable statement - code above always terminates#'
-            path: packages/country-and-phone-number/src/
-            count: 10
-
-        -
             message: '#the constructor#'
             path: packages/core/src/Actions/ActionResponse.php
         -
