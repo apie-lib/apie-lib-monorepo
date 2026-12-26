@@ -8,6 +8,12 @@ import { HTMLStencilElement, JSXBase } from "./stencil-public-runtime";
 import { NestedRecord, Primitive, SubmitField } from "apie-form-elements/dist/types/components";
 export { NestedRecord, Primitive, SubmitField } from "apie-form-elements/dist/types/components";
 export namespace Components {
+    /**
+     * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+     */
+    interface ApieIonicChatAgent {
+        "endpoint": string;
+    }
     interface ApieIonicForm {
         "initialValue"?: NestedRecord<SubmitField>;
         /**
@@ -31,6 +37,15 @@ export namespace Components {
     }
 }
 declare global {
+    /**
+     * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+     */
+    interface HTMLApieIonicChatAgentElement extends Components.ApieIonicChatAgent, HTMLStencilElement {
+    }
+    var HTMLApieIonicChatAgentElement: {
+        prototype: HTMLApieIonicChatAgentElement;
+        new (): HTMLApieIonicChatAgentElement;
+    };
     interface HTMLApieIonicFormElement extends Components.ApieIonicForm, HTMLStencilElement {
     }
     var HTMLApieIonicFormElement: {
@@ -44,11 +59,20 @@ declare global {
         new (): HTMLApieIonicTestElement;
     };
     interface HTMLElementTagNameMap {
+        "apie-ionic-chat-agent": HTMLApieIonicChatAgentElement;
         "apie-ionic-form": HTMLApieIonicFormElement;
         "apie-ionic-test": HTMLApieIonicTestElement;
     }
 }
 declare namespace LocalJSX {
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+
+    /**
+     * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+     */
+    interface ApieIonicChatAgent {
+        "endpoint": string;
+    }
     interface ApieIonicForm {
         "initialValue"?: NestedRecord<SubmitField>;
         /**
@@ -70,7 +94,13 @@ declare namespace LocalJSX {
     }
     interface ApieIonicTest {
     }
+
+    interface ApieIonicChatAgentAttributes {
+        "endpoint": string;
+    }
+
     interface IntrinsicElements {
+        "apie-ionic-chat-agent": Omit<ApieIonicChatAgent, keyof ApieIonicChatAgentAttributes> & { [K in keyof ApieIonicChatAgent & keyof ApieIonicChatAgentAttributes]?: ApieIonicChatAgent[K] } & { [K in keyof ApieIonicChatAgent & keyof ApieIonicChatAgentAttributes as `attr:${K}`]?: ApieIonicChatAgentAttributes[K] } & { [K in keyof ApieIonicChatAgent & keyof ApieIonicChatAgentAttributes as `prop:${K}`]?: ApieIonicChatAgent[K] } & OneOf<"endpoint", ApieIonicChatAgent["endpoint"], ApieIonicChatAgentAttributes["endpoint"]>;
         "apie-ionic-form": ApieIonicForm;
         "apie-ionic-test": ApieIonicTest;
     }
@@ -79,6 +109,10 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+             */
+            "apie-ionic-chat-agent": LocalJSX.IntrinsicElements["apie-ionic-chat-agent"] & JSXBase.HTMLAttributes<HTMLApieIonicChatAgentElement>;
             "apie-ionic-form": LocalJSX.IntrinsicElements["apie-ionic-form"] & JSXBase.HTMLAttributes<HTMLApieIonicFormElement>;
             "apie-ionic-test": LocalJSX.IntrinsicElements["apie-ionic-test"] & JSXBase.HTMLAttributes<HTMLApieIonicTestElement>;
         }

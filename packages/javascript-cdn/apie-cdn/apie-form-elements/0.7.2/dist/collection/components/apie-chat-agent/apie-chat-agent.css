@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+form {
+  display: flex;
+  border-top: 1px solid #ccc;
+}

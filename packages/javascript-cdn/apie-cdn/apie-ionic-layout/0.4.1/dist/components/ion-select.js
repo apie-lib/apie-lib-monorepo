@@ -1,1 +1,1 @@
-import{S as s,d as o}from"./p-pIsajzw6.js";const p=s,a=o;export{p as IonSelect,a as defineCustomElement}
+import{S as o,d as s}from"./p-DVgQNoYi.js";const p=o,r=s;export{p as IonSelect,r as defineCustomElement}

@@ -1,6 +1,4 @@
 import { Component, Host, h, Prop, Watch, State } from '@stencil/core';
-import { marked } from 'marked';
-import DOMPurify from 'dompurify';
 
 @Component({
   tag: 'apie-markdown-preview',
@@ -10,18 +8,18 @@ import DOMPurify from 'dompurify';
 export class ApieMarkdownPreview {
   @Prop() file: File | null = null;
 
-  @State() private html: string = '';
+  @State() private markdown: string = '';
 
   @Watch('file')
   onFileChange(newFile: File | null) {
     if (newFile === null) {
-      this.html = '';
+      this.markdown = '';
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
       if (this.file === newFile) {
-        this.html = DOMPurify.sanitize(marked.parse(reader.result as string, { async: false }) as string);
+        this.markdown = reader.result as string;
       }
     };
     reader.readAsText(newFile);
@@ -34,7 +32,7 @@ export class ApieMarkdownPreview {
   render() {
     return (
       <Host>
-        <div class="markdown" innerHTML={this.html}></div>
+        <apie-markdown-render markdown={this.markdown}></apie-markdown-render>
       </Host>
     );
   }

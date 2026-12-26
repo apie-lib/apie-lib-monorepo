@@ -124,4 +124,19 @@ describe('apie-file-preview', () => {
     expect((global as any).fetch).toHaveBeenCalledWith('http://localhost/files/data.json');
     expect(page.root.shadowRoot.querySelector('.file-name').textContent).toBe('data.json');
   });
+
+  it('strips the charset from the content type of the downloaded file', async () => {
+    (global as any).File = class { constructor(public parts: any[], public name: string, opts: any) { Object.assign(this, opts); } };
+    (global as any).fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      blob: async () => new Blob(['<p>hi</p>'], { type: 'text/html;charset=utf8' }),
+      headers: { get: () => null },
+    });
+    const page = await newSpecPage({
+      components: [ApieFilePreview],
+      html: `<apie-file-preview link="http://localhost/files/page"></apie-file-preview>`,
+    });
+    await page.waitForChanges();
+    expect(page.rootInstance.file.type).toBe('text/html');
+  });
 });

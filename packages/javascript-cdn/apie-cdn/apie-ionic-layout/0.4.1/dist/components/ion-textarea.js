@@ -1,1 +1,1 @@
-import{T as o,d as s}from"./p-_1Vi8JRC.js";const p=o,r=s;export{p as IonTextarea,r as defineCustomElement}
+import{T as o,d as s}from"./p-9zSXzzmA.js";const m=o,p=s;export{m as IonTextarea,p as defineCustomElement}

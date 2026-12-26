@@ -19,7 +19,7 @@ export class ApieTxtPreview {
         this.onFileChange(this.file);
     }
     render() {
-        return (h(Host, { key: '7ddc1ef497dac6db9baac06a9b739feae4d4b9e6' }, h("pre", { key: '8b656f65988e9c3cbedde6f27f1a17a5d2812d77' }, this.contents)));
+        return (h(Host, { key: 'f7d5d07434bcadc1fb8e0a1076731a1aedf862f2' }, h("pre", { key: '47de11a31babed3b25367dd656d92879f1b1e5db' }, this.contents)));
     }
     static get is() { return "apie-txt-preview"; }
     static get encapsulation() { return "shadow"; }

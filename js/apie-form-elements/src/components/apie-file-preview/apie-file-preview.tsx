@@ -146,7 +146,7 @@ const fileRenderers: Array<FileRender> = [
     render(f: File): Element {
       return <apie-xlsx-preview file={f}></apie-xlsx-preview>;
     },
-    icon: 'calculator_outline'
+    icon: 'calculator-outline'
   },
   // Any other text/* file (csv, markdown, css, ...); must stay last as a fallback
   {
@@ -249,7 +249,7 @@ export class ApieFilePreview {
       const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
       const path = new URL(this.link, document.baseURI).pathname;
       const name = match ? decodeURIComponent(match[1]) : (decodeURIComponent(path.split('/').pop() || '') || 'download');
-      const type = blob.type || response.headers.get('Content-Type')?.split(';')[0] || '';
+      const type = (blob.type || response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
       this.file = new File([blob], name, { type });
       this.onFileChange(this.file);
     } catch (e) {
@@ -279,7 +279,6 @@ export class ApieFilePreview {
       }
       return supported;
     })
-    console.log(newFile?.type);
     if (this.file?.type) {
       Promise.resolve((window as any).ImageDecoder?.isTypeSupported(this.file?.type)).then((imageSupport) => {
         if (imageSupport) {

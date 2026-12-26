@@ -55,7 +55,8 @@ class AiInstructorServiceProvider extends ServiceProvider
             \Apie\AiInstructor\AiPlaygroundCommand::class,
             function ($app) {
                 return new \Apie\AiInstructor\AiPlaygroundCommand(
-                    $app->make(\Apie\AiInstructor\AiInstructor::class)
+                    $app->make(\Apie\AiInstructor\AiInstructor::class),
+                    $this->parseArgument('%apie.ai.chat_model%', \Apie\AiInstructor\AiPlaygroundCommand::class, 1)
                 );
             }
         );

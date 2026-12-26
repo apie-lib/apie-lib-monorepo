@@ -178,4 +178,26 @@ export class GraphiteFormRender extends RenderInfo {
     createFieldWrapper() {
         return renderFieldRow;
     }
+    renderChatToggle(state) {
+        return h("gr-button", { variant: "primary", onClick: () => state.onToggle() }, state.label);
+    }
+    renderChatPanel(window, form) {
+        return h("div", { style: { width: '320px', maxWidth: '90vw', marginBottom: '8px', background: '#fff', border: '1px solid #c7c7c7', borderRadius: '4px', boxShadow: '0 2px 12px rgba(0,0,0,.3)' } }, window, form);
+    }
+    renderChatMessage(state) {
+        const isUser = state.message.role === 'user';
+        const isMarkdown = !isUser && !state.message.error;
+        return h("div", { key: state.index, style: { display: 'flex', justifyContent: isUser ? 'flex-end' : 'flex-start', margin: '4px 0' } }, h("div", { style: { maxWidth: '85%', whiteSpace: isMarkdown ? 'normal' : 'pre-wrap', padding: '6px 10px', borderRadius: '4px', background: state.message.error ? '#fdd' : (isUser ? '#e0ecff' : '#f1f1f1'), color: state.message.error ? 'red' : 'inherit' } }, isMarkdown ? h("apie-markdown-render", { markdown: state.message.content }) : state.message.content));
+    }
+    renderChatInput(state) {
+        return h("gr-input", { style: { flex: '1' }, type: "text", disabled: state.disabled, placeholder: state.placeholder, value: state.value, onInput: (ev) => { var _a, _b; return state.onInput((_b = (_a = ev.target) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : ''); }, onKeyDown: (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    state.onSubmit();
+                }
+            } });
+    }
+    renderChatSubmitButton(state) {
+        return h("gr-button", { variant: "primary", disabled: state.disabled, onClick: () => state.onSubmit() }, state.label);
+    }
 }

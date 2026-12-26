@@ -44,6 +44,10 @@
 - ion-button
 - ion-list
 - ion-item
+- ion-content
+- ion-spinner
+- ion-label
+- apie-markdown-render
 
 ### Graph
 ```mermaid
@@ -65,6 +69,10 @@ graph TD;
   apie-ionic-form --> ion-button
   apie-ionic-form --> ion-list
   apie-ionic-form --> ion-item
+  apie-ionic-form --> ion-content
+  apie-ionic-form --> ion-spinner
+  apie-ionic-form --> ion-label
+  apie-ionic-form --> apie-markdown-render
   ion-card --> ion-ripple-effect
   apie-form --> apie-single-input
   apie-form --> apie-form-map

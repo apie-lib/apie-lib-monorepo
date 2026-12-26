@@ -13088,6 +13088,7 @@ components:
         - myceta
         - news
         - nfs
+        - ngao
         - ni
         - nih
         - nntp
@@ -13186,6 +13187,7 @@ components:
         - tel
         - teliaeid
         - telnet
+        - terraid
         - tftp
         - things
         - thismessage
@@ -13229,9 +13231,12 @@ components:
         - wss
         - wtai
         - wyciwyg
+        - xcobean
+        - xcolink
         - xcompute
         - xcon
         - xcon-userid
+        - xcoswitch
         - xfire
         - xftp
         - xmlrpc.beep
@@ -13536,6 +13541,7 @@ components:
         - myceta
         - news
         - nfs
+        - ngao
         - ni
         - nih
         - nntp
@@ -13634,6 +13640,7 @@ components:
         - tel
         - teliaeid
         - telnet
+        - terraid
         - tftp
         - things
         - thismessage
@@ -13677,9 +13684,12 @@ components:
         - wss
         - wtai
         - wyciwyg
+        - xcobean
+        - xcolink
         - xcompute
         - xcon
         - xcon-userid
+        - xcoswitch
         - xfire
         - xftp
         - xmlrpc.beep
@@ -14409,6 +14419,10 @@ components:
       enum:
         - '*'
         - a-im
+        - aauth-access
+        - aauth-budget
+        - aauth-capabilities
+        - aauth-requirement
         - accept
         - accept-additions
         - accept-ch
@@ -14674,6 +14688,10 @@ components:
       enum:
         - '*'
         - a-im
+        - aauth-access
+        - aauth-budget
+        - aauth-capabilities
+        - aauth-requirement
         - accept
         - accept-additions
         - accept-ch
@@ -16327,6 +16345,7 @@ components:
       enum:
         - aaa
         - aaas
+        - aauth
         - about
         - acap
         - acct
@@ -16619,6 +16638,7 @@ components:
         - myceta
         - news
         - nfs
+        - ngao
         - ni
         - nih
         - nntp
@@ -16722,6 +16742,7 @@ components:
         - tel
         - teliaeid
         - telnet
+        - terraid
         - tftp
         - things
         - thismessage
@@ -16770,9 +16791,12 @@ components:
         - wss
         - wtai
         - wyciwyg
+        - xcobean
+        - xcolink
         - xcompute
         - xcon
         - xcon-userid
+        - xcoswitch
         - xfire
         - xftp
         - xmlrpc.beep
@@ -16793,6 +16817,7 @@ components:
       enum:
         - aaa
         - aaas
+        - aauth
         - about
         - acap
         - acct
@@ -17085,6 +17110,7 @@ components:
         - myceta
         - news
         - nfs
+        - ngao
         - ni
         - nih
         - nntp
@@ -17188,6 +17214,7 @@ components:
         - tel
         - teliaeid
         - telnet
+        - terraid
         - tftp
         - things
         - thismessage
@@ -17236,9 +17263,12 @@ components:
         - wss
         - wtai
         - wyciwyg
+        - xcobean
+        - xcolink
         - xcompute
         - xcon
         - xcon-userid
+        - xcoswitch
         - xfire
         - xftp
         - xmlrpc.beep

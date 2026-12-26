@@ -27,6 +27,18 @@ return array(
     'Notes' => '',
     'Active' => true,
   ),
+  'aauth' =>
+  array(
+    'URI Scheme' => 'aauth',
+    'Template' => 'prov/aauth',
+    'Description' => 'AAuth Protocol',
+    'Status' => 'provisional',
+    'CRI Scheme Number' => '1050',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[OpenID_Foundation_AAuth_Working_Group]; [https://openid.net/specs/aauth-protocol-1_0.html]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'about' =>
   array(
     'URI Scheme' => 'about',
@@ -3533,6 +3545,18 @@ return array(
     'Notes' => '',
     'Active' => true,
   ),
+  'ngao' =>
+  array(
+    'URI Scheme' => 'ngao',
+    'Template' => 'prov/ngao',
+    'Description' => 'ngao',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1051',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Xcobean_Systems_Limited]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'ni' =>
   array(
     'URI Scheme' => 'ni',
@@ -4769,6 +4793,18 @@ return array(
     'Notes' => '',
     'Active' => true,
   ),
+  'terraid' =>
+  array(
+    'URI Scheme' => 'terraid',
+    'Template' => 'prov/terraid',
+    'Description' => 'terraid',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1049',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Emeka_Kalu-Uma]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'tftp' =>
   array(
     'URI Scheme' => 'tftp',
@@ -5346,6 +5382,30 @@ temporal ordering proof protocol augmenting TLS 1.3 with Proof-of-Time records.'
     'Notes' => '',
     'Active' => true,
   ),
+  'xcobean' =>
+  array(
+    'URI Scheme' => 'xcobean',
+    'Template' => 'prov/xcobean',
+    'Description' => 'xcobean',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1052',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Xcobean_Systems_Limited]',
+    'Notes' => '',
+    'Active' => true,
+  ),
+  'xcolink' =>
+  array(
+    'URI Scheme' => 'xcolink',
+    'Template' => 'prov/xcolink',
+    'Description' => 'xcolink',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1053',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Xcobean_Systems_Limited]',
+    'Notes' => '',
+    'Active' => true,
+  ),
   'xcompute' =>
   array(
     'URI Scheme' => 'xcompute',
@@ -5379,6 +5439,18 @@ temporal ordering proof protocol augmenting TLS 1.3 with Proof-of-Time records.'
     'CRI Scheme Number' => '9520',
     'Well-Known URI Support' => '-',
     'Reference' => '[RFC 6501]',
+    'Notes' => '',
+    'Active' => true,
+  ),
+  'xcoswitch' =>
+  array(
+    'URI Scheme' => 'xcoswitch',
+    'Template' => 'prov/xcoswitch',
+    'Description' => 'xcoswitch',
+    'Status' => 'Provisional',
+    'CRI Scheme Number' => '1054',
+    'Well-Known URI Support' => '-',
+    'Reference' => '[Xcobean_Systems_Limited]',
     'Notes' => '',
     'Active' => true,
   ),

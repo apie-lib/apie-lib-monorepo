@@ -1,6 +1,6 @@
 export declare class ApieMarkdownPreview {
     file: File | null;
-    private html;
+    private markdown;
     onFileChange(newFile: File | null): void;
     componentWillLoad(): void;
     render(): any;

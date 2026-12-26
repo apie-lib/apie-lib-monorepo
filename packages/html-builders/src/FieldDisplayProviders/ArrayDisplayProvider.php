@@ -18,9 +18,8 @@ final class ArrayDisplayProvider implements FieldDisplayComponentProviderInterfa
         assert(is_array($object) || $object instanceof ItemHashmap);
         /** @var array<string, mixed> $detailComponents */
         $detailComponents = [];
-        $childContext = $context->createChildContext('_');
         foreach ($object as $key => $value) {
-            $detailComponents[$key] = $childContext->createComponentFor($value);
+            $detailComponents[$key] = $context->createChildContext((string) $key)->createComponentFor($value);
         }
         return new SegmentDisplay($detailComponents);
     }

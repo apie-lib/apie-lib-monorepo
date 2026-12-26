@@ -71,7 +71,7 @@ export class ApieFormSelect {
         });
     }
     render() {
-        return (h(Host, { key: 'fede908b2233fc28da3128abaf85b543106ef679' }, h("div", { key: 'e29bdf07326045c8d03d1f7e7537c5683826125f' }, this.renderSelect(), h("slot", { key: '4b85cdb230a5c083b7e4029b945d7d1832ed643a' }))));
+        return (h(Host, { key: 'e90b552a6034500062583d87e8770e4867aa433e' }, h("div", { key: '435f816393bdf1230ec1c8f28e4145643403d02b' }, this.renderSelect(), h("slot", { key: '6eac3f34208258a704aef5c6b046f427372a63a7' }))));
     }
     static get is() { return "apie-form-select"; }
     static get encapsulation() { return "shadow"; }

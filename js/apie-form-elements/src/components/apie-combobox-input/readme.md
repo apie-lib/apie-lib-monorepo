@@ -56,6 +56,7 @@ Type: `Promise<ComboboxResult[]>`
 
 ### Used by
 
+ - [apie-chat-agent](../apie-chat-agent)
  - [apie-combobox-input](.)
  - [apie-form](../apie-form)
  - [apie-form-map](../apie-form-map)
@@ -69,6 +70,7 @@ Type: `Promise<ComboboxResult[]>`
 - [apie-combobox-input](.)
 - [apie-php-date-input](../apie-php-date-input)
 - [apie-file-preview](../apie-file-preview)
+- [apie-markdown-render](../apie-markdown-render)
 
 ### Graph
 ```mermaid
@@ -89,6 +91,8 @@ graph TD;
   apie-file-preview --> apie-markdown-preview
   apie-file-preview --> apie-code-preview
   apie-file-preview --> apie-xlsx-preview
+  apie-markdown-preview --> apie-markdown-render
+  apie-chat-agent --> apie-combobox-input
   apie-form --> apie-combobox-input
   apie-form-map --> apie-combobox-input
   apie-form-select --> apie-combobox-input

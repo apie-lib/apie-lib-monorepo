@@ -1,0 +1,27 @@
+<apie-ionic-chat-agent endpoint="&#x2F;cms&#x2F;_chat-agent"></apie-ionic-chat-agent>
+<script>
+// the agent can change data, so the contents of the page are reloaded the same way as the small pages are loaded.
+document.addEventListener('chatAgentChanged', async function () {
+    var container = document.getElementById('apie-main-content');
+    if (!container) {
+        return;
+    }
+    try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('layout', 'sidebar');
+        var response = await fetch(url.toString(), {headers: {'X-Requested-With': 'XMLHttpRequest'}, credentials: 'same-origin'});
+        if (!response.ok) {
+            return;
+        }
+        container.innerHTML = await response.text();
+        container.querySelectorAll('script').forEach(function (oldScript) {
+            var script = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(function (attr) { script.setAttribute(attr.name, attr.value); });
+            script.textContent = oldScript.textContent;
+            oldScript.replaceWith(script);
+        });
+    } catch (error) {
+        // keep the current contents when the reload fails.
+    }
+});
+</script>

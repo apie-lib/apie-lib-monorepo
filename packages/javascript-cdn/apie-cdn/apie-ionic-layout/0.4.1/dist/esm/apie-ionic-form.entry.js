@@ -1,7 +1,7 @@
 import { r as registerInstance, h, d as getElement } from './index-DbNvqFqw.js';
-import { I as IonicFormRender } from './IonicFormRender-DYynTovP.js';
+import { I as IonicFormRender } from './IonicFormRender-BnjZo3Oe.js';
 import { f as clone } from './FormDefinition-y6-YhZJS.js';
-import './FallbackRenderInfo-DvgmzKS5.js';
+import './FallbackRenderInfo-dVaw1jU0.js';
 
 const apieIonicFormCss = () => `:host{display:block}ion-input{padding:8px;margin:8px}form{max-height:50px;aspect-ratio:0.5}`;
 

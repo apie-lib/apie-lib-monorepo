@@ -69,6 +69,8 @@ class SymfonyTestApplication implements TestApplicationInterface
                 ],
                 'encryption_key' => 'test',
                 'enable_mcp_server' => true,
+                'enable_ai_instructor' => true,
+                'ai' => ['api_key' => 'test'],
                 'remote_mcp_path' => '/mcp',
                 'enable_doctrine_bundle_connection' => true,
                 'enable_security' => $this->applicationConfig->doesIncludeSecurity(),

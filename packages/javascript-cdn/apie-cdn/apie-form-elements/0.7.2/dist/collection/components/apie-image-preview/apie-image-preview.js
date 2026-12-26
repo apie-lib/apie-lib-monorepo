@@ -21,7 +21,7 @@ export class ApieImagePreview {
         this.onFileChange(this.file);
     }
     render() {
-        return (h(Host, { key: '7fd2c2d0f5ffb44ee08d9dc3d055b6782d27e539' }, this.base64Url && h("img", { key: '14ec582a36939aefeb79f34f00db1d6cc63076bb', src: this.base64Url, alt: "", role: "presentation" })));
+        return (h(Host, { key: 'bb494a3bac066e246462b90accf468b3d78c119e' }, this.base64Url && h("img", { key: '87d64d0e892c5caea962fcc1e25cc2e0ffa43431', src: this.base64Url, alt: "", role: "presentation" })));
     }
     static get is() { return "apie-image-preview"; }
     static get encapsulation() { return "shadow"; }

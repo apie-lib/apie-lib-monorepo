@@ -102,6 +102,31 @@ class RenderInfo {
             ...(Array.isArray(button) ? button : [button])
         ];
     }
+    renderChatToggle(state) {
+        return index.h("button", { type: "button", "aria-expanded": state.open ? 'true' : 'false', onClick: () => state.onToggle() }, state.label);
+    }
+    renderChatMessage(state) {
+        if (state.message.role === 'assistant' && !state.message.error) {
+            return index.h("div", { key: state.index, style: { margin: '4px 0' } }, index.h("apie-markdown-render", { markdown: state.message.content }));
+        }
+        return index.h("div", { key: state.index, style: { margin: '4px 0', whiteSpace: 'pre-wrap', fontWeight: state.message.role === 'user' ? 'bold' : 'normal', color: state.message.error ? 'red' : 'inherit' } }, state.message.content);
+    }
+    renderChatWindow(state, messages) {
+        return index.h("div", { style: { height: '300px', overflowY: 'auto', padding: '8px' }, "aria-live": "polite", ref: (el) => {
+                if (el) {
+                    el.scrollTop = el.scrollHeight;
+                }
+            } }, messages, state.loading && index.h("div", { style: { margin: '4px 0', fontStyle: 'italic' } }, state.loadingLabel));
+    }
+    renderChatInput(state) {
+        return index.h("input", { type: "text", autocomplete: "off", style: { flex: '1' }, disabled: state.disabled, placeholder: state.placeholder, value: state.value, onInput: (ev) => { var _a, _b; return state.onInput((_b = (_a = ev.target) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : ''); } });
+    }
+    renderChatSubmitButton(state) {
+        return index.h("input", { type: "submit", disabled: state.disabled, value: state.label });
+    }
+    renderChatPanel(window, form) {
+        return index.h("div", { style: { width: '320px', maxWidth: '90vw', border: '1px solid #888', borderRadius: '8px', background: '#fff', color: '#000' } }, window, form);
+    }
 }
 
 function renderValidationResult(validationResult, serverSideError) {

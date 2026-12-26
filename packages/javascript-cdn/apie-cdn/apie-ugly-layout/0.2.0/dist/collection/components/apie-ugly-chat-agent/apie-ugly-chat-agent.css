@@ -1,0 +1,7 @@
+apie-ugly-chat-agent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  display: block;
+}

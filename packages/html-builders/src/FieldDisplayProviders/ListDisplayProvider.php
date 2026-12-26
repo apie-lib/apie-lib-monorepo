@@ -73,9 +73,8 @@ final class ListDisplayProvider implements FieldDisplayComponentProviderInterfac
         }
         /** @var array<string, mixed> $detailComponents */
         $detailComponents = [];
-        $childContext = $context->createChildContext('_');
         foreach ($object as $key => $value) {
-            $detailComponents[$key] = $childContext->createComponentFor($value);
+            $detailComponents[$key] = $context->createChildContext((string) $key)->createComponentFor($value);
         }
         return new SegmentDisplay($detailComponents, showKeys: false);
     }

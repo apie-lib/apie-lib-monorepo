@@ -60,7 +60,7 @@ export class ApieFormMap {
             label: 'Add',
             onRowAdd: () => this.onAddItemMap()
         });
-        return (h(Host, { key: 'fc820ed3e19c8ab1b92edc7179fb3de02b92b22e' }, h("div", { key: '8593dbc859c7bfb6de02cf28dbc4436f2f87b4f4' }, this.subElements.filter((subElement) => {
+        return (h(Host, { key: '5cb22db6b6cc858674cbdca0cd26bc279593406d' }, h("div", { key: 'e5f3d7dd09409e29a23212e47411e3c109fb8459' }, this.subElements.filter((subElement) => {
             return !Array.isArray(subElement) || subElement.length > 0;
         }).map((subElement, index) => {
             return this.renderInfo.renderListOrMapRow({

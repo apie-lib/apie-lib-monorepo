@@ -1,6 +1,7 @@
 <?php
 namespace Apie\HtmlBuilders\Factories;
 
+use Apie\Cms\ChatAgent\ChatAgentSettings;
 use Apie\Cms\MenuStructure\MainMenuBuilder;
 use Apie\Core\Actions\ActionResponse;
 use Apie\Core\Attributes\Context;
@@ -25,6 +26,7 @@ use Apie\HtmlBuilders\Components\Forms\PolymorphicForm;
 use Apie\HtmlBuilders\Components\Forms\RemoveConfirm;
 use Apie\HtmlBuilders\Components\Layout;
 use Apie\HtmlBuilders\Components\Layout\BlankPage;
+use Apie\HtmlBuilders\Components\Layout\ChatAgent;
 use Apie\HtmlBuilders\Components\Layout\MenuItem;
 use Apie\HtmlBuilders\Components\Resource\Detail;
 use Apie\HtmlBuilders\Components\Resource\FilterColumns;
@@ -52,7 +54,8 @@ class ComponentFactory
         private readonly FieldDisplayComponentFactory $fieldDisplayComponentFactory,
         private readonly ResourceActionFactory $resourceActionFactory,
         private readonly ?MainMenuBuilder $mainMenuFactory = null,
-        ?ColumnSelector $columnSelector = null
+        ?ColumnSelector $columnSelector = null,
+        private readonly ?ChatAgentSettings $chatAgentSettings = null,
     ) {
         $this->columnSelector = $columnSelector ?? new ColumnSelector();
     }
@@ -68,7 +71,8 @@ class ComponentFactory
     public function createResource(
         ActionResponse $actionResponse,
         ReflectionClass $className,
-        ?BoundedContextId $boundedContextId
+        ?BoundedContextId $boundedContextId,
+        LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
         assert($actionResponse->result instanceof EntityInterface);
         $id = $actionResponse->apieContext->getContext(ContextConstants::RESOURCE_ID);
@@ -95,7 +99,8 @@ class ComponentFactory
                 $actionResponse->result,
                 $resourceActionList,
                 $this->fieldDisplayComponentFactory->createDisplayFor($actionResponse->result, $actionResponse->apieContext)
-            )
+            ),
+            $layoutEnum
         );
     }
 
@@ -105,7 +110,8 @@ class ComponentFactory
     public function createResourceOverview(
         ActionResponse $actionResponse,
         ReflectionClass $className,
-        ?BoundedContextId $boundedContextId
+        ?BoundedContextId $boundedContextId,
+        LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
         assert($actionResponse->result instanceof PaginatedResult);
         $listData = Utils::toArray($actionResponse->getResultAsNativeData()['list']);
@@ -130,7 +136,8 @@ class ComponentFactory
             BrowserTitle::createResourceOverview($boundedContextId, $className),
             $boundedContextId,
             $actionResponse->apieContext,
-            new Overview($listData, $columns, $actionList, $pagination)
+            new Overview($listData, $columns, $actionList, $pagination),
+            $layoutEnum
         );
     }
 
@@ -177,6 +184,7 @@ class ComponentFactory
             $configuration,
             $contents,
             $menu ? new MenuItem($menu, [], 0, 0, $configuration->getContextUrl('/')) : new RawContents('No menu?'),
+            $this->chatAgentSettings?->isEnabled() ? new ChatAgent($this->chatAgentSettings->getEndpointUrl()) : null,
         );
     }
 

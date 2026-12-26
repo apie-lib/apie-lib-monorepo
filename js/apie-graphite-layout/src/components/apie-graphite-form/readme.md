@@ -37,6 +37,7 @@
 - gr-menu-item
 - gr-button
 - gr-field-group
+- apie-markdown-render
 
 ### Graph
 ```mermaid
@@ -51,6 +52,7 @@ graph TD;
   apie-graphite-form --> gr-menu-item
   apie-graphite-form --> gr-button
   apie-graphite-form --> gr-field-group
+  apie-graphite-form --> apie-markdown-render
   apie-form --> apie-single-input
   apie-form --> apie-form-map
   apie-form --> apie-form-select
@@ -69,6 +71,7 @@ graph TD;
   apie-file-preview --> apie-markdown-preview
   apie-file-preview --> apie-code-preview
   apie-file-preview --> apie-xlsx-preview
+  apie-markdown-preview --> apie-markdown-render
   gr-select --> gr-tag
   gr-select --> gr-dropdown
   gr-select --> gr-menu

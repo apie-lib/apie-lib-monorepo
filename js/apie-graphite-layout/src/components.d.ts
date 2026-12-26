@@ -8,6 +8,12 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { NestedRecord, Primitive, SubmitField } from "apie-form-elements/dist/types/components";
 export { NestedRecord, Primitive, SubmitField } from "apie-form-elements/dist/types/components";
 export namespace Components {
+    /**
+     * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+     */
+    interface ApieGraphiteChatAgent {
+        "endpoint": string;
+    }
     interface ApieGraphiteForm {
         "initialValue"?: NestedRecord<SubmitField>;
         /**
@@ -38,6 +44,15 @@ export namespace Components {
     }
 }
 declare global {
+    /**
+     * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+     */
+    interface HTMLApieGraphiteChatAgentElement extends Components.ApieGraphiteChatAgent, HTMLStencilElement {
+    }
+    var HTMLApieGraphiteChatAgentElement: {
+        prototype: HTMLApieGraphiteChatAgentElement;
+        new (): HTMLApieGraphiteChatAgentElement;
+    };
     interface HTMLApieGraphiteFormElement extends Components.ApieGraphiteForm, HTMLStencilElement {
     }
     var HTMLApieGraphiteFormElement: {
@@ -57,12 +72,21 @@ declare global {
         new (): HTMLApieGraphiteValidationErrorElement;
     };
     interface HTMLElementTagNameMap {
+        "apie-graphite-chat-agent": HTMLApieGraphiteChatAgentElement;
         "apie-graphite-form": HTMLApieGraphiteFormElement;
         "apie-graphite-test": HTMLApieGraphiteTestElement;
         "apie-graphite-validation-error": HTMLApieGraphiteValidationErrorElement;
     }
 }
 declare namespace LocalJSX {
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+
+    /**
+     * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+     */
+    interface ApieGraphiteChatAgent {
+        "endpoint": string;
+    }
     interface ApieGraphiteForm {
         "initialValue"?: NestedRecord<SubmitField>;
         /**
@@ -92,12 +116,16 @@ declare namespace LocalJSX {
         "valid"?: boolean;
     }
 
+    interface ApieGraphiteChatAgentAttributes {
+        "endpoint": string;
+    }
     interface ApieGraphiteValidationErrorAttributes {
         "message": string;
         "valid": boolean;
     }
 
     interface IntrinsicElements {
+        "apie-graphite-chat-agent": Omit<ApieGraphiteChatAgent, keyof ApieGraphiteChatAgentAttributes> & { [K in keyof ApieGraphiteChatAgent & keyof ApieGraphiteChatAgentAttributes]?: ApieGraphiteChatAgent[K] } & { [K in keyof ApieGraphiteChatAgent & keyof ApieGraphiteChatAgentAttributes as `attr:${K}`]?: ApieGraphiteChatAgentAttributes[K] } & { [K in keyof ApieGraphiteChatAgent & keyof ApieGraphiteChatAgentAttributes as `prop:${K}`]?: ApieGraphiteChatAgent[K] } & OneOf<"endpoint", ApieGraphiteChatAgent["endpoint"], ApieGraphiteChatAgentAttributes["endpoint"]>;
         "apie-graphite-form": ApieGraphiteForm;
         "apie-graphite-test": ApieGraphiteTest;
         "apie-graphite-validation-error": Omit<ApieGraphiteValidationError, keyof ApieGraphiteValidationErrorAttributes> & { [K in keyof ApieGraphiteValidationError & keyof ApieGraphiteValidationErrorAttributes]?: ApieGraphiteValidationError[K] } & { [K in keyof ApieGraphiteValidationError & keyof ApieGraphiteValidationErrorAttributes as `attr:${K}`]?: ApieGraphiteValidationErrorAttributes[K] } & { [K in keyof ApieGraphiteValidationError & keyof ApieGraphiteValidationErrorAttributes as `prop:${K}`]?: ApieGraphiteValidationError[K] };
@@ -107,6 +135,10 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * Renders the apie-chat-agent of apie-form-elements with the look of this layout.
+             */
+            "apie-graphite-chat-agent": LocalJSX.IntrinsicElements["apie-graphite-chat-agent"] & JSXBase.HTMLAttributes<HTMLApieGraphiteChatAgentElement>;
             "apie-graphite-form": LocalJSX.IntrinsicElements["apie-graphite-form"] & JSXBase.HTMLAttributes<HTMLApieGraphiteFormElement>;
             "apie-graphite-test": LocalJSX.IntrinsicElements["apie-graphite-test"] & JSXBase.HTMLAttributes<HTMLApieGraphiteTestElement>;
             "apie-graphite-validation-error": LocalJSX.IntrinsicElements["apie-graphite-validation-error"] & JSXBase.HTMLAttributes<HTMLApieGraphiteValidationErrorElement>;

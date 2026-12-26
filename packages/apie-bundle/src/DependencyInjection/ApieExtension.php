@@ -165,8 +165,11 @@ final class ApieExtension extends Extension
         $container->setParameter('apie.scan_bounded_contexts', $config['scan_bounded_contexts'] ?? []);
         $container->setParameter('apie.storage', $config['storage'] ? : [['class' => InlineStorage::class]]);
         $container->setParameter('apie.datalayers', $config['datalayers'] ?? []);
+        $container->setParameter('apie.enable_mcp_server', (bool) ($config['enable_mcp_server'] ?? false));
+        $container->setParameter('apie.enable_ai_instructor', (bool) ($config['enable_ai_instructor'] ?? false));
         $container->setParameter('apie.ai.base_url', $config['ai']['base_url'] ?? 'http://ollama:11434');
         $container->setParameter('apie.ai.api_key', $config['ai']['api_key'] ?? 'No key');
+        $container->setParameter('apie.ai.chat_model', $config['ai']['chat_model'] ?? 'gpt-4o-mini');
         $container->setParameter('apie.cms.max_stored_form_states', $config['cms']['max_stored_form_states'] ?? FormStateStorage::DEFAULT_MAX_ENTRIES);
         $container->setParameter('apie.cms.asset_folders', $config['cms']['asset_folders'] ?? []);
         $container->setParameter('apie.cms.dashboard_template', $config['cms']['dashboard_template'] ?? '@Apie/dashboard.html.twig');

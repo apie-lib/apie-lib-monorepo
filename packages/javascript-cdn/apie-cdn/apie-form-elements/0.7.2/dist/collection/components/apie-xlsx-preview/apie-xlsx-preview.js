@@ -19,7 +19,7 @@ export class ApieXlsxPreview {
         });
     }
     render() {
-        return (h(Host, { key: '9505a7499dad9decb1d8f0965fcba0d1a989d5b0' }, h("div", { key: '5ebb7538ab1d06453541a13a022cf7a824dc2ffc', ref: el => this.container = el })));
+        return (h(Host, { key: 'b5a816a455f7767517dddc98902b77c3a8720099' }, h("div", { key: '66134a76c876de0a15e7a2e8d2c8db233502a0b7', ref: el => this.container = el })));
     }
     static get is() { return "apie-xlsx-preview"; }
     static get encapsulation() { return "shadow"; }

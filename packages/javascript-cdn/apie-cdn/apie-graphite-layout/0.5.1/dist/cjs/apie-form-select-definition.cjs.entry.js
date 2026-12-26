@@ -59,7 +59,7 @@ const ApieFormSelectDefinition = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '2cfebbc63058bfe857e6ba1520e3bf2caa0e1a7d' }, index.h("slot", { key: '8534643674f3eb333a86c599781dbacf831aad13' })));
+        return (index.h(index.Host, { key: 'bcedc189095b666a5e72ca190266aae1520e7291' }, index.h("slot", { key: 'a2883731c4ec70e8a01ab946e330c4c32bfc4d81' })));
     }
     get el() { return index.getElement(this); }
 };

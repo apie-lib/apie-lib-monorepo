@@ -1,1 +1,1 @@
-import{S as s,d as o}from"./p-IFqisWFJ.js";const p=s,r=o;export{p as IonSelectPopover,r as defineCustomElement}
+import{S as o,d as s}from"./p-DtSdg3iy.js";const t=o,p=s;export{t as IonSelectPopover,p as defineCustomElement}

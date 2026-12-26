@@ -3006,6 +3006,13 @@ return array(
     'Reference' => '[ATSC]',
     'Active' => true,
   ),
+  'application/rpki-aspa' =>
+  array(
+    'Name' => 'rpki-aspa',
+    'Template' => 'application/rpki-aspa',
+    'Reference' => '[RFC-ietf-sidrops-aspa-profile-34]',
+    'Active' => true,
+  ),
   'application/rpki-ccr' =>
   array(
     'Name' => 'rpki-ccr',
@@ -4046,7 +4053,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.5gnas',
     'Template' => 'application/vnd.3gpp.5gnas',
-    'Reference' => '[_3GPP]; [Jones_Lu_Yunjie]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.5gsa2x' =>
@@ -4095,14 +4102,14 @@ return array(
   array(
     'Name' => 'vnd.3gpp.crs+xml',
     'Template' => 'application/vnd.3gpp.crs+xml',
-    'Reference' => '[Xu_Chen]',
+    'Reference' => '[Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.current-location-discovery+xml' =>
   array(
     'Name' => 'vnd.3gpp.current-location-discovery+xml',
     'Template' => 'application/vnd.3gpp.current-location-discovery+xml',
-    'Reference' => '[Peter_Leis]',
+    'Reference' => '[Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.gmop+xml' =>
@@ -4116,7 +4123,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.gtpc',
     'Template' => 'application/vnd.3gpp.gtpc',
-    'Reference' => '[_3GPP]; [Yang_Yong]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.interworking-data' =>
@@ -4130,7 +4137,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.lpp',
     'Template' => 'application/vnd.3gpp.lpp',
-    'Reference' => '[_3GPP]; [Jones_Lu_Yunjie]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.mc-signalling-ear' =>
@@ -4368,7 +4375,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.ngap',
     'Template' => 'application/vnd.3gpp.ngap',
-    'Reference' => '[_3GPP]; [Yang_Yong]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.pfcp' =>
@@ -4410,7 +4417,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.s1ap',
     'Template' => 'application/vnd.3gpp.s1ap',
-    'Reference' => '[_3GPP]; [Yang_Yong]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.seal-app-comm-requirements-info+xml' =>
@@ -4445,7 +4452,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.seal-info+xml',
     'Template' => 'application/vnd.3gpp.seal-info+xml',
-    'Reference' => '[_3GPP]; [Christian_Herrero-Veron]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.seal-location-info+cbor' =>
@@ -4459,14 +4466,14 @@ return array(
   array(
     'Name' => 'vnd.3gpp.seal-location-info+xml',
     'Template' => 'application/vnd.3gpp.seal-location-info+xml',
-    'Reference' => '[_3GPP]; [Christian_Herrero-Veron]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.seal-mbms-usage-info+xml' =>
   array(
     'Name' => 'vnd.3gpp.seal-mbms-usage-info+xml',
     'Template' => 'application/vnd.3gpp.seal-mbms-usage-info+xml',
-    'Reference' => '[_3GPP]; [Christian_Herrero-Veron]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.seal-mbs-usage-info+xml' =>
@@ -4480,7 +4487,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.seal-network-QoS-management-info+xml',
     'Template' => 'application/vnd.3gpp.seal-network-QoS-management-info+xml',
-    'Reference' => '[_3GPP]; [Christian_Herrero-Veron]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.seal-network-resource-info+cbor' =>
@@ -4508,7 +4515,7 @@ return array(
   array(
     'Name' => 'vnd.3gpp.seal-unicast-info+xml',
     'Template' => 'application/vnd.3gpp.seal-unicast-info+xml',
-    'Reference' => '[_3GPP]; [Christian_Herrero-Veron]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.seal-user-profile-info+xml' =>
@@ -4564,35 +4571,35 @@ return array(
   array(
     'Name' => 'vnd.3gpp.v2x',
     'Template' => 'application/vnd.3gpp.v2x',
-    'Reference' => '[Sang_Min_Park]',
+    'Reference' => '[Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp.vae-info+xml' =>
   array(
     'Name' => 'vnd.3gpp.vae-info+xml',
     'Template' => 'application/vnd.3gpp.vae-info+xml',
-    'Reference' => '[_3GPP]; [Christian_Herrero-Veron]',
+    'Reference' => '[_3GPP]; [Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp2.bcmcsinfo+xml' =>
   array(
     'Name' => 'vnd.3gpp2.bcmcsinfo+xml',
     'Template' => 'application/vnd.3gpp2.bcmcsinfo+xml',
-    'Reference' => '[AC_Mahendran]',
+    'Reference' => '[Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp2.sms' =>
   array(
     'Name' => 'vnd.3gpp2.sms',
     'Template' => 'application/vnd.3gpp2.sms',
-    'Reference' => '[AC_Mahendran]',
+    'Reference' => '[Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3gpp2.tcap' =>
   array(
     'Name' => 'vnd.3gpp2.tcap',
     'Template' => 'application/vnd.3gpp2.tcap',
-    'Reference' => '[AC_Mahendran]',
+    'Reference' => '[Dongwook_Kim]',
     'Active' => true,
   ),
   'application/vnd.3lightssoftware.imagescal' =>
@@ -14428,6 +14435,13 @@ return array(
     'Name' => 'vnd.dxf',
     'Template' => 'image/vnd.dxf',
     'Reference' => '[Jodi_Moline]',
+    'Active' => true,
+  ),
+  'image/vnd.fabrictd.fraw' =>
+  array(
+    'Name' => 'vnd.fabrictd.fraw',
+    'Template' => 'image/vnd.fabrictd.fraw',
+    'Reference' => '[Fabrizio_Piovano]',
     'Active' => true,
   ),
   'image/vnd.fastbidsheet' =>

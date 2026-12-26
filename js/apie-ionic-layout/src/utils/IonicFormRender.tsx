@@ -1,6 +1,6 @@
 import { TextFieldTypes } from '@ionic/core';
 import { h, VNode }  from '@stencil/core';
-import { InputState, FieldWrapperOptions, FallbackRenderInfo, RenderInfo, toString, toArray, toFileList, toEmptyFileList, FormGroupState, FormListRowState, FormListRowAddState, SubmitButtonState, createErrorMessage } from 'apie-form-elements';
+import { InputState, FieldWrapperOptions, FallbackRenderInfo, RenderInfo, toString, toArray, toFileList, toEmptyFileList, FormGroupState, FormListRowState, FormListRowAddState, SubmitButtonState, ChatToggleState, ChatWindowState, ChatMessageState, ChatInputState, ChatSubmitButtonState, createErrorMessage } from 'apie-form-elements';
 import { Constraint } from 'apie-form-elements/dist/types/components';
 
 async function openFileDialog(callback: (newValue: any) => void)
@@ -330,5 +330,57 @@ export class IonicFormRender extends RenderInfo
     public createFieldWrapper()
     {
         return renderFieldRow;
+    }
+
+    public renderChatToggle(state: ChatToggleState): VNode|VNode[] {
+        return <ion-button onClick={() => state.onToggle()}>{state.label}</ion-button>
+    }
+
+    public renderChatPanel(window: VNode|VNode[], form: VNode|VNode[]): VNode|VNode[] {
+        return <ion-card style={{ width: '320px', maxWidth: '90vw', margin: '0 0 8px 0' }}>
+            <ion-card-content style={{ padding: '0' }}>
+                {window}
+                {form}
+            </ion-card-content>
+        </ion-card>
+    }
+
+    public renderChatWindow(state: ChatWindowState, messages: VNode|VNode[]): VNode|VNode[] {
+        return <ion-content
+            style={{ height: '300px', position: 'relative' }}
+            ref={(el) => { if (el) { el.getScrollElement?.().then((scroll: HTMLElement) => scroll.scrollTo({ top: scroll.scrollHeight })); } }}
+        >
+            <ion-list lines="none">
+                {messages}
+                {state.loading && <ion-item><ion-spinner name="dots"></ion-spinner><ion-note>{state.loadingLabel}</ion-note></ion-item>}
+            </ion-list>
+        </ion-content>
+    }
+
+    public renderChatMessage(state: ChatMessageState): VNode|VNode[] {
+        const isUser = state.message.role === 'user';
+        const isMarkdown = !isUser && !state.message.error;
+        return <ion-item key={state.index}>
+            <ion-label class="ion-text-wrap" color={state.message.error ? 'danger' : undefined} style={{ whiteSpace: isMarkdown ? 'normal' : 'pre-wrap', fontWeight: isUser ? 'bold' : 'normal', textAlign: isUser ? 'right' : 'left' }}>
+                {isMarkdown ? <apie-markdown-render markdown={state.message.content}></apie-markdown-render> : state.message.content}
+            </ion-label>
+        </ion-item>
+    }
+
+    public renderChatInput(state: ChatInputState): VNode|VNode[] {
+        return <ion-input
+            style={{ flex: '1' }}
+            fill="outline"
+            type="text"
+            disabled={state.disabled}
+            placeholder={state.placeholder}
+            value={state.value}
+            onIonInput={(ev: any) => state.onInput(ev.detail?.value ?? '')}
+            onKeyDown={(ev: KeyboardEvent) => { if (ev.key === 'Enter') { ev.preventDefault(); state.onSubmit(); } }}
+        ></ion-input>
+    }
+
+    public renderChatSubmitButton(state: ChatSubmitButtonState): VNode|VNode[] {
+        return <ion-button disabled={state.disabled} onClick={() => state.onSubmit()}>{state.label}</ion-button>
     }
 }

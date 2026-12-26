@@ -1,1 +1,1 @@
-import{B as s,d as o}from"./p-DyVnMEAs.js";const p=s,r=o;export{p as IonButton,r as defineCustomElement}
+import{B as o,d as s}from"./p-Da0k1TyI.js";const a=o,p=s;export{a as IonButton,p as defineCustomElement}

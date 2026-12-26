@@ -28,7 +28,7 @@ export class ApieJsonPreview {
         this.onFileChange(this.file);
     }
     render() {
-        return (h(Host, { key: '317439490e4c0f08280e355be779c3a92b8cf8f0' }, h("json-viewer", { key: '3db84dd1986633e3eb6f51228af4be59427ebd90', data: this.data })));
+        return (h(Host, { key: '769f30e78b2fd2c199f2504dc232afb1d0ce6766' }, h("json-viewer", { key: '8d748e316aec0435066149d71c2bb35d0186a558', data: this.data })));
     }
     static get is() { return "apie-json-preview"; }
     static get encapsulation() { return "shadow"; }

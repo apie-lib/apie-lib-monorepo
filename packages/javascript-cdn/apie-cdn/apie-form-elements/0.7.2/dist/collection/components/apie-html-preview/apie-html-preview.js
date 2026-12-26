@@ -22,7 +22,7 @@ export class ApieHtmlPreview {
         });
     }
     render() {
-        return (h(Host, { key: '8a4ca02a8d741ae34025d8358eb26741b6ac7b11' }, this.contents && h("iframe", { key: '30ea181920cdeecfe897d2f7003414d182d7481a', src: this.contents, sandbox: "allow-scripts" })));
+        return (h(Host, { key: '7f97e1543c4307dbf0be4a9181664961bfeb2afe' }, this.contents && h("iframe", { key: '3f352353b9ce3aa6deb3d6ea668668071ca39efa', src: this.contents, sandbox: "allow-scripts" })));
     }
     static get is() { return "apie-html-preview"; }
     static get encapsulation() { return "shadow"; }

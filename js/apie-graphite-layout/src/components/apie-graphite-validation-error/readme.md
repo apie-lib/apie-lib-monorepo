@@ -17,12 +17,14 @@
 
 ### Used by
 
+ - [apie-graphite-chat-agent](../apie-graphite-chat-agent)
  - [apie-graphite-form](../apie-graphite-form)
  - [apie-graphite-test](../apie-graphite-test)
 
 ### Graph
 ```mermaid
 graph TD;
+  apie-graphite-chat-agent --> apie-graphite-validation-error
   apie-graphite-form --> apie-graphite-validation-error
   apie-graphite-test --> apie-graphite-validation-error
   style apie-graphite-validation-error fill:#f9f,stroke:#333,stroke-width:4px

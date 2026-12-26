@@ -1,5 +1,6 @@
 {
   "entries": [
+    "components/apie-graphite-chat-agent/apie-graphite-chat-agent.js",
     "components/apie-graphite-form/apie-graphite-form.js",
     "components/apie-graphite-test/apie-graphite-test.js",
     "components/apie-graphite-validation-error/apie-graphite-validation-error.js"
@@ -47,6 +48,7 @@
         "apie-3ds-preview",
         "apie-archive-preview",
         "apie-audio-preview",
+        "apie-chat-agent",
         "apie-code-preview",
         "apie-combobox-input",
         "apie-constraint-check-definition",
@@ -66,6 +68,7 @@
         "apie-image-preview",
         "apie-json-preview",
         "apie-markdown-preview",
+        "apie-markdown-render",
         "apie-midi-preview",
         "apie-pdf-preview",
         "apie-php-date-input",

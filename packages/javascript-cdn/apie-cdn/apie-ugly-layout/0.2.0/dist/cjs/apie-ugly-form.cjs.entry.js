@@ -1,9 +1,9 @@
 'use strict';
 
 var index = require('./index-CaPCHSBp.js');
-var UglyFormRender = require('./UglyFormRender-C4kvb0lP.js');
+var UglyFormRender = require('./UglyFormRender-kkwyWE4H.js');
 var FormDefinition = require('./FormDefinition-DhPMeMHY.js');
-require('./FallbackRenderInfo-BZUENYXD.js');
+require('./FallbackRenderInfo-C3pbVcKp.js');
 
 const apieUglyFormCss = () => `:host{display:block}form{max-height:50px;aspect-ratio:0.5}`;
 

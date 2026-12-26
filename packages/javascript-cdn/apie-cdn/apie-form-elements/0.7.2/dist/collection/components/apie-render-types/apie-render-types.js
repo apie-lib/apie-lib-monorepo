@@ -150,7 +150,7 @@ export class ApieRenderTypes {
         return res;
     }
     render() {
-        return (h(Host, { key: '8ad0704d2258e00e325ce51adf385e7a330f8eb7', id: 'a' + String(this.date).replace(/[\s\+\-\(\):]/g, '') }, this.csrfToken && h("input", { key: '42dc8f53561dceb34a3686ab9638184f5ebbf7df', type: "hidden", name: "_csrf", value: this.csrfToken }), this.getInternalFields().map(renderHiddenField), this.getSubmitFields().map(renderHiddenField), this.getHiddenFields().map(renderHiddenField)));
+        return (h(Host, { key: '75c46a5b19726a0937c67a3bd3c05af399c5e41a', id: 'a' + String(this.date).replace(/[\s\+\-\(\):]/g, '') }, this.csrfToken && h("input", { key: 'ed91ac9319a4e01ca0a7ef76f347d2e4286358fe', type: "hidden", name: "_csrf", value: this.csrfToken }), this.getInternalFields().map(renderHiddenField), this.getSubmitFields().map(renderHiddenField), this.getHiddenFields().map(renderHiddenField)));
     }
     static get is() { return "apie-render-types"; }
     static get encapsulation() { return "scoped"; }

@@ -1,5 +1,5 @@
 import { r as registerInstance, e as createEvent, h, H as Host } from './index-DbNvqFqw.js';
-import { F as FallbackRenderInfo } from './FallbackRenderInfo-DvgmzKS5.js';
+import { F as FallbackRenderInfo } from './FallbackRenderInfo-dVaw1jU0.js';
 import { b as toFileList, t as toString } from './FormDefinition-y6-YhZJS.js';
 
 const apieFormMapCss = () => `:host{display:block;width:100%;height:100%;box-sizing:border-box}`;
@@ -67,7 +67,7 @@ const ApieFormMap = class {
             label: 'Add',
             onRowAdd: () => this.onAddItemMap()
         });
-        return (h(Host, { key: 'fc820ed3e19c8ab1b92edc7179fb3de02b92b22e' }, h("div", { key: '8593dbc859c7bfb6de02cf28dbc4436f2f87b4f4' }, this.subElements.filter((subElement) => {
+        return (h(Host, { key: '5cb22db6b6cc858674cbdca0cd26bc279593406d' }, h("div", { key: 'e5f3d7dd09409e29a23212e47411e3c109fb8459' }, this.subElements.filter((subElement) => {
             return !Array.isArray(subElement) || subElement.length > 0;
         }).map((subElement, index) => {
             return this.renderInfo.renderListOrMapRow({
@@ -157,7 +157,7 @@ const ApieFormSelect = class {
         });
     }
     render() {
-        return (h(Host, { key: 'fede908b2233fc28da3128abaf85b543106ef679' }, h("div", { key: 'e29bdf07326045c8d03d1f7e7537c5683826125f' }, this.renderSelect(), h("slot", { key: '4b85cdb230a5c083b7e4029b945d7d1832ed643a' }))));
+        return (h(Host, { key: 'e90b552a6034500062583d87e8770e4867aa433e' }, h("div", { key: '435f816393bdf1230ec1c8f28e4145643403d02b' }, this.renderSelect(), h("slot", { key: '6eac3f34208258a704aef5c6b046f427372a63a7' }))));
     }
     static get watchers() { return {
         "internalState": [{
@@ -324,7 +324,7 @@ const ApieRenderTypes = class {
         return res;
     }
     render() {
-        return (h(Host, { key: '8ad0704d2258e00e325ce51adf385e7a330f8eb7', id: 'a' + String(this.date).replace(/[\s\+\-\(\):]/g, '') }, this.csrfToken && h("input", { key: '42dc8f53561dceb34a3686ab9638184f5ebbf7df', type: "hidden", name: "_csrf", value: this.csrfToken }), this.getInternalFields().map(renderHiddenField), this.getSubmitFields().map(renderHiddenField), this.getHiddenFields().map(renderHiddenField)));
+        return (h(Host, { key: '75c46a5b19726a0937c67a3bd3c05af399c5e41a', id: 'a' + String(this.date).replace(/[\s\+\-\(\):]/g, '') }, this.csrfToken && h("input", { key: 'ed91ac9319a4e01ca0a7ef76f347d2e4286358fe', type: "hidden", name: "_csrf", value: this.csrfToken }), this.getInternalFields().map(renderHiddenField), this.getSubmitFields().map(renderHiddenField), this.getHiddenFields().map(renderHiddenField)));
     }
 };
 ApieRenderTypes.style = apieRenderTypesCss();
@@ -405,7 +405,7 @@ const ApieSingleInput = class {
         });
     }
     render() {
-        return (h(Host, { key: '1d26bed49eea70f96fa6a25dad2f62c34046a6d0' }, this.renderInput(), h("slot", { key: '5b01e866e22b3fd0bb23b493a9336dff26e12066' })));
+        return (h(Host, { key: '783a09fc28355885ff4c29816d655a4e71476428' }, this.renderInput(), h("slot", { key: 'd3508634c188caee3da704ee2227696bfc9587d8' })));
     }
 };
 ApieSingleInput.style = apieSingleInputCss();

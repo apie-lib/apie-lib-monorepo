@@ -15,7 +15,8 @@ use Symfony\Component\Console\Question\Question;
 class AiPlaygroundCommand extends Command
 {
     public function __construct(
-        private readonly AiInstructor $aiInstructor
+        private readonly AiInstructor $aiInstructor,
+        private readonly ?string $defaultModel = null
     ) {
         parent::__construct();
     }
@@ -38,7 +39,7 @@ class AiPlaygroundCommand extends Command
             'model',
             null,
             InputOption::VALUE_OPTIONAL,
-            'LLM model picked'
+            'LLM model picked' . ($this->defaultModel ? ' (default: ' . $this->defaultModel . ')' : '')
         );
         $this->addOption(
             'type',
@@ -69,7 +70,7 @@ class AiPlaygroundCommand extends Command
 
             $userPrompt = $helper->ask($input, $output, $question);
         }
-        $model = (string) $input->getOption('model');
+        $model = (string) $input->getOption('model') ?: (string) $this->defaultModel;
         if (!$model) {
             $question = new Question(
                 'Please enter a llm model name',

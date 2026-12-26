@@ -230,6 +230,15 @@ return array(
     'Prefix' => 'blo',
     'Comments' => 'Balanka is one of 19 Anii dialects.',
   ),
+  'barese' =>
+  array(
+    'Active' => true,
+    'Type' => 'variant',
+    'Subtag' => 'barese',
+    'Description' => 'Barese dialect of Bari',
+    'Added' => '2026-12-19',
+    'Prefix' => 'nap',
+  ),
   'barla' =>
   array(
     'Active' => true,

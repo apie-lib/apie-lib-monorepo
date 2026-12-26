@@ -139,7 +139,7 @@ const fileRenderers = [
         render(f) {
             return h("apie-xlsx-preview", { file: f });
         },
-        icon: 'calculator_outline'
+        icon: 'calculator-outline'
     },
     // Any other text/* file (csv, markdown, css, ...); must stay last as a fallback
     {
@@ -213,7 +213,6 @@ export class ApieFilePreview {
         }
     }
     async loadLink() {
-        var _a;
         const request = ++this.loadRequest;
         this.loadFailed = false;
         if (!this.link) {
@@ -234,7 +233,7 @@ export class ApieFilePreview {
             const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
             const path = new URL(this.link, document.baseURI).pathname;
             const name = match ? decodeURIComponent(match[1]) : (decodeURIComponent(path.split('/').pop() || '') || 'download');
-            const type = blob.type || ((_a = response.headers.get('Content-Type')) === null || _a === void 0 ? void 0 : _a.split(';')[0]) || '';
+            const type = (blob.type || response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
             this.file = new File([blob], name, { type });
             this.onFileChange(this.file);
         }
@@ -264,7 +263,6 @@ export class ApieFilePreview {
             }
             return supported;
         });
-        console.log(newFile === null || newFile === void 0 ? void 0 : newFile.type);
         if ((_a = this.file) === null || _a === void 0 ? void 0 : _a.type) {
             Promise.resolve((_b = window.ImageDecoder) === null || _b === void 0 ? void 0 : _b.isTypeSupported((_c = this.file) === null || _c === void 0 ? void 0 : _c.type)).then((imageSupport) => {
                 if (imageSupport) {
@@ -290,14 +288,14 @@ export class ApieFilePreview {
         this.fileChange.emit(null);
     }
     render() {
-        return (h(Host, { key: '4bdac305c828006d1da4a48dda8f7e1d5d6503f0' }, h("div", { key: '68b90d88702e1adbfb090f70a1c7f9fcd35a7ae5', class: { block: true, dragging: this.dragging }, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, this.dragging && h("div", { key: '2bc180ded3c6f0e34f44cb541524e0ef242ab62c', class: "drop-overlay" }, this.dropText), h("div", { key: '230eec3e42942854ad6a2a15211b43222bfecd8c', class: "content" }, this.file && h("div", { key: '9ab8df1f353b0d97b69ce92235a51a9c2b80a1f0', class: "file" }, h("span", { key: 'c053f405b1f04b4d978ba83c798992b0179a1e8a', class: "icon" }, h("slot", { key: 'a89cdaeabb0010b0f3e24e29a57ccc2c870903a5', name: "icon" }, h("ion-icon", { key: 'a78a1968eb4bfa67bddab406606c7b7cf88a4fb0', name: this.icon }))), h("span", { key: '4665745ad7ca418d864e37e407d8d8d0115a5546', class: "file-name" }, this.file.name)), !this.file && h("div", { key: '26db463789b61e8b5913d9622f1b4d258529d7da', class: { empty: true, error: this.loadFailed } }, this.loading ? this.loadingText : this.loadFailed ? this.loadErrorText : this.noFileText), h("div", { key: 'd512325b2a5e3bd0afdaf8e4ac8e7d2bea63316f', class: "actions" }, this.uploadable && h("span", { key: '20ad1d41c681960231256a79eae77c23b3317bf5' }, h("input", { key: '3a3eff2a90cb06463f13cfc75572c2a51b1eebe7', type: "file", hidden: true, ref: (el) => (this.fileInput = el), onChange: (e) => {
+        return (h(Host, { key: 'b3fa4f25508a19ecb2093d2ddc3de3a4afe5390a' }, h("div", { key: '1b43d41d0728ce936295b873ee259391035fd982', class: { block: true, dragging: this.dragging }, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, this.dragging && h("div", { key: '473bef8f56e41550160d79d189839c2dc5451fca', class: "drop-overlay" }, this.dropText), h("div", { key: '2b69b1fe09054560183923d8e1f788f2ebd5f9d5', class: "content" }, this.file && h("div", { key: '474790e97273cc05494798c7c84366ee26ead313', class: "file" }, h("span", { key: '6e65fdf3f138ff92e3c80a47aa5efd7b566afe01', class: "icon" }, h("slot", { key: '9c6d08ac567a602e4642c7d8e85391f19f53a14b', name: "icon" }, h("ion-icon", { key: '05d8b21d74bb016b683d8971a4d6bc940420f26b', name: this.icon }))), h("span", { key: '0112a7168d78cdc693712c0b3aa737001322d5ed', class: "file-name" }, this.file.name)), !this.file && h("div", { key: '6cd3a5be984613864cf0872997080c7005da9767', class: { empty: true, error: this.loadFailed } }, this.loading ? this.loadingText : this.loadFailed ? this.loadErrorText : this.noFileText), h("div", { key: '29aaa9efbf1d5956b94c5f432dd1d201d3f817d3', class: "actions" }, this.uploadable && h("span", { key: '62cc3a6e3576ca755548f888959e4ff2f9fd5aca' }, h("input", { key: '2ab6ee6b128f8b9b40e97264993e06f8c3b27e2c', type: "file", hidden: true, ref: (el) => (this.fileInput = el), onChange: (e) => {
                 var _a;
                 const input = e.target;
                 this.selectFile((_a = input.files) === null || _a === void 0 ? void 0 : _a[0]);
                 input.value = '';
             } }), this.file
             ? h("button", { type: "button", class: "icon-button", title: this.replaceText, "aria-label": this.replaceText, onClick: () => { var _a; return (_a = this.fileInput) === null || _a === void 0 ? void 0 : _a.click(); } }, h("ion-icon", { name: "cloud-upload-outline" }))
-            : h("button", { type: "button", class: "secondary", onClick: () => { var _a; return (_a = this.fileInput) === null || _a === void 0 ? void 0 : _a.click(); } }, h("ion-icon", { name: "cloud-upload-outline" }), " ", this.uploadText)), this.renderPreview && h("button", { key: '2ce3d7d55767ae70835fc7b69a0a47b6140b23a8', type: "button", onClick: () => this.openPreview = !this.openPreview }, this.openPreview ? this.hidePreviewText : this.previewText), this.uploadable && this.file && h("button", { key: '097792ee47e3a85f8f4950e905b32e3084a0aa60', type: "button", class: "icon-button", title: this.removeText, "aria-label": this.removeText, onClick: () => this.removeFile() }, h("ion-icon", { key: 'b5d74eec848536033ff1f368c48bf237dd590d02', name: "close-outline" })))), this.openPreview && h("div", { key: 'd8aa41d878e631ca37436bfd4f60324e37263059', class: "preview" }, this.renderPreview && this.renderPreview(this.file)))));
+            : h("button", { type: "button", class: "secondary", onClick: () => { var _a; return (_a = this.fileInput) === null || _a === void 0 ? void 0 : _a.click(); } }, h("ion-icon", { name: "cloud-upload-outline" }), " ", this.uploadText)), this.renderPreview && h("button", { key: 'f2962dc6276fc2f39201bf155fc68982e75444b7', type: "button", onClick: () => this.openPreview = !this.openPreview }, this.openPreview ? this.hidePreviewText : this.previewText), this.uploadable && this.file && h("button", { key: 'dbefe6f90dbdf2e637d76b5e46405a7325923237', type: "button", class: "icon-button", title: this.removeText, "aria-label": this.removeText, onClick: () => this.removeFile() }, h("ion-icon", { key: 'd60b99fef7c87a73210dfdbdce64ba01231a1346', name: "close-outline" })))), this.openPreview && h("div", { key: '5fb04af510c85e8f09417affe37d9be8aad151c4', class: "preview" }, this.renderPreview && this.renderPreview(this.file)))));
     }
     static get is() { return "apie-file-preview"; }
     static get encapsulation() { return "shadow"; }

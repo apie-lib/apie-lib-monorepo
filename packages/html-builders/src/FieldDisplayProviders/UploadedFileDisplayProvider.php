@@ -3,8 +3,7 @@ namespace Apie\HtmlBuilders\FieldDisplayProviders;
 
 use Apie\Core\ContextConstants;
 use Apie\Core\Entities\EntityInterface;
-use Apie\Core\FileStorage\StoredFile;
-use Apie\HtmlBuilders\Components\Resource\FieldDisplay\LinkDisplay;
+use Apie\HtmlBuilders\Components\Resource\FieldDisplay\FilePreviewDisplay;
 use Apie\HtmlBuilders\FieldDisplayBuildContext;
 use Apie\HtmlBuilders\Interfaces\ComponentInterface;
 use Apie\HtmlBuilders\Interfaces\FieldDisplayComponentProviderInterface;
@@ -20,21 +19,9 @@ final class UploadedFileDisplayProvider implements FieldDisplayComponentProvider
     }
     public function createComponentFor(mixed $object, FieldDisplayBuildContext $context): ComponentInterface
     {
-        $text = null;
-        if ($object instanceof UploadedFileInterface) {
-            $text = $object->getClientFilename();
-            if (null === $text && $object instanceof StoredFile) {
-                $text = $object->getServerPath();
-            }
-            $size = $object->getSize();
-            if ($size !== null) {
-                $text .= ' (' . $size . ' bytes)';
-            }
-        }
-        $text ??= 'download';
         $resource = $context->getResource();
         assert($resource instanceof EntityInterface);
         $resourceName = (new ReflectionClass($context->getApieContext()->getContext(ContextConstants::RESOURCE_NAME)))->getShortName();
-        return new LinkDisplay($text, '../action/' . $resourceName . '/' . $resource->getId()->toNative() . '/download/' . implode('/', $context->getVisitedNodes()));
+        return new FilePreviewDisplay('../action/' . $resourceName . '/' . $resource->getId()->toNative() . '/download/' . implode('/', $context->getVisitedNodes()));
     }
 }

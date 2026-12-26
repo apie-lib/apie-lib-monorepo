@@ -7,6 +7,6 @@ describe('apie-markdown-preview', () => {
       components: [ApieMarkdownPreview],
       html: `<apie-markdown-preview></apie-markdown-preview>`,
     });
-    expect(page.root.shadowRoot.querySelector('.markdown')).not.toBeNull();
+    expect(page.root.shadowRoot.querySelector('apie-markdown-render')).not.toBeNull();
   });
 });

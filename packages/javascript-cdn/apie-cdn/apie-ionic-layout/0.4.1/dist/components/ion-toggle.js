@@ -1,1 +1,1 @@
-import{T as o,d as p}from"./p-DSpNS9hA.js";const s=o,r=p;export{s as IonToggle,r as defineCustomElement}
+import{T as o,d as s}from"./p-CXhNkG0K.js";const p=o,r=s;export{p as IonToggle,r as defineCustomElement}

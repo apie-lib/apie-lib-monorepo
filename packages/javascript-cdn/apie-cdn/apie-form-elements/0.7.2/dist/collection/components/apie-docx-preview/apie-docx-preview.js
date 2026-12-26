@@ -19,7 +19,7 @@ export class ApieDocxPreview {
         });
     }
     render() {
-        return (h(Host, { key: 'aa76cc2395c2da1bd0904f21a8c986e2e34f424e' }, h("div", { key: 'f20a9eadd889f9f9dcbddfa95bd4422f5093f1e1', ref: el => this.container = el })));
+        return (h(Host, { key: '63487409706ff57b2403ad44d96b896dc77a0870' }, h("div", { key: '4025198bc1d1c09520957b894e1fe73ef581c578', ref: el => this.container = el })));
     }
     static get is() { return "apie-docx-preview"; }
     static get encapsulation() { return "shadow"; }

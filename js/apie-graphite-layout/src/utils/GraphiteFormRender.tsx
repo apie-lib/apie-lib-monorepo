@@ -1,5 +1,5 @@
 import { h, VNode }  from '@stencil/core';
-import { InputState, FallbackRenderInfo, RenderInfo, toString, toArray, createErrorMessage, SubmitButtonState, FormGroupState, FormListRowState, FormListRowAddState, toFileList, toEmptyFileList, FieldWrapperOptions, isFileData, toFile } from 'apie-form-elements';
+import { InputState, FallbackRenderInfo, RenderInfo, toString, toArray, createErrorMessage, SubmitButtonState, ChatToggleState, ChatMessageState, ChatInputState, ChatSubmitButtonState, FormGroupState, FormListRowState, FormListRowAddState, toFileList, toEmptyFileList, FieldWrapperOptions, isFileData, toFile } from 'apie-form-elements';
 import { Constraint } from 'apie-form-elements/dist/types/components';
 
 async function openFileDialog(callback: (newValue: any) => void)
@@ -312,5 +312,42 @@ export class GraphiteFormRender extends RenderInfo
     public createFieldWrapper()
     {
         return renderFieldRow;
+    }
+
+    public renderChatToggle(state: ChatToggleState): VNode|VNode[] {
+        return <gr-button variant="primary" onClick={() => state.onToggle()}>{state.label}</gr-button>
+    }
+
+    public renderChatPanel(window: VNode|VNode[], form: VNode|VNode[]): VNode|VNode[] {
+        return <div style={{ width: '320px', maxWidth: '90vw', marginBottom: '8px', background: '#fff', border: '1px solid #c7c7c7', borderRadius: '4px', boxShadow: '0 2px 12px rgba(0,0,0,.3)' }}>
+            {window}
+            {form}
+        </div>
+    }
+
+    public renderChatMessage(state: ChatMessageState): VNode|VNode[] {
+        const isUser = state.message.role === 'user';
+        const isMarkdown = !isUser && !state.message.error;
+        return <div key={state.index} style={{ display: 'flex', justifyContent: isUser ? 'flex-end' : 'flex-start', margin: '4px 0' }}>
+            <div style={{ maxWidth: '85%', whiteSpace: isMarkdown ? 'normal' : 'pre-wrap', padding: '6px 10px', borderRadius: '4px', background: state.message.error ? '#fdd' : (isUser ? '#e0ecff' : '#f1f1f1'), color: state.message.error ? 'red' : 'inherit' }}>
+                {isMarkdown ? <apie-markdown-render markdown={state.message.content}></apie-markdown-render> : state.message.content}
+            </div>
+        </div>
+    }
+
+    public renderChatInput(state: ChatInputState): VNode|VNode[] {
+        return <gr-input
+            style={{ flex: '1' }}
+            type="text"
+            disabled={state.disabled}
+            placeholder={state.placeholder}
+            value={state.value}
+            onInput={(ev: any) => state.onInput(ev.target?.value ?? '')}
+            onKeyDown={(ev: KeyboardEvent) => { if (ev.key === 'Enter') { ev.preventDefault(); state.onSubmit(); } }}
+        ></gr-input>
+    }
+
+    public renderChatSubmitButton(state: ChatSubmitButtonState): VNode|VNode[] {
+        return <gr-button variant="primary" disabled={state.disabled} onClick={() => state.onSubmit()}>{state.label}</gr-button>
     }
 }

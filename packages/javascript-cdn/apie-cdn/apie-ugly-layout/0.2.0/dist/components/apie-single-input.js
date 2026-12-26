@@ -1,1 +1,1 @@
-import{A as o,d as s}from"./p-8Yfx0f9L.js";const f=o,p=s;export{f as ApieSingleInput,p as defineCustomElement}
+import{A as o,d as s}from"./p-C8SEH6E5.js";const p=o,r=s;export{p as ApieSingleInput,r as defineCustomElement}

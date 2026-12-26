@@ -5,6 +5,7 @@ use Apie\Core\Attributes\StoreOptions;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\Entities\EntityInterface;
 use Apie\Core\Enums\ScalarType;
+use Apie\Core\FileStorage\StoredFile;
 use Apie\Core\Identifiers\KebabCaseSlug;
 use Apie\Core\Lists\ItemSet;
 use Apie\Core\Metadata\ItemHashmapMetadata;
@@ -21,7 +22,9 @@ use Apie\StorageMetadata\Interfaces\OwnerLocalEntityStorageInterface;
 use Apie\StorageMetadataBuilder\Factories\ClassTypeFactory;
 use Apie\StorageMetadataBuilder\Interfaces\RunGeneratedCodeContextInterface;
 use Apie\StorageMetadataBuilder\Mediators\GeneratedCodeContext;
+use Psr\Http\Message\UploadedFileInterface;
 use ReflectionClass;
+use ReflectionNamedType;
 use ReflectionType;
 
 /**
@@ -120,6 +123,10 @@ final class ItemListCodeGenerator implements RunGeneratedCodeContextInterface
             $arrayClass = $arrayType ? ConverterUtils::toReflectionClass($arrayType) : null;
             $entityClass = $arrayType ? $this->getEntityClass($arrayType) : null;
             $useManyToMany = $entityClass !== null && !$this->isSet($metadata);
+            if ($arrayClass && $arrayType instanceof ReflectionNamedType && $arrayType->getName() === UploadedFileInterface::class) {
+                $arrayClass = new ReflectionClass(StoredFile::class);
+            }
+            $isFileList = $arrayClass && $arrayClass->implementsInterface(UploadedFileInterface::class);
             $table = in_array($scalar, ScalarType::PRIMITIVES)
                 ? ClassTypeFactory::createPrimitiveTable($tableName, $scalar->toReflectionType())
                 : ClassTypeFactory::createStorageTable($tableName, $arrayClass);
@@ -139,7 +146,10 @@ final class ItemListCodeGenerator implements RunGeneratedCodeContextInterface
             $table->addProperty('listOrder')
                 ->setType($this->isNotHashmap($metadata) ? 'int' : 'string')
                 ->addAttribute(OrderAttribute::class);
-            if (in_array($scalar, ScalarType::PRIMITIVES)) {
+            if ($isFileList) {
+                FileTableGenerator::addFileColumns($table, $arrayClass);
+                $generatedCodeContext->generatedCode->generatedCodeHashmap[$tableName] = $table;
+            } elseif (in_array($scalar, ScalarType::PRIMITIVES)) {
                 $generatedCodeContext->generatedCode->generatedCodeHashmap[$tableName] = $table;
             } else {
                 $generatedCodeContext->withCurrentObject($arrayClass)->iterateOverTable($table);

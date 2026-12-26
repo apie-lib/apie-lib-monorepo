@@ -41,6 +41,7 @@
 
 ### Used by
 
+ - [apie-chat-agent](../apie-chat-agent)
  - [apie-combobox-input](../apie-combobox-input)
  - [apie-form](../apie-form)
  - [apie-form-map](../apie-form-map)
@@ -83,6 +84,8 @@ graph TD;
   apie-file-preview --> apie-markdown-preview
   apie-file-preview --> apie-code-preview
   apie-file-preview --> apie-xlsx-preview
+  apie-markdown-preview --> apie-markdown-render
+  apie-chat-agent --> apie-file-preview
   apie-combobox-input --> apie-file-preview
   apie-form --> apie-file-preview
   apie-form-map --> apie-file-preview

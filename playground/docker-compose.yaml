@@ -17,7 +17,7 @@ services:
       - "5432:5432"
 
   ollama:
-    image: ollama/ollama:0.6.6
+    image: ollama/ollama:latest
     container_name: ollama
     ports:
       - "11434:11434"
@@ -25,11 +25,16 @@ services:
       - ollama_data:/root/.ollama
     environment:
       - OLLAMA_HOST=0.0.0.0
+      # the default context is only 4096 tokens, which is too small for the tools of the chat agent
+      - OLLAMA_CONTEXT_LENGTH=8192
     entrypoint: >
       sh -c "
         ollama serve & 
         sleep 5 && 
         ollama pull tinyllama &&
+        ollama pull qwen2.5:1.5b &&
+        ollama pull qwen3:0.6b &&
+        ollama pull functiongemma:270m &&
         tail -f /dev/null
       "
 
@@ -124,6 +129,7 @@ services:
       - DATABASE_URL=mysql://project:project@mysql:3306/project
     depends_on:
       - mysql
+      - ollama
 
   web-laravel:
     build:
@@ -156,6 +162,7 @@ services:
       - DATABASE_URL=mysql://project:project@mysql:3306/project-laravel
     depends_on:
       - mysql
+      - ollama
 
   mailhog:
     image: mailhog/mailhog

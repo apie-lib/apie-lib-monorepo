@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-CaPCHSBp.js');
-var FallbackRenderInfo = require('./FallbackRenderInfo-BZUENYXD.js');
+var FallbackRenderInfo = require('./FallbackRenderInfo-C3pbVcKp.js');
 var FormDefinition = require('./FormDefinition-DhPMeMHY.js');
 
 const apieComboboxInputCss = () => `:host{display:block}.pill{display:inline-flex;align-items:center;padding:5px 10px;margin:5px;background-color:#007bff;color:white;border-radius:15px;font-size:14px;position:relative}.pill .close-icon{margin-left:8px;background:none;border:none;color:white;font-size:16px;font-weight:bold;cursor:pointer;line-height:1;padding:0}.pill .close-icon:hover{color:#ff6b6b}.loading-indicator{display:inline-block;padding:5px 10px;margin:5px;background-color:#f0f0f0;color:#888;border-radius:15px;font-size:14px;font-style:italic}`;
@@ -113,7 +113,7 @@ const ApieComboboxInput = class {
             this.selectedValues = this.selectedValues.filter((v) => v !== value);
             this.selectedValueChanged.emit(this.selectedValues);
         };
-        return (index.h(index.Host, { key: '96d56162f5aab099e32ba79e0411157f3da7202f' }, selectedValuesRender(this.makeList(this.selectedValues), this.removeDisabled ? null : remove), this.renderInfo.renderSingleInput([
+        return (index.h(index.Host, { key: 'be9805c9bf70cb7f4bf48af136d6749eb19ecd97' }, selectedValuesRender(this.makeList(this.selectedValues), this.removeDisabled ? null : remove), this.renderInfo.renderSingleInput([
             'comboboxtext',
             'text'
         ], {
@@ -133,7 +133,7 @@ const ApieComboboxInput = class {
                     return { value: result.value, name: result.displayValue };
                 })
             }
-        }), (this.value || !this.autocompleteUrl) && this.optionRender(this.options, clickOption), index.h("slot", { key: 'f91390ac7259749bab935c7e023796203812a221' })));
+        }), (this.value || !this.autocompleteUrl) && this.optionRender(this.options, clickOption), index.h("slot", { key: 'ed5cdce606cf13487bf4d97ffb184c16c2764aab' })));
     }
     static get watchers() { return {
         "autocompleteUrl": [{

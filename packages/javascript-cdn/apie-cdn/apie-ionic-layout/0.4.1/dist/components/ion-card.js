@@ -1,1 +1,1 @@
-import{C as o,d as s}from"./p-CdvvOulR.js";const p=o,r=s;export{p as IonCard,r as defineCustomElement}
+import{C as o,d as p}from"./p-CpSPNAju.js";const s=o,r=p;export{s as IonCard,r as defineCustomElement}

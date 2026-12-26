@@ -102,7 +102,7 @@ export class ApieComboboxInput {
             this.selectedValues = this.selectedValues.filter((v) => v !== value);
             this.selectedValueChanged.emit(this.selectedValues);
         };
-        return (h(Host, { key: '96d56162f5aab099e32ba79e0411157f3da7202f' }, selectedValuesRender(this.makeList(this.selectedValues), this.removeDisabled ? null : remove), this.renderInfo.renderSingleInput([
+        return (h(Host, { key: 'be9805c9bf70cb7f4bf48af136d6749eb19ecd97' }, selectedValuesRender(this.makeList(this.selectedValues), this.removeDisabled ? null : remove), this.renderInfo.renderSingleInput([
             'comboboxtext',
             'text'
         ], {
@@ -122,7 +122,7 @@ export class ApieComboboxInput {
                     return { value: result.value, name: result.displayValue };
                 })
             }
-        }), (this.value || !this.autocompleteUrl) && this.optionRender(this.options, clickOption), h("slot", { key: 'f91390ac7259749bab935c7e023796203812a221' })));
+        }), (this.value || !this.autocompleteUrl) && this.optionRender(this.options, clickOption), h("slot", { key: 'ed5cdce606cf13487bf4d97ffb184c16c2764aab' })));
     }
     static get is() { return "apie-combobox-input"; }
     static get encapsulation() { return "shadow"; }

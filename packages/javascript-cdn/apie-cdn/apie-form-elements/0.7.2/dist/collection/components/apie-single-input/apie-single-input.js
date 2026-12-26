@@ -69,7 +69,7 @@ export class ApieSingleInput {
         });
     }
     render() {
-        return (h(Host, { key: '1d26bed49eea70f96fa6a25dad2f62c34046a6d0' }, this.renderInput(), h("slot", { key: '5b01e866e22b3fd0bb23b493a9336dff26e12066' })));
+        return (h(Host, { key: '783a09fc28355885ff4c29816d655a4e71476428' }, this.renderInput(), h("slot", { key: 'd3508634c188caee3da704ee2227696bfc9587d8' })));
     }
     static get is() { return "apie-single-input"; }
     static get encapsulation() { return "shadow"; }

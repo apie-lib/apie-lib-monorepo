@@ -25,7 +25,7 @@ final class FileTableGenerator implements RunGeneratedCodeContextInterface
         'storagePath' => 'string'
     ];
 
-    private function createFileProperties(ReflectionClass $class): array
+    private static function createFileProperties(ReflectionClass $class): array
     {
         return [
             'storagePath' => ['getStoragePath', 'storagePath', $class->name, 'allowLargeStrings' => true],
@@ -38,6 +38,27 @@ final class FileTableGenerator implements RunGeneratedCodeContextInterface
         ];
     }
 
+    /**
+     * Adds the columns needed to store an uploaded file to a table. Used for file properties and items of a list of files.
+     *
+     * @param ReflectionClass<UploadedFileInterface> $class
+     */
+    public static function addFileColumns(ClassType $table, ReflectionClass $class): void
+    {
+        $table->addProperty('storage')
+            ->setType('?' . FileStorageInterface::class)
+            ->addAttribute(StorageMappingAttribute::class);
+        foreach (self::createFileProperties($class) as $propertyName => $attributeArguments) {
+            $type = self::ALT_TYPES[$propertyName] ?? '?string';
+            $table->addProperty($propertyName)
+                ->setType($type)
+                ->addAttribute(
+                    GetMethodOrPropertyAttribute::class,
+                    $attributeArguments
+                );
+        }
+    }
+
     private function applyProperty(ClassType $table, ReflectionProperty $property, ReflectionClass $class): void
     {
         if (!$table->hasProperty('storage')) {
@@ -46,7 +67,7 @@ final class FileTableGenerator implements RunGeneratedCodeContextInterface
                 ->addAttribute(StorageMappingAttribute::class);
         }
 
-        $properties = $this->createFileProperties($class);
+        $properties = self::createFileProperties($class);
         $propertyName = $property->name;
         $type = self::ALT_TYPES[$propertyName] ?? '?string';
         if (isset($properties[$propertyName])) {
@@ -80,19 +101,7 @@ final class FileTableGenerator implements RunGeneratedCodeContextInterface
             // TODO: is this still needed?
             $tableName = $generatedCodeContext->getPrefix('apie_resource_');
             $table = ClassTypeFactory::createStorageTable($tableName, $class);
-            $table->addProperty('storage')
-                ->setType('?' . FileStorageInterface::class)
-                ->addAttribute(StorageMappingAttribute::class);
-            $properties = $this->createFileProperties($class);
-            foreach ($properties as $propertyName => $attributeArguments) {
-                $type = self::ALT_TYPES[$propertyName] ?? '?string';
-                $table->addProperty($propertyName)
-                    ->setType($type)
-                    ->addAttribute(
-                        GetMethodOrPropertyAttribute::class,
-                        $attributeArguments
-                    );
-            }
+            self::addFileColumns($table, $class);
             $generatedCodeContext->generatedCode->generatedCodeHashmap[$tableName] = $table;
             //$generatedCodeContext->withCurrentObject($class)->iterateOverTable($table);
             $propertyName = 'apie_'

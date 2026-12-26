@@ -88,6 +88,58 @@ class CmsServiceProvider extends ServiceProvider
             }
         );
         $this->registerSingleton(
+            \Apie\Cms\ChatAgent\ChatAgentSettings::class,
+            function ($app) {
+                return new \Apie\Cms\ChatAgent\ChatAgentSettings(
+                    $this->parseArgument('%apie.enable_mcp_server%', \Apie\Cms\ChatAgent\ChatAgentSettings::class, 0),
+                    $this->parseArgument('%apie.enable_ai_instructor%', \Apie\Cms\ChatAgent\ChatAgentSettings::class, 1),
+                    $this->parseArgument('%apie.ai.api_key%', \Apie\Cms\ChatAgent\ChatAgentSettings::class, 2),
+                    $this->parseArgument('%apie.ai.base_url%', \Apie\Cms\ChatAgent\ChatAgentSettings::class, 3),
+                    $this->parseArgument('%apie.cms.base_url%', \Apie\Cms\ChatAgent\ChatAgentSettings::class, 4),
+                    $this->parseArgument('%apie.ai.chat_model%', \Apie\Cms\ChatAgent\ChatAgentSettings::class, 5)
+                );
+            }
+        );
+        $this->registerSingleton(
+            \Apie\Cms\ChatAgent\ChatAgentRouteDefinitionProvider::class,
+            function ($app) {
+                return new \Apie\Cms\ChatAgent\ChatAgentRouteDefinitionProvider(
+                    $app->make(\Apie\Cms\ChatAgent\ChatAgentSettings::class)
+                );
+            }
+        );
+        \Apie\ServiceProviderGenerator\TagMap::register(
+            $this->app,
+            \Apie\Cms\ChatAgent\ChatAgentRouteDefinitionProvider::class,
+            array(
+              0 =>
+              array(
+                'name' => 'apie.common.route_definition',
+              ),
+            )
+        );
+        $this->app->tag([\Apie\Cms\ChatAgent\ChatAgentRouteDefinitionProvider::class], 'apie.common.route_definition');
+        $this->registerSingleton(
+            \Apie\Cms\ChatAgent\ChatAgentController::class,
+            function ($app) {
+                return new \Apie\Cms\ChatAgent\ChatAgentController(
+                    $app->make(\Apie\Cms\ChatAgent\ChatAgentSettings::class),
+                    $app->bound(\Apie\McpServer\Tool\ToolFactory::class) ? $app->make(\Apie\McpServer\Tool\ToolFactory::class) : null,
+                    $app->bound(\Apie\McpServer\Tool\ToolRunner::class) ? $app->make(\Apie\McpServer\Tool\ToolRunner::class) : null,
+                    $app->make(\Psr\Log\LoggerInterface::class),
+                    $app->bound('http_client') ? $app->make('http_client') : null
+                );
+            }
+        );
+        \Apie\ServiceProviderGenerator\TagMap::register(
+            $this->app,
+            \Apie\Cms\ChatAgent\ChatAgentController::class,
+            array(
+              0 => 'controller.service_arguments',
+            )
+        );
+        $this->app->tag([\Apie\Cms\ChatAgent\ChatAgentController::class], 'controller.service_arguments');
+        $this->registerSingleton(
             \Apie\Cms\IconResolver::class,
             function ($app) {
                 return new \Apie\Cms\IconResolver(
@@ -142,7 +194,8 @@ class CmsServiceProvider extends ServiceProvider
                     $app->make(\Apie\Common\ApieFacade::class),
                     $app->make(\Apie\HtmlBuilders\Factories\ComponentFactory::class),
                     $app->make(\Apie\Core\ContextBuilders\ContextBuilderFactory::class),
-                    $app->make(\Apie\Cms\Services\ResponseFactory::class)
+                    $app->make(\Apie\Cms\Services\ResponseFactory::class),
+                    $app->make(\Apie\Cms\LayoutPicker::class)
                 );
             }
         );
@@ -161,7 +214,8 @@ class CmsServiceProvider extends ServiceProvider
                     $app->make(\Apie\Common\ApieFacade::class),
                     $app->make(\Apie\HtmlBuilders\Factories\ComponentFactory::class),
                     $app->make(\Apie\Core\ContextBuilders\ContextBuilderFactory::class),
-                    $app->make(\Apie\Cms\Services\ResponseFactory::class)
+                    $app->make(\Apie\Cms\Services\ResponseFactory::class),
+                    $app->make(\Apie\Cms\LayoutPicker::class)
                 );
             }
         );

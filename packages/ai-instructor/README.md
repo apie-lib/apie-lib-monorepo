@@ -66,6 +66,7 @@ apie:
   ai:
     base_url: http://localhost:11434
     api_key: '%env(AI_API_KEY)%'
+    chat_model: gpt-4o-mini # default model of apie:ai-playground and the CMS chat agent
 ```
 
 ### Laravel integration
@@ -78,6 +79,7 @@ return [
     'ai' => [
         'base_url' => env('AI_BASE_URL', 'http://localhost:11434'),
         'api_key' => env('AI_API_KEY'),
+        'chat_model' => 'gpt-4o-mini', // default model of apie:ai-playground and the CMS chat agent
     ],
 ];
 ```

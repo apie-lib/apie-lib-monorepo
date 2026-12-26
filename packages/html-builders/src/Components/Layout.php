@@ -2,6 +2,7 @@
 namespace Apie\HtmlBuilders\Components;
 
 use Apie\Core\Translator\ValueObjects\BrowserTitle;
+use Apie\HtmlBuilders\Components\Dashboard\RawContents;
 use Apie\HtmlBuilders\Components\Layout\TopBar;
 use Apie\HtmlBuilders\Configuration\CurrentConfiguration;
 use Apie\HtmlBuilders\Interfaces\ComponentInterface;
@@ -14,6 +15,7 @@ class Layout extends BaseComponent
         CurrentConfiguration $currentConfiguration,
         ComponentInterface $contents,
         ComponentInterface $menu,
+        ?ComponentInterface $chatAgent = null,
     ) {
         parent::__construct(
             [
@@ -24,6 +26,8 @@ class Layout extends BaseComponent
                 'top' => new TopBar($currentConfiguration),
                 'menu' => $menu,
                 'content' => $contents,
+                // renders nothing when the chat agent is not available
+                'chatagent' => $chatAgent ?? new RawContents(''),
             ])
         );
     }

@@ -19,7 +19,7 @@ const ApieFormDefinition = class {
         return Promise.resolve({ fields });
     }
     render() {
-        return (index.h(index.Host, { key: '3f96ef9fea3244078a68eba8c5f37777a1e7ef7d' }, index.h("slot", { key: '947a191fdb474ec70ee536f76299ab4f88803377' })));
+        return (index.h(index.Host, { key: '86469ee77b410020043efe89fa8ef85741a73cae' }, index.h("slot", { key: '5a62c6cc6784e5474a0ef9dce696b6d2489d28c1' })));
     }
     get el() { return index.getElement(this); }
 };

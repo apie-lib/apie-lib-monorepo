@@ -23,7 +23,9 @@ class HtmlBuilderServiceProvider extends ServiceProvider
                     $app->make(\Apie\HtmlBuilders\Factories\FormComponentFactory::class),
                     $app->make(\Apie\HtmlBuilders\Factories\FieldDisplayComponentFactory::class),
                     $app->make(\Apie\HtmlBuilders\Factories\ResourceActionFactory::class),
-                    $app->bound(\Apie\Cms\MenuStructure\MainMenuBuilder::class) ? $app->make(\Apie\Cms\MenuStructure\MainMenuBuilder::class) : null
+                    $app->bound(\Apie\Cms\MenuStructure\MainMenuBuilder::class) ? $app->make(\Apie\Cms\MenuStructure\MainMenuBuilder::class) : null,
+                    $app->make(\Apie\HtmlBuilders\Columns\ColumnSelector::class),
+                    $app->bound(\Apie\Cms\ChatAgent\ChatAgentSettings::class) ? $app->make(\Apie\Cms\ChatAgent\ChatAgentSettings::class) : null
                 );
             }
         );

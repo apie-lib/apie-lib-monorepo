@@ -33,6 +33,12 @@ return ValidateAndSanitizeConfig::process([
             'search_namespace' => 'App\\Apie\\Maker',
         ],
         'remote_mcp_path' => '/mcp',
+        // chat agent in the CMS, uses the ollama container. small models that support tool calling (tinyllama does not). The model can be switched in the playground configuration.
+        'ai' => [
+            'base_url' => 'http://ollama:11434',
+            'api_key' => 'ollama', // ollama ignores the key, but the chat agent is only enabled if one is set
+            'chat_model' => 'qwen2.5:1.5b',
+        ],
         'enable_oauth_server' => true,
         'oauth_server' => [
             'base_url' => '/oauth',

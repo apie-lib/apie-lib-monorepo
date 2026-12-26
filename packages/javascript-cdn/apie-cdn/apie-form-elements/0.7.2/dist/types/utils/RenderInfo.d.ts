@@ -58,6 +58,38 @@ export interface SubmitButtonState {
     disabled: boolean;
     label: string;
 }
+export interface ChatMessage {
+    role: 'user' | 'assistant';
+    content: string;
+    error?: boolean;
+}
+export interface ChatToggleState {
+    open: boolean;
+    label: string;
+    onToggle: () => void;
+}
+export interface ChatWindowState {
+    open: boolean;
+    loading: boolean;
+    loadingLabel: string;
+    messages: ChatMessage[];
+}
+export interface ChatMessageState {
+    message: ChatMessage;
+    index: number;
+}
+export interface ChatInputState {
+    value: string;
+    disabled: boolean;
+    placeholder: string;
+    onInput: (value: string) => void;
+    onSubmit: () => void;
+}
+export interface ChatSubmitButtonState {
+    disabled: boolean;
+    label: string;
+    onSubmit: () => void;
+}
 export type SingleInputRender = (input: InputState) => VNode | VNode[];
 export declare function toSingleError(error: NestedRecord<string> | string | undefined | null, value: any, initialValue: any): NestedRecord<string>;
 export declare class RenderInfo {
@@ -75,4 +107,10 @@ export declare class RenderInfo {
     renderListOrMapRow(state: FormListRowState, subElement: VNode): VNode | VNode[];
     renderAddItemToList(state: FormListRowAddState): VNode | VNode[];
     renderAddItemToMap(keyField: VNode | VNode[], button: VNode | VNode[]): VNode | VNode[];
+    renderChatToggle(state: ChatToggleState): VNode | VNode[];
+    renderChatMessage(state: ChatMessageState): VNode | VNode[];
+    renderChatWindow(state: ChatWindowState, messages: VNode | VNode[]): VNode | VNode[];
+    renderChatInput(state: ChatInputState): VNode | VNode[];
+    renderChatSubmitButton(state: ChatSubmitButtonState): VNode | VNode[];
+    renderChatPanel(window: VNode | VNode[], form: VNode | VNode[]): VNode | VNode[];
 }

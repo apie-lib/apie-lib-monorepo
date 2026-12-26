@@ -101,6 +101,31 @@ class RenderInfo {
             ...(Array.isArray(button) ? button : [button])
         ];
     }
+    renderChatToggle(state) {
+        return h("button", { type: "button", "aria-expanded": state.open ? 'true' : 'false', onClick: () => state.onToggle() }, state.label);
+    }
+    renderChatMessage(state) {
+        if (state.message.role === 'assistant' && !state.message.error) {
+            return h("div", { key: state.index, style: { margin: '4px 0' } }, h("apie-markdown-render", { markdown: state.message.content }));
+        }
+        return h("div", { key: state.index, style: { margin: '4px 0', whiteSpace: 'pre-wrap', fontWeight: state.message.role === 'user' ? 'bold' : 'normal', color: state.message.error ? 'red' : 'inherit' } }, state.message.content);
+    }
+    renderChatWindow(state, messages) {
+        return h("div", { style: { height: '300px', overflowY: 'auto', padding: '8px' }, "aria-live": "polite", ref: (el) => {
+                if (el) {
+                    el.scrollTop = el.scrollHeight;
+                }
+            } }, messages, state.loading && h("div", { style: { margin: '4px 0', fontStyle: 'italic' } }, state.loadingLabel));
+    }
+    renderChatInput(state) {
+        return h("input", { type: "text", autocomplete: "off", style: { flex: '1' }, disabled: state.disabled, placeholder: state.placeholder, value: state.value, onInput: (ev) => { var _a, _b; return state.onInput((_b = (_a = ev.target) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : ''); } });
+    }
+    renderChatSubmitButton(state) {
+        return h("input", { type: "submit", disabled: state.disabled, value: state.label });
+    }
+    renderChatPanel(window, form) {
+        return h("div", { style: { width: '320px', maxWidth: '90vw', border: '1px solid #888', borderRadius: '8px', background: '#fff', color: '#000' } }, window, form);
+    }
 }
 
 function renderValidationResult(validationResult, serverSideError) {

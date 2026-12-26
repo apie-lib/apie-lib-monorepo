@@ -69,7 +69,7 @@ export class ApieTestInput {
         return this.renderTestField(h("input", { name: name, type: "checkbox", checked: this[name], onInput: (ev) => this[name] = ev.target.checked }), name, label);
     }
     render() {
-        return (h(Host, { key: '308ddd7f0ccdfad8389093004753fb6527e21fd1' }, h("div", { key: '749ae7da12ecc2ba2bd7a76bde53894513d47bf0', style: { display: 'flex', flexDirection: 'column' } }, h("div", { key: '791974fc24846c4443583ed484c8885e2343130e', style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' } }, this.renderTestField(this.renderTypesField(), 'type', 'Field type'), this.renderCheckbox('disabled', 'Field disabled'), this.renderCheckbox('hasServersideError', 'Has server-side validation error'), this.renderCheckbox('hasClientValidationError', 'Has client-side validation error'), this.renderCheckbox('clientValidationError', 'Has friendly validation error check'), this.renderCheckbox('touched', 'Field is touched'), this.renderCheckbox('allowsNull', 'Allows null'), this.renderCheckbox('emptyStringAllowed', 'Empty string allowed'), this.renderCheckbox('required', 'Field is required'), this.renderCheckbox('optional', 'Field can be discarded'), this.renderCheckbox('withWrapper', 'Row rendering'), this.renderTestField(h("textarea", { name: "data", onInput: (ev) => {
+        return (h(Host, { key: '56a44cc30fa4a946882d3c752e9f9bc959b569c7' }, h("div", { key: '46666de0446422b197076274ee5f7ee7289bc680', style: { display: 'flex', flexDirection: 'column' } }, h("div", { key: 'd7fdf104cb87d3083a5b116fe192746e58999a6c', style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' } }, this.renderTestField(this.renderTypesField(), 'type', 'Field type'), this.renderCheckbox('disabled', 'Field disabled'), this.renderCheckbox('hasServersideError', 'Has server-side validation error'), this.renderCheckbox('hasClientValidationError', 'Has client-side validation error'), this.renderCheckbox('clientValidationError', 'Has friendly validation error check'), this.renderCheckbox('touched', 'Field is touched'), this.renderCheckbox('allowsNull', 'Allows null'), this.renderCheckbox('emptyStringAllowed', 'Empty string allowed'), this.renderCheckbox('required', 'Field is required'), this.renderCheckbox('optional', 'Field can be discarded'), this.renderCheckbox('withWrapper', 'Row rendering'), this.renderTestField(h("textarea", { name: "data", onInput: (ev) => {
                 try {
                     this.value = JSON.parse(ev.target.value);
                 }
@@ -83,7 +83,7 @@ export class ApieTestInput {
                 catch (err) {
                     this.value = undefined;
                 }
-            } }, JSON.stringify(this.initialValue)), 'initial_data', 'Initial data')), h("div", { key: 'e1e6fb25c932de9f3741d86ebb842dd19c50e624' }, this.renderField()))));
+            } }, JSON.stringify(this.initialValue)), 'initial_data', 'Initial data')), h("div", { key: 'd116bd78f82bf3a0392c989024a80470cedbc8de' }, this.renderField()))));
     }
     static get is() { return "apie-test-input"; }
     static get encapsulation() { return "shadow"; }

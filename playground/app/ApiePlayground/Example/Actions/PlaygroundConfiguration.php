@@ -70,6 +70,7 @@ class PlaygroundConfiguration
         
         $contents['apie']['datalayers']['default_datalayer'] = $apieConfiguration->datalayerImplementation->toClass()->name;
         $contents['apie']['doctrine'] = $apieConfiguration->usedDatabaseConnection->toDoctrineSetting();
+        $contents['apie']['ai']['chat_model'] = $apieConfiguration->aiModel->value;
         $contents['services'][ComponentRendererInterface::class] = $apieConfiguration->layout->toServiceDefinition();
         $doSave();
         return ApieConfiguration::createFromConfig();

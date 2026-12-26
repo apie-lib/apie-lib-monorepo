@@ -1,20 +1,18 @@
 import { Host, h } from "@stencil/core";
-import { marked } from "marked";
-import DOMPurify from "dompurify";
 export class ApieMarkdownPreview {
     constructor() {
         this.file = null;
-        this.html = '';
+        this.markdown = '';
     }
     onFileChange(newFile) {
         if (newFile === null) {
-            this.html = '';
+            this.markdown = '';
             return;
         }
         const reader = new FileReader();
         reader.onload = () => {
             if (this.file === newFile) {
-                this.html = DOMPurify.sanitize(marked.parse(reader.result, { async: false }));
+                this.markdown = reader.result;
             }
         };
         reader.readAsText(newFile);
@@ -23,7 +21,7 @@ export class ApieMarkdownPreview {
         this.onFileChange(this.file);
     }
     render() {
-        return (h(Host, { key: '34c384daf9c228d6a44313be0f0ef09da2cff44d' }, h("div", { key: 'dd6ae4ef91a39f97e7e973e426235c8da5b2df48', class: "markdown", innerHTML: this.html })));
+        return (h(Host, { key: '6dc2a9015a6ea70ecd3df5ee7f9d3bd2b32c48c5' }, h("apie-markdown-render", { key: '2751476a00281ade440c52ab81cee6ae53c686e2', markdown: this.markdown })));
     }
     static get is() { return "apie-markdown-preview"; }
     static get encapsulation() { return "shadow"; }
@@ -66,7 +64,7 @@ export class ApieMarkdownPreview {
     }
     static get states() {
         return {
-            "html": {}
+            "markdown": {}
         };
     }
     static get watchers() {

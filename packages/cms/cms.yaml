@@ -25,6 +25,30 @@ services:
 
   Apie\Cms\LayoutPicker:
 
+  Apie\Cms\ChatAgent\ChatAgentSettings:
+    arguments:
+      - '%apie.enable_mcp_server%'
+      - '%apie.enable_ai_instructor%'
+      - '%apie.ai.api_key%'
+      - '%apie.ai.base_url%'
+      - '%apie.cms.base_url%'
+      - '%apie.ai.chat_model%'
+
+  Apie\Cms\ChatAgent\ChatAgentRouteDefinitionProvider:
+    arguments:
+      - '@Apie\Cms\ChatAgent\ChatAgentSettings'
+    tags:
+      - name: apie.common.route_definition
+
+  Apie\Cms\ChatAgent\ChatAgentController:
+    arguments:
+      - '@Apie\Cms\ChatAgent\ChatAgentSettings'
+      - '@?Apie\McpServer\Tool\ToolFactory'
+      - '@?Apie\McpServer\Tool\ToolRunner'
+      - '@Psr\Log\LoggerInterface'
+      - '@?http_client'
+    tags: ['controller.service_arguments']
+
   Apie\Cms\IconResolver:
     arguments:
       - '@?Symfony\UX\Icons\IconRegistryInterface'
@@ -55,6 +79,7 @@ services:
       - '@Apie\HtmlBuilders\Factories\ComponentFactory'
       - '@Apie\Core\ContextBuilders\ContextBuilderFactory'
       - '@Apie\Cms\Services\ResponseFactory'
+      - '@Apie\Cms\LayoutPicker'
     tags: ['controller.service_arguments']
 
   Apie\Cms\Controllers\GetResourceListController:
@@ -63,6 +88,7 @@ services:
       - '@Apie\HtmlBuilders\Factories\ComponentFactory'
       - '@Apie\Core\ContextBuilders\ContextBuilderFactory'
       - '@Apie\Cms\Services\ResponseFactory'
+      - '@Apie\Cms\LayoutPicker'
     tags: ['controller.service_arguments']
 
   Apie\Cms\Controllers\RunGlobalMethodFormController:

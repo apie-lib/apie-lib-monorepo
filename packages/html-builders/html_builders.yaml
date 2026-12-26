@@ -7,6 +7,8 @@ services:
       - '@Apie\HtmlBuilders\Factories\FieldDisplayComponentFactory'
       - '@Apie\HtmlBuilders\Factories\ResourceActionFactory'
       - '@?Apie\Cms\MenuStructure\MainMenuBuilder'
+      - '@Apie\HtmlBuilders\Columns\ColumnSelector'
+      - '@?Apie\Cms\ChatAgent\ChatAgentSettings'
 
   Apie\HtmlBuilders\Factories\FieldDisplayComponentFactory:
     factory: ['Apie\HtmlBuilders\Factories\FieldDisplayComponentFactory', 'create']

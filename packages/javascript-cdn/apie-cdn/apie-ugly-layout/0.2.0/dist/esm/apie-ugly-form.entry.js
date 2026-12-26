@@ -1,7 +1,7 @@
 import { r as registerInstance, h, a as getElement } from './index-X-VOS9p3.js';
-import { U as UglyFormRender } from './UglyFormRender-BBUiQBOU.js';
+import { U as UglyFormRender } from './UglyFormRender-DFk51z8P.js';
 import { c as clone } from './FormDefinition-C1uwFN1h.js';
-import './FallbackRenderInfo-3GlreNsD.js';
+import './FallbackRenderInfo-Bv6riBTD.js';
 
 const apieUglyFormCss = () => `:host{display:block}form{max-height:50px;aspect-ratio:0.5}`;
 

@@ -38,13 +38,14 @@ use Apie\HtmlBuilders\Components\Forms\RemoveConfirm;
 use Apie\HtmlBuilders\Components\Forms\SingleInput;
 use Apie\HtmlBuilders\Components\Layout;
 use Apie\HtmlBuilders\Components\Layout\BoundedContextSelect;
+use Apie\HtmlBuilders\Components\Layout\ChatAgent;
 use Apie\HtmlBuilders\Components\Layout\LoginSelect;
 use Apie\HtmlBuilders\Components\Layout\Logo;
 use Apie\HtmlBuilders\Components\Layout\MenuItem;
 use Apie\HtmlBuilders\Components\Layout\ShowProfile;
 use Apie\HtmlBuilders\Components\Resource\Detail;
 use Apie\HtmlBuilders\Components\Resource\FieldDisplay\BooleanDisplay;
-use Apie\HtmlBuilders\Components\Resource\FieldDisplay\LinkDisplay;
+use Apie\HtmlBuilders\Components\Resource\FieldDisplay\FilePreviewDisplay;
 use Apie\HtmlBuilders\Components\Resource\FieldDisplay\ListDisplay;
 use Apie\HtmlBuilders\Components\Resource\FieldDisplay\NullDisplay;
 use Apie\HtmlBuilders\Components\Resource\FieldDisplay\SegmentDisplay;
@@ -427,9 +428,13 @@ abstract class AbstractRenderTestCase extends TestCase
             new SegmentDisplay([
             ]),
         ];
-        yield 'Link display' => [
-            'expected-link-display.html',
-            new LinkDisplay('this is a link', 'https://apie-lib.github.io/projectCoverage/index.html')
+        yield 'Chat agent' => [
+            'expected-chat-agent.html',
+            new ChatAgent('/cms/_chat-agent'),
+        ];
+        yield 'File preview display' => [
+            'expected-file-preview-display.html',
+            new FilePreviewDisplay('https://apie-lib.github.io/projectCoverage/index.html')
         ];
         yield 'Display true' => [
             'expected-true-display.html',

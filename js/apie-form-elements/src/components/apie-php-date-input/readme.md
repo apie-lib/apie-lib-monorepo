@@ -55,6 +55,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [apie-chat-agent](../apie-chat-agent)
  - [apie-combobox-input](../apie-combobox-input)
  - [apie-form](../apie-form)
  - [apie-form-map](../apie-form-map)
@@ -68,6 +69,7 @@ Type: `Promise<void>`
 - [apie-combobox-input](../apie-combobox-input)
 - [apie-php-date-input](.)
 - [apie-file-preview](../apie-file-preview)
+- [apie-markdown-render](../apie-markdown-render)
 
 ### Graph
 ```mermaid
@@ -88,6 +90,8 @@ graph TD;
   apie-file-preview --> apie-markdown-preview
   apie-file-preview --> apie-code-preview
   apie-file-preview --> apie-xlsx-preview
+  apie-markdown-preview --> apie-markdown-render
+  apie-chat-agent --> apie-php-date-input
   apie-form --> apie-php-date-input
   apie-form-map --> apie-php-date-input
   apie-form-select --> apie-php-date-input

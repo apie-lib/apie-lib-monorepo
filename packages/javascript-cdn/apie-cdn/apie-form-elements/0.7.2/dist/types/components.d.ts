@@ -5,17 +5,17 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "./stencil-public-runtime";
+import { Option, RenderInfo } from "./utils/RenderInfo";
 import { ComboboxResult, Constraint, FieldList, FieldMap, FieldSplit, FormDefinition, FormField, FormGroupField, FormSelectOption, NestedRecord, Primitive, SingleField, SingleFieldSettings, SubmitField, ValidationResult } from "./utils/FormDefinition";
 import { VNode } from "./stencil-public-runtime";
-import { Option, RenderInfo } from "./utils/RenderInfo";
 import { ChangeEvent } from "./utils/utils";
 import { NestedRecord as NestedRecord1, SingleFieldSettings as SingleFieldSettings1 } from "./components";
 import { PhpDate } from "./utils/dates/PhpDate";
 import { DateFormatString } from "./utils/dates/DateFormatString";
 import { RenderInputFn } from "./components/apie-php-date-input/apie-php-date-input";
+export { Option, RenderInfo } from "./utils/RenderInfo";
 export { ComboboxResult, Constraint, FieldList, FieldMap, FieldSplit, FormDefinition, FormField, FormGroupField, FormSelectOption, NestedRecord, Primitive, SingleField, SingleFieldSettings, SubmitField, ValidationResult } from "./utils/FormDefinition";
 export { VNode } from "./stencil-public-runtime";
-export { Option, RenderInfo } from "./utils/RenderInfo";
 export { ChangeEvent } from "./utils/utils";
 export { NestedRecord as NestedRecord1, SingleFieldSettings as SingleFieldSettings1 } from "./components";
 export { PhpDate } from "./utils/dates/PhpDate";
@@ -47,6 +47,52 @@ export namespace Components {
           * @default null
          */
         "file": File|null;
+    }
+    /**
+     * Chat widget that talks to a server side chat endpoint. The endpoint holds the AI api key, so it is never known in the browser.
+     * Like apie-form the elements are rendered with a RenderInfo, so layouts can replace how the chat is rendered.
+     */
+    interface ApieChatAgent {
+        /**
+          * Url of the endpoint that handles the chat messages.
+         */
+        "endpoint": string;
+        /**
+          * @default '...'
+         */
+        "loadingLabel": string;
+        /**
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Page title sent as context to the agent. Defaults to document.title.
+         */
+        "pageTitle"?: string;
+        /**
+          * Page url sent as context to the agent. Defaults to the current path without the prefix of the endpoint (everything before _chat-agent).
+         */
+        "pageUrl"?: string;
+        /**
+          * @default 'Ask something...'
+         */
+        "placeholder": string;
+        /**
+          * @default new FallbackRenderInfo()
+         */
+        "renderInfo": RenderInfo;
+        /**
+          * @default 'Send'
+         */
+        "submitLabel": string;
+        /**
+          * @default 'Chat'
+         */
+        "toggleLabel": string;
+        /**
+          * @default 'Chat agent is unavailable.'
+         */
+        "unavailableText": string;
     }
     interface ApieCodePreview {
         /**
@@ -432,6 +478,16 @@ export namespace Components {
          */
         "file": File | null;
     }
+    /**
+     * Renders a markdown string as sanitized html.
+     */
+    interface ApieMarkdownRender {
+        /**
+          * Markdown source to render.
+          * @default ''
+         */
+        "markdown": string;
+    }
     interface ApieMidiPreview {
         /**
           * @default 'Could not read this MIDI file'
@@ -567,6 +623,10 @@ export namespace Components {
         "file": File|null;
     }
 }
+export interface ApieChatAgentCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLApieChatAgentElement;
+}
 export interface ApieComboboxInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLApieComboboxInputElement;
@@ -609,6 +669,27 @@ declare global {
     var HTMLApieAudioPreviewElement: {
         prototype: HTMLApieAudioPreviewElement;
         new (): HTMLApieAudioPreviewElement;
+    };
+    interface HTMLApieChatAgentElementEventMap {
+        "chatAgentChanged": void;
+    }
+    /**
+     * Chat widget that talks to a server side chat endpoint. The endpoint holds the AI api key, so it is never known in the browser.
+     * Like apie-form the elements are rendered with a RenderInfo, so layouts can replace how the chat is rendered.
+     */
+    interface HTMLApieChatAgentElement extends Components.ApieChatAgent, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLApieChatAgentElementEventMap>(type: K, listener: (this: HTMLApieChatAgentElement, ev: ApieChatAgentCustomEvent<HTMLApieChatAgentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLApieChatAgentElementEventMap>(type: K, listener: (this: HTMLApieChatAgentElement, ev: ApieChatAgentCustomEvent<HTMLApieChatAgentElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLApieChatAgentElement: {
+        prototype: HTMLApieChatAgentElement;
+        new (): HTMLApieChatAgentElement;
     };
     interface HTMLApieCodePreviewElement extends Components.ApieCodePreview, HTMLStencilElement {
     }
@@ -772,6 +853,15 @@ declare global {
         prototype: HTMLApieMarkdownPreviewElement;
         new (): HTMLApieMarkdownPreviewElement;
     };
+    /**
+     * Renders a markdown string as sanitized html.
+     */
+    interface HTMLApieMarkdownRenderElement extends Components.ApieMarkdownRender, HTMLStencilElement {
+    }
+    var HTMLApieMarkdownRenderElement: {
+        prototype: HTMLApieMarkdownRenderElement;
+        new (): HTMLApieMarkdownRenderElement;
+    };
     interface HTMLApieMidiPreviewElement extends Components.ApieMidiPreview, HTMLStencilElement {
     }
     var HTMLApieMidiPreviewElement: {
@@ -850,6 +940,7 @@ declare global {
         "apie-3ds-preview": HTMLApie3dsPreviewElement;
         "apie-archive-preview": HTMLApieArchivePreviewElement;
         "apie-audio-preview": HTMLApieAudioPreviewElement;
+        "apie-chat-agent": HTMLApieChatAgentElement;
         "apie-code-preview": HTMLApieCodePreviewElement;
         "apie-combobox-input": HTMLApieComboboxInputElement;
         "apie-constraint-check-definition": HTMLApieConstraintCheckDefinitionElement;
@@ -869,6 +960,7 @@ declare global {
         "apie-image-preview": HTMLApieImagePreviewElement;
         "apie-json-preview": HTMLApieJsonPreviewElement;
         "apie-markdown-preview": HTMLApieMarkdownPreviewElement;
+        "apie-markdown-render": HTMLApieMarkdownRenderElement;
         "apie-midi-preview": HTMLApieMidiPreviewElement;
         "apie-pdf-preview": HTMLApiePdfPreviewElement;
         "apie-php-date-input": HTMLApiePhpDateInputElement;
@@ -907,6 +999,56 @@ declare namespace LocalJSX {
           * @default null
          */
         "file"?: File|null;
+    }
+    /**
+     * Chat widget that talks to a server side chat endpoint. The endpoint holds the AI api key, so it is never known in the browser.
+     * Like apie-form the elements are rendered with a RenderInfo, so layouts can replace how the chat is rendered.
+     */
+    interface ApieChatAgent {
+        /**
+          * Url of the endpoint that handles the chat messages.
+         */
+        "endpoint": string;
+        /**
+          * @default '...'
+         */
+        "loadingLabel"?: string;
+        /**
+          * Emitted when the agent changed data on the server, so the contents of the page can be refreshed.
+         */
+        "onChatAgentChanged"?: (event: ApieChatAgentCustomEvent<void>) => void;
+        /**
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Page title sent as context to the agent. Defaults to document.title.
+         */
+        "pageTitle"?: string;
+        /**
+          * Page url sent as context to the agent. Defaults to the current path without the prefix of the endpoint (everything before _chat-agent).
+         */
+        "pageUrl"?: string;
+        /**
+          * @default 'Ask something...'
+         */
+        "placeholder"?: string;
+        /**
+          * @default new FallbackRenderInfo()
+         */
+        "renderInfo"?: RenderInfo;
+        /**
+          * @default 'Send'
+         */
+        "submitLabel"?: string;
+        /**
+          * @default 'Chat'
+         */
+        "toggleLabel"?: string;
+        /**
+          * @default 'Chat agent is unavailable.'
+         */
+        "unavailableText"?: string;
     }
     interface ApieCodePreview {
         /**
@@ -1295,6 +1437,16 @@ declare namespace LocalJSX {
          */
         "file"?: File | null;
     }
+    /**
+     * Renders a markdown string as sanitized html.
+     */
+    interface ApieMarkdownRender {
+        /**
+          * Markdown source to render.
+          * @default ''
+         */
+        "markdown"?: string;
+    }
     interface ApieMidiPreview {
         /**
           * @default 'Could not read this MIDI file'
@@ -1441,6 +1593,17 @@ declare namespace LocalJSX {
     interface ApieArchivePreviewAttributes {
         "errorText": string;
     }
+    interface ApieChatAgentAttributes {
+        "endpoint": string;
+        "pageUrl": string;
+        "pageTitle": string;
+        "toggleLabel": string;
+        "placeholder": string;
+        "submitLabel": string;
+        "loadingLabel": string;
+        "unavailableText": string;
+        "open": boolean;
+    }
     interface ApieComboboxInputAttributes {
         "name": string;
         "label": string|null;
@@ -1541,6 +1704,9 @@ declare namespace LocalJSX {
         "prototyped": boolean;
         "status": string;
     }
+    interface ApieMarkdownRenderAttributes {
+        "markdown": string;
+    }
     interface ApieMidiPreviewAttributes {
         "playText": string;
         "pauseText": string;
@@ -1572,6 +1738,7 @@ declare namespace LocalJSX {
         "apie-3ds-preview": Omit<Apie3dsPreview, keyof Apie3dsPreviewAttributes> & { [K in keyof Apie3dsPreview & keyof Apie3dsPreviewAttributes]?: Apie3dsPreview[K] } & { [K in keyof Apie3dsPreview & keyof Apie3dsPreviewAttributes as `attr:${K}`]?: Apie3dsPreviewAttributes[K] } & { [K in keyof Apie3dsPreview & keyof Apie3dsPreviewAttributes as `prop:${K}`]?: Apie3dsPreview[K] };
         "apie-archive-preview": Omit<ApieArchivePreview, keyof ApieArchivePreviewAttributes> & { [K in keyof ApieArchivePreview & keyof ApieArchivePreviewAttributes]?: ApieArchivePreview[K] } & { [K in keyof ApieArchivePreview & keyof ApieArchivePreviewAttributes as `attr:${K}`]?: ApieArchivePreviewAttributes[K] } & { [K in keyof ApieArchivePreview & keyof ApieArchivePreviewAttributes as `prop:${K}`]?: ApieArchivePreview[K] };
         "apie-audio-preview": ApieAudioPreview;
+        "apie-chat-agent": Omit<ApieChatAgent, keyof ApieChatAgentAttributes> & { [K in keyof ApieChatAgent & keyof ApieChatAgentAttributes]?: ApieChatAgent[K] } & { [K in keyof ApieChatAgent & keyof ApieChatAgentAttributes as `attr:${K}`]?: ApieChatAgentAttributes[K] } & { [K in keyof ApieChatAgent & keyof ApieChatAgentAttributes as `prop:${K}`]?: ApieChatAgent[K] } & OneOf<"endpoint", ApieChatAgent["endpoint"], ApieChatAgentAttributes["endpoint"]>;
         "apie-code-preview": ApieCodePreview;
         "apie-combobox-input": Omit<ApieComboboxInput, keyof ApieComboboxInputAttributes> & { [K in keyof ApieComboboxInput & keyof ApieComboboxInputAttributes]?: ApieComboboxInput[K] } & { [K in keyof ApieComboboxInput & keyof ApieComboboxInputAttributes as `attr:${K}`]?: ApieComboboxInputAttributes[K] } & { [K in keyof ApieComboboxInput & keyof ApieComboboxInputAttributes as `prop:${K}`]?: ApieComboboxInput[K] };
         "apie-constraint-check-definition": Omit<ApieConstraintCheckDefinition, keyof ApieConstraintCheckDefinitionAttributes> & { [K in keyof ApieConstraintCheckDefinition & keyof ApieConstraintCheckDefinitionAttributes]?: ApieConstraintCheckDefinition[K] } & { [K in keyof ApieConstraintCheckDefinition & keyof ApieConstraintCheckDefinitionAttributes as `attr:${K}`]?: ApieConstraintCheckDefinitionAttributes[K] } & { [K in keyof ApieConstraintCheckDefinition & keyof ApieConstraintCheckDefinitionAttributes as `prop:${K}`]?: ApieConstraintCheckDefinition[K] } & OneOf<"message", ApieConstraintCheckDefinition["message"], ApieConstraintCheckDefinitionAttributes["message"]> & OneOf<"pattern", ApieConstraintCheckDefinition["pattern"], ApieConstraintCheckDefinitionAttributes["pattern"]> & OneOf<"minLength", ApieConstraintCheckDefinition["minLength"], ApieConstraintCheckDefinitionAttributes["minLength"]> & OneOf<"maxLength", ApieConstraintCheckDefinition["maxLength"], ApieConstraintCheckDefinitionAttributes["maxLength"]>;
@@ -1591,6 +1758,7 @@ declare namespace LocalJSX {
         "apie-image-preview": ApieImagePreview;
         "apie-json-preview": ApieJsonPreview;
         "apie-markdown-preview": ApieMarkdownPreview;
+        "apie-markdown-render": Omit<ApieMarkdownRender, keyof ApieMarkdownRenderAttributes> & { [K in keyof ApieMarkdownRender & keyof ApieMarkdownRenderAttributes]?: ApieMarkdownRender[K] } & { [K in keyof ApieMarkdownRender & keyof ApieMarkdownRenderAttributes as `attr:${K}`]?: ApieMarkdownRenderAttributes[K] } & { [K in keyof ApieMarkdownRender & keyof ApieMarkdownRenderAttributes as `prop:${K}`]?: ApieMarkdownRender[K] };
         "apie-midi-preview": Omit<ApieMidiPreview, keyof ApieMidiPreviewAttributes> & { [K in keyof ApieMidiPreview & keyof ApieMidiPreviewAttributes]?: ApieMidiPreview[K] } & { [K in keyof ApieMidiPreview & keyof ApieMidiPreviewAttributes as `attr:${K}`]?: ApieMidiPreviewAttributes[K] } & { [K in keyof ApieMidiPreview & keyof ApieMidiPreviewAttributes as `prop:${K}`]?: ApieMidiPreview[K] };
         "apie-pdf-preview": ApiePdfPreview;
         "apie-php-date-input": Omit<ApiePhpDateInput, keyof ApiePhpDateInputAttributes> & { [K in keyof ApiePhpDateInput & keyof ApiePhpDateInputAttributes]?: ApiePhpDateInput[K] } & { [K in keyof ApiePhpDateInput & keyof ApiePhpDateInputAttributes as `attr:${K}`]?: ApiePhpDateInputAttributes[K] } & { [K in keyof ApiePhpDateInput & keyof ApiePhpDateInputAttributes as `prop:${K}`]?: ApiePhpDateInput[K] };
@@ -1608,6 +1776,11 @@ declare module "@stencil/core" {
             "apie-3ds-preview": LocalJSX.IntrinsicElements["apie-3ds-preview"] & JSXBase.HTMLAttributes<HTMLApie3dsPreviewElement>;
             "apie-archive-preview": LocalJSX.IntrinsicElements["apie-archive-preview"] & JSXBase.HTMLAttributes<HTMLApieArchivePreviewElement>;
             "apie-audio-preview": LocalJSX.IntrinsicElements["apie-audio-preview"] & JSXBase.HTMLAttributes<HTMLApieAudioPreviewElement>;
+            /**
+             * Chat widget that talks to a server side chat endpoint. The endpoint holds the AI api key, so it is never known in the browser.
+             * Like apie-form the elements are rendered with a RenderInfo, so layouts can replace how the chat is rendered.
+             */
+            "apie-chat-agent": LocalJSX.IntrinsicElements["apie-chat-agent"] & JSXBase.HTMLAttributes<HTMLApieChatAgentElement>;
             "apie-code-preview": LocalJSX.IntrinsicElements["apie-code-preview"] & JSXBase.HTMLAttributes<HTMLApieCodePreviewElement>;
             "apie-combobox-input": LocalJSX.IntrinsicElements["apie-combobox-input"] & JSXBase.HTMLAttributes<HTMLApieComboboxInputElement>;
             "apie-constraint-check-definition": LocalJSX.IntrinsicElements["apie-constraint-check-definition"] & JSXBase.HTMLAttributes<HTMLApieConstraintCheckDefinitionElement>;
@@ -1627,6 +1800,10 @@ declare module "@stencil/core" {
             "apie-image-preview": LocalJSX.IntrinsicElements["apie-image-preview"] & JSXBase.HTMLAttributes<HTMLApieImagePreviewElement>;
             "apie-json-preview": LocalJSX.IntrinsicElements["apie-json-preview"] & JSXBase.HTMLAttributes<HTMLApieJsonPreviewElement>;
             "apie-markdown-preview": LocalJSX.IntrinsicElements["apie-markdown-preview"] & JSXBase.HTMLAttributes<HTMLApieMarkdownPreviewElement>;
+            /**
+             * Renders a markdown string as sanitized html.
+             */
+            "apie-markdown-render": LocalJSX.IntrinsicElements["apie-markdown-render"] & JSXBase.HTMLAttributes<HTMLApieMarkdownRenderElement>;
             "apie-midi-preview": LocalJSX.IntrinsicElements["apie-midi-preview"] & JSXBase.HTMLAttributes<HTMLApieMidiPreviewElement>;
             "apie-pdf-preview": LocalJSX.IntrinsicElements["apie-pdf-preview"] & JSXBase.HTMLAttributes<HTMLApiePdfPreviewElement>;
             "apie-php-date-input": LocalJSX.IntrinsicElements["apie-php-date-input"] & JSXBase.HTMLAttributes<HTMLApiePhpDateInputElement>;

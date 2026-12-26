@@ -17,6 +17,7 @@ services:
   Apie\AiInstructor\AiPlaygroundCommand:
     arguments:
       - '@Apie\AiInstructor\AiInstructor'
+      - '%apie.ai.chat_model%'
     tags:
       -
         name: console.command

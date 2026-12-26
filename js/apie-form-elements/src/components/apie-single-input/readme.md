@@ -52,6 +52,7 @@
 - [apie-combobox-input](../apie-combobox-input)
 - [apie-php-date-input](../apie-php-date-input)
 - [apie-file-preview](../apie-file-preview)
+- [apie-markdown-render](../apie-markdown-render)
 
 ### Graph
 ```mermaid
@@ -59,12 +60,15 @@ graph TD;
   apie-single-input --> apie-combobox-input
   apie-single-input --> apie-php-date-input
   apie-single-input --> apie-file-preview
+  apie-single-input --> apie-markdown-render
   apie-combobox-input --> apie-combobox-input
   apie-combobox-input --> apie-php-date-input
   apie-combobox-input --> apie-file-preview
+  apie-combobox-input --> apie-markdown-render
   apie-php-date-input --> apie-combobox-input
   apie-php-date-input --> apie-php-date-input
   apie-php-date-input --> apie-file-preview
+  apie-php-date-input --> apie-markdown-render
   apie-file-preview --> apie-image-preview
   apie-file-preview --> apie-html-preview
   apie-file-preview --> apie-pdf-preview
@@ -79,6 +83,7 @@ graph TD;
   apie-file-preview --> apie-markdown-preview
   apie-file-preview --> apie-code-preview
   apie-file-preview --> apie-xlsx-preview
+  apie-markdown-preview --> apie-markdown-render
   apie-form --> apie-single-input
   style apie-single-input fill:#f9f,stroke:#333,stroke-width:4px
 ```

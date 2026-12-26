@@ -1,6 +1,7 @@
 <?php
 namespace Apie\Cms\Controllers;
 
+use Apie\Cms\LayoutPicker;
 use Apie\Cms\Services\ResponseFactory;
 use Apie\Common\ApieFacade;
 use Apie\Core\BoundedContext\BoundedContextId;
@@ -17,7 +18,8 @@ class GetResourceListController
         private readonly ApieFacade $apieFacade,
         private readonly ComponentFactory $componentFactory,
         private readonly ContextBuilderFactory $contextBuilderFactory,
-        private readonly ResponseFactory $responseFactory
+        private readonly ResponseFactory $responseFactory,
+        private readonly LayoutPicker $layoutPicker
     ) {
     }
 
@@ -30,7 +32,8 @@ class GetResourceListController
         $component = $this->componentFactory->createResourceOverview(
             $data,
             new ReflectionClass($request->getAttribute(ContextConstants::RESOURCE_NAME)),
-            new BoundedContextId($context->getContext(ContextConstants::BOUNDED_CONTEXT_ID))
+            new BoundedContextId($context->getContext(ContextConstants::BOUNDED_CONTEXT_ID)),
+            $this->layoutPicker->pickLayout($request)
         );
 
         return $this->responseFactory->createComponentPageRender($component, $data->apieContext)

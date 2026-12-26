@@ -228,7 +228,7 @@
         <main class="min-h-0 min-w-0 flex-1 overflow-auto p-6">
             <section class="mt-6 min-w-0 max-w-full overflow-x-auto rounded-3xl border-4 border-purple-400 bg-white p-5 pb-72 shadow-lg">
                 {# bottom space keeps dropdowns at the end of a form fully visible inside the scroll container #}
-                {{ component('content') }}
+                <div id="apie-main-content">{{ component('content') }}</div>
             </section>
         </main>
     </div>
@@ -349,5 +349,5 @@
         return false;
     }
 </script>
-</body>
+{{ component('chatagent') }}</body>
 </html>

@@ -24,6 +24,12 @@
 - ion-button
 - ion-list
 - ion-item
+- ion-card
+- ion-card-content
+- ion-content
+- ion-spinner
+- ion-label
+- apie-markdown-render
 
 ### Graph
 ```mermaid
@@ -43,6 +49,12 @@ graph TD;
   apie-ionic-test --> ion-button
   apie-ionic-test --> ion-list
   apie-ionic-test --> ion-item
+  apie-ionic-test --> ion-card
+  apie-ionic-test --> ion-card-content
+  apie-ionic-test --> ion-content
+  apie-ionic-test --> ion-spinner
+  apie-ionic-test --> ion-label
+  apie-ionic-test --> apie-markdown-render
   ion-toggle --> ion-icon
   ion-input --> ion-icon
   ion-input-password-toggle --> ion-button
@@ -68,6 +80,7 @@ graph TD;
   ion-action-sheet --> ion-ripple-effect
   ion-alert --> ion-ripple-effect
   ion-alert --> ion-backdrop
+  ion-card --> ion-ripple-effect
   style apie-ionic-test fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

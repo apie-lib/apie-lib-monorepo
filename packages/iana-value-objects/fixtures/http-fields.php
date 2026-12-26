@@ -21,6 +21,42 @@ return array(
     'Comments' => '',
     'Active' => true,
   ),
+  'aauth-access' =>
+  array(
+    'Field Name' => 'AAuth-Access',
+    'Status' => 'provisional',
+    'Structured Type' => 'None (carries an opaque session token)',
+    'Reference' => '[https://openid.net/specs/aauth-protocol-1_0.html#aauth-access]',
+    'Comments' => 'Response header carrying a session token from a resource to an agent.',
+    'Active' => true,
+  ),
+  'aauth-budget' =>
+  array(
+    'Field Name' => 'AAuth-Budget',
+    'Status' => 'provisional',
+    'Structured Type' => 'Dictionary',
+    'Reference' => '[https://openid.net/specs/aauth-budgets-1_0.html#aauth-budget-header]',
+    'Comments' => 'Response header reporting what a request cost and what budget remains.',
+    'Active' => true,
+  ),
+  'aauth-capabilities' =>
+  array(
+    'Field Name' => 'AAuth-Capabilities',
+    'Status' => 'provisional',
+    'Structured Type' => 'List',
+    'Reference' => '[https://openid.net/specs/aauth-protocol-1_0.html#aauth-capabilities]',
+    'Comments' => 'Request header declaring the capabilities an agent can handle.',
+    'Active' => true,
+  ),
+  'aauth-requirement' =>
+  array(
+    'Field Name' => 'AAuth-Requirement',
+    'Status' => 'provisional',
+    'Structured Type' => 'Dictionary',
+    'Reference' => '[https://openid.net/specs/aauth-protocol-1_0.html#requirement-responses]',
+    'Comments' => 'Response header naming what a resource requires of an AAuth agent.',
+    'Active' => true,
+  ),
   'accept' =>
   array(
     'Field Name' => 'Accept',

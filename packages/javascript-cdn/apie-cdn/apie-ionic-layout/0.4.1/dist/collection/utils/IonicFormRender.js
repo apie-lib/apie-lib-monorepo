@@ -163,4 +163,34 @@ export class IonicFormRender extends RenderInfo {
     createFieldWrapper() {
         return renderFieldRow;
     }
+    renderChatToggle(state) {
+        return h("ion-button", { onClick: () => state.onToggle() }, state.label);
+    }
+    renderChatPanel(window, form) {
+        return h("ion-card", { style: { width: '320px', maxWidth: '90vw', margin: '0 0 8px 0' } }, h("ion-card-content", { style: { padding: '0' } }, window, form));
+    }
+    renderChatWindow(state, messages) {
+        return h("ion-content", { style: { height: '300px', position: 'relative' }, ref: (el) => {
+                var _a;
+                if (el) {
+                    (_a = el.getScrollElement) === null || _a === void 0 ? void 0 : _a.call(el).then((scroll) => scroll.scrollTo({ top: scroll.scrollHeight }));
+                }
+            } }, h("ion-list", { lines: "none" }, messages, state.loading && h("ion-item", null, h("ion-spinner", { name: "dots" }), h("ion-note", null, state.loadingLabel))));
+    }
+    renderChatMessage(state) {
+        const isUser = state.message.role === 'user';
+        const isMarkdown = !isUser && !state.message.error;
+        return h("ion-item", { key: state.index }, h("ion-label", { class: "ion-text-wrap", color: state.message.error ? 'danger' : undefined, style: { whiteSpace: isMarkdown ? 'normal' : 'pre-wrap', fontWeight: isUser ? 'bold' : 'normal', textAlign: isUser ? 'right' : 'left' } }, isMarkdown ? h("apie-markdown-render", { markdown: state.message.content }) : state.message.content));
+    }
+    renderChatInput(state) {
+        return h("ion-input", { style: { flex: '1' }, fill: "outline", type: "text", disabled: state.disabled, placeholder: state.placeholder, value: state.value, onIonInput: (ev) => { var _a, _b; return state.onInput((_b = (_a = ev.detail) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : ''); }, onKeyDown: (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    state.onSubmit();
+                }
+            } });
+    }
+    renderChatSubmitButton(state) {
+        return h("ion-button", { disabled: state.disabled, onClick: () => state.onSubmit() }, state.label);
+    }
 }
