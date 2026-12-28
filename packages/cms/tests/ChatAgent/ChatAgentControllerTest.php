@@ -5,6 +5,11 @@ use Apie\Cms\ChatAgent\ChatAgentController;
 use Apie\Cms\ChatAgent\ChatAgentSettings;
 use Apie\Common\Actions\CreateObjectAction;
 use Apie\Common\Actions\GetListAction;
+use Apie\Common\ContextBuilderFactory;
+use Apie\Core\BoundedContext\BoundedContextHashmapFactory;
+use Apie\Fixtures\BoundedContextFactory;
+use Apie\Serializer\DecoderHashmap;
+use Apie\Core\ContextBuilders\ContextBuilderFactory as ContextBuildersContextBuilderFactory;
 use Apie\McpServer\Tool\ToolFactory;
 use Apie\McpServer\Tool\ToolRunner;
 use Mcp\Types\CallToolResult;
@@ -24,14 +29,25 @@ class ChatAgentControllerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        if (!class_exists(Mcp\Types\Tool::class)) {
+        if (!class_exists(\Mcp\Types\Tool::class)) {
             $this->markTestSkipped('MCP is not installed');
         }
     }
 
+    private function createContextBuilderFactory(): ContextBuildersContextBuilderFactory
+    {
+        return ContextBuilderFactory::create(
+            BoundedContextFactory::createHashmapWithMultipleContexts(),
+            DecoderHashmap::create(),
+        );
+    }
+
     public function test_empty_properties_are_json_objects_for_the_ai_provider(): void
     {
-        $testItem = new ChatAgentController(new ChatAgentSettings());
+        $testItem = new ChatAgentController(
+            new ChatAgentSettings(),
+            $this->createContextBuilderFactory(),
+        );
         $method = new ReflectionMethod($testItem, 'normalizeSchema');
         $schema = $method->invoke($testItem, [
             'type' => 'object',
@@ -46,7 +62,10 @@ class ChatAgentControllerTest extends TestCase
 
     public function test_page_is_described_as_prompt_hint(): void
     {
-        $testItem = new ChatAgentController(new ChatAgentSettings());
+        $testItem = new ChatAgentController(
+            new ChatAgentSettings(),
+            $this->createContextBuilderFactory()
+        );
         $method = new ReflectionMethod($testItem, 'describePage');
         $description = $method->invoke($testItem, ['url' => "types/resource/Foo/1", 'title' => "Foo\n\n1"]);
         $this->assertStringStartsWith(' The user is currently viewing the CMS page "types/resource/Foo/1" with title "Foo 1".', $description);
@@ -66,7 +85,10 @@ class ChatAgentControllerTest extends TestCase
                 $tools[] = new Tool($action . '-object-' . $resource, new ToolInputSchema(), 'Does ' . $action . ' on a ' . $resource);
             }
         }
-        $testItem = new ChatAgentController(new ChatAgentSettings());
+        $testItem = new ChatAgentController(
+            new ChatAgentSettings(),
+            $this->createContextBuilderFactory()
+        );
         $method = new ReflectionMethod($testItem, 'selectTools');
         $selected = $method->invoke($testItem, $tools, [
             ['role' => 'user', 'content' => 'hello'],
@@ -89,7 +111,10 @@ class ChatAgentControllerTest extends TestCase
                 $tools[] = $tool;
             }
         }
-        $testItem = new ChatAgentController(new ChatAgentSettings());
+        $testItem = new ChatAgentController(
+            new ChatAgentSettings(),
+            $this->createContextBuilderFactory()
+        );
         $method = new ReflectionMethod($testItem, 'selectTools');
         $selected = $method->invoke($testItem, $tools, [['role' => 'user', 'content' => 'create something new']], 'types/resource/edit/Warehouse/1');
         $this->assertSame(
@@ -126,6 +151,7 @@ class ChatAgentControllerTest extends TestCase
         ]);
         $testItem = new ChatAgentController(
             new ChatAgentSettings(true, true, 'secret', 'http://ai.example'),
+            $this->createContextBuilderFactory(),
             $toolFactory,
             $toolRunner,
             null,
@@ -163,6 +189,7 @@ class ChatAgentControllerTest extends TestCase
         });
         $testItem = new ChatAgentController(
             new ChatAgentSettings(true, true, 'secret', 'http://ai.example'),
+            $this->createContextBuilderFactory(),
             $toolFactory,
             $toolRunner,
             null,
@@ -208,7 +235,10 @@ class ChatAgentControllerTest extends TestCase
 
     public function test_schema_is_compacted_but_keeps_fields_named_like_keywords(): void
     {
-        $testItem = new ChatAgentController(new ChatAgentSettings());
+        $testItem = new ChatAgentController(
+            new ChatAgentSettings(),
+            $this->createContextBuilderFactory()
+        );
         $method = new ReflectionMethod($testItem, 'compactSchema');
         $this->assertSame(
             ['type' => 'object', 'properties' => ['pattern' => ['type' => 'string', 'description' => 'A pattern'], 'name' => ['type' => 'string']]],

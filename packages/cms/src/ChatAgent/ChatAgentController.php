@@ -3,6 +3,8 @@ namespace Apie\Cms\ChatAgent;
 
 use Apie\Common\Actions\GetItemAction;
 use Apie\Common\Actions\GetListAction;
+use Apie\Core\ContextBuilders\ContextBuilderFactory;
+use Apie\Core\ContextConstants;
 use Apie\McpServer\Tool\ToolFactory;
 use Apie\McpServer\Tool\ToolRunner;
 use Mcp\Types\TextContent;
@@ -42,6 +44,7 @@ class ChatAgentController
 
     public function __construct(
         private readonly ChatAgentSettings $settings,
+        private readonly ContextBuilderFactory $contextBuilder,
         private readonly ?ToolFactory $toolFactory = null,
         private readonly ?ToolRunner $toolRunner = null,
         private readonly ?LoggerInterface $logger = null,
@@ -54,12 +57,19 @@ class ChatAgentController
         if (!$this->settings->isEnabled() || !$this->toolFactory || !$this->toolRunner) {
             return $this->json(['error' => 'Chat agent is not enabled.'], 404);
         }
-        // a non-simple content type prevents cross site requests with the session cookie of the user.
-        if (!str_starts_with(strtolower($request->getHeaderLine('Content-Type')), 'application/json')) {
+        $context = $this->contextBuilder->createFromRequest(
+            $request,
+            [
+                ChatAgentSettings::class => $this->settings,
+                ContextConstants::MCP_SERVER => true,
+                ContextConstants::CMS => true,
+            ]
+        );
+        $body = $context->getContext(ContextConstants::RAW_CONTENTS, false);
+        if (!is_array($body)) {
             return $this->json(['error' => 'Expected application/json.'], 415);
         }
-        $body = json_decode((string) $request->getBody(), true);
-        $body = is_array($body) ? $body : [];
+        
         $messages = $this->sanitizeMessages($body['messages'] ?? null);
         if ($messages === []) {
             return $this->json(['error' => 'No messages given.'], 400);
@@ -373,7 +383,7 @@ class ChatAgentController
         return $this->errorResult($error, mb_substr(trim($message) ?: 'Tool failed', 0, 500));
     }
 
-    // @phpstan-ignore-next-line parameterByRef.unusedType  
+    // @phpstan-ignore-next-line parameterByRef.unusedType
     private function errorResult(?string &$error, string $message): string
     {
         $error = $message;

@@ -124,6 +124,7 @@ class CmsServiceProvider extends ServiceProvider
             function ($app) {
                 return new \Apie\Cms\ChatAgent\ChatAgentController(
                     $app->make(\Apie\Cms\ChatAgent\ChatAgentSettings::class),
+                    $app->make(\Apie\Core\ContextBuilders\ContextBuilderFactory::class),
                     $app->bound(\Apie\McpServer\Tool\ToolFactory::class) ? $app->make(\Apie\McpServer\Tool\ToolFactory::class) : null,
                     $app->bound(\Apie\McpServer\Tool\ToolRunner::class) ? $app->make(\Apie\McpServer\Tool\ToolRunner::class) : null,
                     $app->make(\Psr\Log\LoggerInterface::class),

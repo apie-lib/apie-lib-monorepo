@@ -43,6 +43,7 @@ services:
   Apie\Cms\ChatAgent\ChatAgentController:
     arguments:
       - '@Apie\Cms\ChatAgent\ChatAgentSettings'
+      - '@Apie\Core\ContextBuilders\ContextBuilderFactory'
       - '@?Apie\McpServer\Tool\ToolFactory'
       - '@?Apie\McpServer\Tool\ToolRunner'
       - '@Psr\Log\LoggerInterface'
