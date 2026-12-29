@@ -6,12 +6,11 @@ use Apie\Cms\ChatAgent\ChatAgentSettings;
 use Apie\Common\Actions\CreateObjectAction;
 use Apie\Common\Actions\GetListAction;
 use Apie\Common\ContextBuilderFactory;
-use Apie\Core\BoundedContext\BoundedContextHashmapFactory;
-use Apie\Fixtures\BoundedContextFactory;
-use Apie\Serializer\DecoderHashmap;
 use Apie\Core\ContextBuilders\ContextBuilderFactory as ContextBuildersContextBuilderFactory;
+use Apie\Fixtures\BoundedContextFactory;
 use Apie\McpServer\Tool\ToolFactory;
 use Apie\McpServer\Tool\ToolRunner;
+use Apie\Serializer\DecoderHashmap;
 use Mcp\Types\CallToolResult;
 use Mcp\Types\ListToolsResult;
 use Mcp\Types\TextContent;
@@ -19,11 +18,16 @@ use Mcp\Types\Tool;
 use Mcp\Types\ToolInputSchema;
 use Nyholm\Psr7\ServerRequest;
 use Nyholm\Psr7\Stream;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
+/**
+ * @TODO: get rid of the private method tests
+ */
 class ChatAgentControllerTest extends TestCase
 {
     protected function setUp(): void
@@ -42,7 +46,8 @@ class ChatAgentControllerTest extends TestCase
         );
     }
 
-    public function test_empty_properties_are_json_objects_for_the_ai_provider(): void
+    #[Test]
+    public function empty_properties_are_json_objects_for_the_ai_provider(): void
     {
         $testItem = new ChatAgentController(
             new ChatAgentSettings(),
@@ -60,7 +65,8 @@ class ChatAgentControllerTest extends TestCase
         $this->assertSame('{"type":"object","properties":{}}', json_encode($method->invoke($testItem, [])));
     }
 
-    public function test_page_is_described_as_prompt_hint(): void
+    #[Test]
+    public function page_is_described_as_prompt_hint(): void
     {
         $testItem = new ChatAgentController(
             new ChatAgentSettings(),
@@ -77,7 +83,8 @@ class ChatAgentControllerTest extends TestCase
         $this->assertSame('', $method->invoke($testItem, 'garbage'));
     }
 
-    public function test_only_tools_that_match_the_conversation_are_offered(): void
+    #[Test]
+    public function only_tools_that_match_the_conversation_are_offered(): void
     {
         $tools = [];
         foreach (['company', 'order', 'invoice', 'product', 'user', 'invoice-line', 'customer', 'shipment', 'warehouse', 'category'] as $resource) {
@@ -101,7 +108,8 @@ class ChatAgentControllerTest extends TestCase
         $this->assertSame($few, $method->invoke($testItem, $few, []));
     }
 
-    public function test_tools_of_the_resource_on_the_current_page_come_first(): void
+    #[Test]
+    public function tools_of_the_resource_on_the_current_page_come_first(): void
     {
         $tools = [];
         foreach (['Company', 'Order', 'Invoice', 'Product', 'User', 'Customer', 'Shipment', 'Warehouse', 'Category', 'Tag'] as $resource) {
@@ -134,7 +142,8 @@ class ChatAgentControllerTest extends TestCase
         yield 'reading a list does not change data' => [GetListAction::class, false];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('toolDefinitions')]
+    #[DataProvider('toolDefinitions')]
+    #[Test]
     public function test_response_tells_if_a_tool_changed_data(string $definition, bool $expectedRefresh): void
     {
         $tool = new Tool('my-tool', new ToolInputSchema(), 'A tool');
@@ -208,7 +217,8 @@ class ChatAgentControllerTest extends TestCase
         ]];
     }
 
-    public function test_model_gets_the_error_of_a_failed_tool_and_can_explain_it(): void
+    #[Test]
+    public function model_gets_the_error_of_a_failed_tool_and_can_explain_it(): void
     {
         [$response, $sent] = $this->chatWithFailingTool([
             self::toolCall('call_1'),
@@ -223,7 +233,8 @@ class ChatAgentControllerTest extends TestCase
         $this->assertStringNotContainsString('secret.php', $toolMessage['content']);
     }
 
-    public function test_user_gets_the_error_if_the_model_keeps_failing_or_stays_silent(): void
+    #[Test]
+    public function user_gets_the_error_if_the_model_keeps_failing_or_stays_silent(): void
     {
         [$response, $sent] = $this->chatWithFailingTool([self::toolCall('call_1'), self::toolCall('call_2'), ['role' => 'assistant', 'content' => 'never reached']]);
         $this->assertSame('I could not do that: Value "123" is not valid for value object of type: Uuid.', $response['reply']);
@@ -231,21 +242,5 @@ class ChatAgentControllerTest extends TestCase
 
         [$response] = $this->chatWithFailingTool([self::toolCall('call_1'), ['role' => 'assistant', 'content' => '']]);
         $this->assertSame('I could not do that: Value "123" is not valid for value object of type: Uuid.', $response['reply']);
-    }
-
-    public function test_schema_is_compacted_but_keeps_fields_named_like_keywords(): void
-    {
-        $testItem = new ChatAgentController(
-            new ChatAgentSettings(),
-            $this->createContextBuilderFactory()
-        );
-        $method = new ReflectionMethod($testItem, 'compactSchema');
-        $this->assertSame(
-            ['type' => 'object', 'properties' => ['pattern' => ['type' => 'string', 'description' => 'A pattern'], 'name' => ['type' => 'string']]],
-            $method->invoke($testItem, ['type' => 'object', 'properties' => [
-                'pattern' => ['type' => 'string', 'pattern' => '^a+$', 'description' => 'A pattern'],
-                'name' => ['type' => 'string', 'format' => 'name', 'nullable' => true],
-            ]])
-        );
     }
 }

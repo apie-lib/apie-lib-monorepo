@@ -150,7 +150,7 @@ class ChatAgentController
                 'function' => [
                     'name' => $name,
                     'description' => $tool->description ?? '',
-                    'parameters' => $this->normalizeSchema($this->compactSchema(json_decode(json_encode($tool->inputSchema), true) ?: [])),
+                    'parameters' => $this->normalizeSchema(json_decode(json_encode($tool->inputSchema), true) ?: []),
                 ],
             ];
         }
@@ -289,29 +289,6 @@ class ChatAgentController
         );
 
         return array_values(array_diff(array_unique($words), ['the', 'and', 'for', 'with', 'that', 'this', 'object', 'resource', 'instance', 'can', 'you']));
-    }
-
-    /**
-     * Regular expressions and formats cost a lot of tokens for the model and do not help it to call a function.
-     * The tool runner still validates the arguments.
-     *
-     * @param array<string, mixed> $schema
-     * @return array<string, mixed>
-     */
-    private function compactSchema(array $schema): array
-    {
-        foreach ($schema as $key => $value) {
-            if (in_array($key, ['pattern', 'format', 'nullable', 'example', 'minLength', 'maxLength'], true)) {
-                unset($schema[$key]);
-            } elseif ($key === 'properties' && is_array($value)) {
-                // the keys of properties are field names, they should never be removed.
-                $schema[$key] = array_map(fn (mixed $property) => is_array($property) ? $this->compactSchema($property) : $property, $value);
-            } elseif (is_array($value)) {
-                $schema[$key] = $this->compactSchema($value);
-            }
-        }
-
-        return $schema;
     }
 
     /**
